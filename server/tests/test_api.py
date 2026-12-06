@@ -43,6 +43,14 @@ def pings_along_route_a(client, n=20, dev="api-test"):
     return out
 
 
+def test_status_page(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "text/html" in page.headers["content-type"]
+    assert "BusKothay server is running" in page.text
+    assert "/routes/A/buses" in page.text
+
+
 def test_health_and_routes(client):
     assert client.get("/health").json()["status"] == "ok"
     routes = client.get("/routes").json()

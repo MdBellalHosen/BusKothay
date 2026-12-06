@@ -151,7 +151,7 @@ pytest                              # run the tests
 uvicorn buskothay.api.main:app --reload --host 0.0.0.0
 ```
 
-Open http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
+Open http://localhost:8000 for a live status page (buses, phones sharing, pings) and http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
 
 ### Option B: Docker Compose
 
@@ -198,6 +198,7 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
+| GET | `/` | Status page for people, refreshes every 5 s |
 | GET | `/health` | Liveness check |
 | GET | `/routes` | List routes |
 | GET | `/routes/{route_id}` | Route line and stops for both directions |
