@@ -1,0 +1,229 @@
+"""BusKothay API.
+
+Run locally (from the ``server`` folder):
+
+    uvicorn buskothay.api.main:app --reload
+
+Endpoints
+---------
+GET  /health                     liveness check
+GET  /routes                     all routes
+GET  /routes/{route_id}          one route: line and stops for both directions
+GET  /routes/{route_id}/buses    live buses on a route right now
+GET  /stops                      all stops and the routes that serve them
+GET  /stops/{stop_id}/eta        arrival estimates at a stop
+POST /pings                      position pings (one object or a list), HTTP fallback
+GET  /admin/stats                counters for the data-quality dashboard
+WS   /ws/ingest                  rider phones stream pings; one ack per message
+WS   /ws/routes/{route_id}       viewers get a snapshot, then live updates
+"""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import json
+import logging
+import time
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+
+from .. import __version__
+from ..config import Params, Settings
+from ..eta import SegmentPaceModel
+from ..models import Ping
+from ..pipeline import Pipeline
+from ..routes import RouteNetwork
+from ..trips import JsonlTripStore
+from .hub import make_hub
+
+log = logging.getLogger("buskothay")
+
+MAX_BATCH = 50
+SAVE_EVERY_S = 300.0
+
+
+class AppState:
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+        self.network = RouteNetwork.from_geojson_dir(settings.routes_dir)
+        self.pace_path = settings.data_dir / "pace_model.json"
+        self.store = JsonlTripStore(settings.data_dir / "trips")
+        self.pipeline = Pipeline(
+            self.network,
+            Params(),
+            pace_model=SegmentPaceModel.load_or_new(self.pace_path),
+            trip_store=self.store,
+            tz_offset_h=settings.timezone_offset_h,
+        )
+        self.hub = make_hub(settings.redis_url)
+        self.started = time.time()
+
+    def ingest_many(self, payload: object) -> list[dict]:
+        items = payload if isinstance(payload, list) else [payload]
+        acks = []
+        now = time.time()
+        for item in items[:MAX_BATCH]:
+            try:
+                ping = Ping.from_dict(item)
+            except ValueError as exc:
+                acks.append({"ok": False, "reason": "bad_format", "detail": str(exc)})
+                continue
+            acks.append(self.pipeline.ingest(ping, now=now).to_ack())
+        if len(items) > MAX_BATCH:
+            acks.extend({"ok": False, "reason": "batch_too_large"} for _ in items[MAX_BATCH:])
+        return acks
+
+    def save(self, now: float) -> None:
+        self.pipeline.pace_model.save(self.pace_path)
+        self.store.cleanup(self.settings.retention_days, now)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings.from_env()
+    state = AppState(settings)
+
+    async def broadcast_loop() -> None:
+        last_save = time.time()
+        while True:
+            await asyncio.sleep(settings.broadcast_interval_s)
+            now = time.time()
+            try:
+                state.pipeline.tick(now)
+                views = state.pipeline.bus_views(now)
+                for route_id in state.network.routes:
+                    if state.hub.has_subscribers(route_id):
+                        snap = state.pipeline.route_snapshot(route_id, now, views)
+                        await state.hub.publish(route_id, json.dumps(snap))
+                if now - last_save >= SAVE_EVERY_S:
+                    state.save(now)
+                    last_save = now
+            except Exception:  # keep broadcasting even if one round fails
+                log.exception("broadcast loop error")
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        task = asyncio.create_task(broadcast_loop())
+        try:
+            yield
+        finally:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+            state.pipeline.trips.finish_all()
+            state.save(time.time())
+            await state.hub.close()
+
+    app = FastAPI(title="BusKothay API", version=__version__, lifespan=lifespan)
+    app.state.bk = state
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins),
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    def _route_or_404(route_id: str):
+        route = state.network.routes.get(route_id)
+        if route is None:
+            raise HTTPException(status_code=404, detail=f"unknown route: {route_id}")
+        return route
+
+    @app.get("/health")
+    def health() -> dict:
+        return {"status": "ok", "version": __version__, "uptime_s": round(time.time() - state.started)}
+
+    @app.get("/routes")
+    def list_routes() -> list[dict]:
+        return [r.to_summary() for r in state.network.routes.values()]
+
+    @app.get("/routes/{route_id}")
+    def get_route(route_id: str) -> dict:
+        return _route_or_404(route_id).to_detail()
+
+    @app.get("/routes/{route_id}/stops")
+    def get_route_stops(route_id: str, direction: int = Query(0, ge=0, le=1)) -> list[dict]:
+        return _route_or_404(route_id).to_detail()["stops"][str(direction)]
+
+    @app.get("/routes/{route_id}/buses")
+    def get_route_buses(route_id: str) -> dict:
+        _route_or_404(route_id)
+        return state.pipeline.route_snapshot(route_id)
+
+    @app.get("/stops")
+    def list_stops() -> list[dict]:
+        out = []
+        for stop in state.network.stops.values():
+            serving = state.network.variants_serving(stop.id)
+            out.append(
+                {
+                    "id": stop.id,
+                    "name": stop.name,
+                    "name_bn": stop.name_bn,
+                    "lat": stop.lat,
+                    "lon": stop.lon,
+                    "routes": sorted({v.route_id for v, _ in serving}),
+                }
+            )
+        return out
+
+    @app.get("/stops/{stop_id}/eta")
+    def stop_eta(stop_id: str) -> dict:
+        stop = state.network.stops.get(stop_id)
+        if stop is None:
+            raise HTTPException(status_code=404, detail=f"unknown stop: {stop_id}")
+        return {
+            "stop": {"id": stop.id, "name": stop.name, "name_bn": stop.name_bn},
+            "arrivals": state.pipeline.stop_etas(stop_id),
+        }
+
+    @app.post("/pings")
+    async def post_pings(request: Request) -> list[dict]:
+        try:
+            payload = await request.json()
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise HTTPException(status_code=400, detail="body must be JSON") from exc
+        return state.ingest_many(payload)
+
+    @app.get("/admin/stats")
+    def admin_stats() -> dict:
+        return state.pipeline.stats()
+
+    @app.websocket("/ws/ingest")
+    async def ws_ingest(ws: WebSocket) -> None:
+        await ws.accept()
+        try:
+            while True:
+                text = await ws.receive_text()
+                try:
+                    payload = json.loads(text)
+                except json.JSONDecodeError:
+                    await ws.send_json({"ok": False, "reason": "bad_json"})
+                    continue
+                acks = state.ingest_many(payload)
+                await ws.send_json(acks if isinstance(payload, list) else acks[0])
+        except WebSocketDisconnect:
+            return
+
+    @app.websocket("/ws/routes/{route_id}")
+    async def ws_route(ws: WebSocket, route_id: str) -> None:
+        if route_id not in state.network.routes:
+            await ws.close(code=4404)
+            return
+        await ws.accept()
+        try:
+            await ws.send_json(state.pipeline.route_snapshot(route_id))
+            async with state.hub.subscribe(route_id) as messages:
+                async for payload in messages:
+                    await ws.send_text(payload)
+        except WebSocketDisconnect:
+            return
+        except Exception as exc:  # the viewer went away mid-send; nothing to clean up
+            log.debug("viewer of route %s disconnected: %r", route_id, exc)
+
+    return app
+
+
+app = create_app()

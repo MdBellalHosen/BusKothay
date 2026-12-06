@@ -1,0 +1,96 @@
+"""API tests; skipped when FastAPI is not installed (pip install -r requirements-dev.txt)."""
+
+import time
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("fastapi")
+pytest.importorskip("httpx")
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from buskothay.api.main import create_app  # noqa: E402
+from buskothay.config import Settings  # noqa: E402
+
+ROUTES_DIR = Path(__file__).resolve().parents[2] / "data" / "routes"
+
+
+@pytest.fixture()
+def client(tmp_path):
+    settings = Settings(routes_dir=ROUTES_DIR, data_dir=tmp_path, broadcast_interval_s=0.05)
+    with TestClient(create_app(settings)) as c:
+        yield c
+
+
+def pings_along_route_a(client, n=20, dev="api-test"):
+    detail = client.get("/routes/A").json()
+    stops = detail["stops"]["0"]
+    a, b = stops[0], stops[1]
+    now = time.time()
+    out = []
+    for i in range(n):
+        f = i / (n - 1)
+        out.append(
+            {
+                "device_id": dev,
+                "ts": now - (n - i) * 5,
+                "lat": a["lat"] + f * (b["lat"] - a["lat"]),
+                "lon": a["lon"] + f * (b["lon"] - a["lon"]),
+                "accuracy_m": 8,
+            }
+        )
+    return out
+
+
+def test_health_and_routes(client):
+    assert client.get("/health").json()["status"] == "ok"
+    routes = client.get("/routes").json()
+    assert {r["id"] for r in routes} == {"A", "B", "C"}
+    detail = client.get("/routes/A").json()
+    assert detail["geometry"]["type"] == "LineString"
+    assert detail["stops"]["1"][0]["id"] == "motijheel"
+    assert client.get("/routes/Z").status_code == 404
+    assert client.get("/routes/A/stops", params={"direction": 1}).json()[0]["id"] == "motijheel"
+    assert client.get("/routes/A/stops", params={"direction": 2}).status_code == 422
+
+
+def test_stops(client):
+    stops = {s["id"]: s for s in client.get("/stops").json()}
+    assert stops["farmgate"]["routes"] == ["A", "B", "C"]
+    eta = client.get("/stops/farmgate/eta").json()
+    assert eta["stop"]["name"] == "Farmgate" and eta["arrivals"] == []
+    assert client.get("/stops/nowhere/eta").status_code == 404
+
+
+def test_post_pings_and_buses(client):
+    acks = client.post("/pings", json=pings_along_route_a(client)).json()
+    assert all(a["ok"] for a in acks)
+    assert acks[-1]["route_id"] == "A"
+    buses = client.get("/routes/A/buses").json()["buses"]
+    assert len(buses) >= 1
+    bad = client.post("/pings", json=[{"device_id": "x"}, {"device_id": "y", "ts": 1, "lat": 1, "lon": 1}]).json()
+    assert bad[0]["reason"] == "bad_format"
+    assert bad[1]["ok"] is False
+    assert client.post("/pings", content=b"not json", headers={"content-type": "application/json"}).status_code == 400
+    assert client.get("/admin/stats").json()["counters"]["received"] >= 20
+
+
+def test_websocket_ingest(client):
+    with client.websocket_connect("/ws/ingest") as ws:
+        ws.send_json(pings_along_route_a(client, dev="ws-test")[0])
+        ack = ws.receive_json()
+        assert ack["ok"] is True
+        ws.send_text("{oops")
+        assert ws.receive_json()["reason"] == "bad_json"
+        ws.send_json(pings_along_route_a(client, dev="ws-test-2"))
+        assert len(ws.receive_json()) == 20
+
+
+def test_websocket_route_updates(client):
+    with client.websocket_connect("/ws/routes/A") as ws:
+        first = ws.receive_json()
+        assert first["type"] == "buses" and first["route_id"] == "A"
+        client.post("/pings", json=pings_along_route_a(client, dev="viewer-test"))
+        update = ws.receive_json()  # pushed by the broadcast loop
+        assert update["route_id"] == "A"

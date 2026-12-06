@@ -127,13 +127,13 @@ flowchart LR
         M --> F["3. Rider fusion"]
         F --> E["4. Arrival estimate"]
     end
-    P[("PostgreSQL + PostGIS<br/>routes, stops, trips,<br/>segment travel times")] --> E
-    E --> D[("Redis<br/>live buses per route<br/>pub/sub per route")]
+    P[("Routes (GeoJSON)<br/>learned segment<br/>travel times")] --> E
+    E --> D[("Live buses per route<br/>memory, optional Redis")]
     D -- "live updates (WebSocket)" --> V["Viewer phone"]
     A["Admin web<br/>route and stop editor<br/>data-quality dashboard"] --> P
 ```
 
-Riders' phones are the only data source. Every ping passes the four server steps in order, and viewers receive merged buses from Redis, never raw pings.
+Riders' phones are the only data source. Every ping passes the four server steps in order, and viewers receive merged buses, never raw pings.
 
 ### 1. Ride detection (on the phone)
 
@@ -145,10 +145,11 @@ Riders' phones are the only data source. Every ping passes the four server steps
 
 ### 2. Route matching (server)
 
-- Each route is stored once in PostGIS as a line with its ordered stops, in both directions.
-- A self-hosted OSRM match service snaps the noisy trace onto the road network (the hidden Markov model method of Newson and Krumm, 2009).
-- The snapped path is scored against each candidate route by overlap; the route and direction with the highest score win.
-- Many routes share the same main roads. The system keeps a probability per candidate route and confirms one only above 0.8 or once the routes split.
+- Each route is stored once as a line with its ordered stops (GeoJSON), and used in both directions.
+- Because bus routes are known lines, matching is route-constrained hidden Markov map matching (after Newson and Krumm, 2009): each phone keeps one hypothesis per route and direction, so no external routing engine such as OSRM is needed.
+- *Where:* each fix is scored by its distance from each route's line, with a capped cost so one GPS outlier cannot decide.
+- *Which way:* positions along the route are fitted as never decreasing and as never increasing (isotonic regression); the better fit gives the direction. A bus stuck in a jam gives no direction evidence instead of noise.
+- Many routes share the same main roads. The system keeps a probability per candidate route, shows "route A or B" meanwhile, and confirms one only after it leads with 0.95 probability for 3 fixes in a row and the phone has moved at least 100 m along it.
 
 ### 3. Rider fusion (server)
 
@@ -169,9 +170,9 @@ Riders' phones are the only data source. Every ping passes the four server steps
 | --- | --- | --- |
 | Rider app | Kotlin, Jetpack Compose, MapLibre with OpenStreetMap tiles, Fused Location Provider, Activity Recognition API, TensorFlow Lite | Native Android gives the best background location and battery control |
 | API and real time | Python FastAPI with WebSockets | One language for API, matching and ML |
-| Live state and fan-out | Redis: current buses per route, pub/sub channel per route | Fast updates to every viewer of a route |
-| Database | PostgreSQL with PostGIS | Spatial queries on routes, stops and trips |
-| Map matching | OSRM on a Bangladesh OpenStreetMap extract, in Docker | Free, self-hosted, has a match service |
+| Live state and fan-out | In memory; optional Redis pub/sub channel per route | One process is enough for the pilot; Redis lets several API processes serve viewers |
+| Routes and trips | GeoJSON route files; JSON Lines trip files with 30-day retention (PostgreSQL + PostGIS when the admin editor needs it) | Zero setup for the MVP |
+| Map matching | Built-in route-constrained matcher (pure Python) | Only known bus routes matter, so no routing engine is needed; free and light |
 | Machine learning | scikit-learn, LightGBM, TensorFlow Lite | Small models that run on a laptop and a phone |
 | Admin web | React with MapLibre | Route editor and data-quality dashboard |
 | Deployment | Docker Compose on one VPS | Simple to run and to demo |
