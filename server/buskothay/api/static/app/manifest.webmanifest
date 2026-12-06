@@ -1,0 +1,18 @@
+{
+  "name": "BusKothay — Dhaka live buses",
+  "short_name": "BusKothay",
+  "description": "See where Dhaka's local buses are right now, crowdsourced from riders' phones.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0e7c4a",
+  "lang": "en",
+  "icons": [
+    { "src": "/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

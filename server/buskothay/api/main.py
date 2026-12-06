@@ -6,7 +6,9 @@ Run locally (from the ``server`` folder):
 
 Endpoints
 ---------
-GET  /                           status page for people (refreshes every 5 s)
+GET  /                           web app (installable PWA): live buses, arrivals, ride sharing
+GET  /status                     status page for people (refreshes every 5 s)
+GET  /ride-model                 ride detection v2 weights, for the web app
 GET  /health                     liveness check
 GET  /routes                     all routes
 GET  /routes/{route_id}          one route: line and stops for both directions
@@ -34,6 +36,7 @@ import logging
 import secrets
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -45,6 +48,7 @@ from ..eta import SegmentPaceModel
 from ..labelled import LabelledTripStore
 from ..models import Ping
 from ..pipeline import Pipeline
+from ..ride_features import DEFAULT_MODEL
 from ..routes import RouteNetwork
 from ..trips import JsonlTripStore
 from .admin import make_admin_router
@@ -53,6 +57,14 @@ from .hub import make_hub
 log = logging.getLogger("buskothay")
 
 MAX_BATCH = 50
+WEB_APP = Path(__file__).resolve().parent / "static" / "app"
+WEB_TYPES = {
+    ".js": "text/javascript",
+    ".webmanifest": "application/manifest+json",
+    ".png": "image/png",
+    ".html": "text/html",
+    ".json": "application/json",
+}
 SAVE_EVERY_S = 300.0
 
 
@@ -154,7 +166,7 @@ a{{color:#0e7c4a}}
 </div>
 <table><tr><th>Route</th><th>Name</th><th>Buses</th><th>Confirmed</th><th>Riders</th><th></th></tr>
 {"".join(rows)}</table>
-<p>More: <a href="/docs">API docs</a> · <a href="/stops">stops</a> · <a href="/admin/stats">stats (JSON)</a></p>
+<p>More: <a href="/">web app</a> · <a href="/admin">admin</a> · <a href="/docs">API docs</a> · <a href="/stops">stops</a> · <a href="/admin/stats">stats (JSON)</a></p>
 </body></html>"""
 
 
@@ -209,7 +221,33 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail=f"unknown route: {route_id}")
         return route
 
-    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    @app.get("/", include_in_schema=False)
+    def web_app() -> FileResponse:
+        return FileResponse(WEB_APP / "index.html", media_type="text/html")
+
+    @app.get("/sw.js", include_in_schema=False)
+    def service_worker() -> FileResponse:
+        return FileResponse(
+            WEB_APP / "sw.js",
+            media_type="text/javascript",
+            headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"},
+        )
+
+    @app.get("/app/{path:path}", include_in_schema=False)
+    def web_app_file(path: str) -> FileResponse:
+        target = (WEB_APP / path).resolve()
+        if WEB_APP.resolve() not in target.parents or not target.is_file():
+            raise HTTPException(status_code=404, detail="not found")
+        media = WEB_TYPES.get(target.suffix, "application/octet-stream")
+        return FileResponse(target, media_type=media, headers={"Cache-Control": "no-cache"})
+
+    @app.get("/ride-model")
+    def ride_model() -> FileResponse:
+        if not DEFAULT_MODEL.is_file():
+            raise HTTPException(status_code=404, detail="no ride model on this server")
+        return FileResponse(DEFAULT_MODEL, media_type="application/json")
+
+    @app.get("/status", response_class=HTMLResponse, include_in_schema=False)
     def status_page() -> str:
         return render_status_page(state)
 
