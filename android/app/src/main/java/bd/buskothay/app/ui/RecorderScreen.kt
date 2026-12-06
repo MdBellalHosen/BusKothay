@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -74,6 +75,7 @@ fun RecorderScreen(
     val savedVersion by TripRecorderService.savedVersion.collectAsStateWithLifecycle()
     var label by rememberSaveable { mutableStateOf("bus") }
     var routeId by rememberSaveable { mutableStateOf<String?>(null) }
+    var busName by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(savedVersion) { vm.refreshRecordedFiles() }
     BackHandler { vm.openRecorder(false) }
@@ -128,17 +130,32 @@ fun RecorderScreen(
                                 FilterChip(
                                     selected = r.id == routeId,
                                     onClick = { routeId = r.id },
-                                    label = { Text("${r.id} · ${localized(r.name, r.nameBn)}") },
+                                    label = { Text(routeTitle(r)) },
                                 )
                             }
                         }
+                    }
+                    item {
+                        OutlinedTextField(
+                            value = busName,
+                            onValueChange = { busName = it.take(60) },
+                            label = { Text(stringResource(R.string.recorder_bus_name)) },
+                            supportingText = { Text(stringResource(R.string.recorder_bus_name_hint)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
                 item {
                     Button(
                         onClick = {
                             ensureLocationPermission {
-                                TripRecorderService.start(context, label, if (label == "bus") routeId else null)
+                                TripRecorderService.start(
+                                    context,
+                                    label,
+                                    if (label == "bus") routeId else null,
+                                    if (label == "bus") busName else "",
+                                )
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),

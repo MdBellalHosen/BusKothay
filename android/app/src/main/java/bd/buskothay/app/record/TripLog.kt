@@ -17,6 +17,7 @@ class TripLogWriter(
     routeId: String?,
     startedMs: Long,
     appVersion: String,
+    busName: String = "",
 ) {
     var fixes = 0
         private set
@@ -33,6 +34,7 @@ class TripLogWriter(
                 .put("version", 1)
                 .put("label", label)
                 .put("route_id", routeId ?: JSONObject.NULL)
+                .put("bus_name", busName.trim().take(60))
                 .put("started", startedMs)
                 .put("app_version", appVersion),
         )

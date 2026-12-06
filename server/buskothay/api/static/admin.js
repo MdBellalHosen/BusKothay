@@ -73,6 +73,9 @@ function buildFeatureCollection(route) {
         name: route.name,
         name_bn: route.name_bn,
         color: route.color,
+        operators: (route.operators || []).filter((o) => o.name),
+        aliases: route.aliases || [],
+        snapped: !!route.snapped,
         note: route.note || '',
       },
       geometry: { type: 'LineString', coordinates: route.line.map(([lng, lat]) => [round6(lng), round6(lat)]) },
@@ -89,7 +92,9 @@ function buildFeatureCollection(route) {
 }
 
 function parseFeatureCollection(fc) {
-  const route = { id: '', name: '', name_bn: '', color: '#1E88E5', note: '', line: [], stops: [] };
+  const route = {
+    id: '', name: '', name_bn: '', color: '#1E88E5', note: '', operators: [], aliases: [], snapped: false, line: [], stops: [],
+  };
   for (const f of fc.features || []) {
     const p = f.properties || {};
     if (p.kind === 'route') {
@@ -99,6 +104,9 @@ function parseFeatureCollection(fc) {
         name_bn: p.name_bn || '',
         color: p.color || '#1E88E5',
         note: p.note || '',
+        operators: (p.operators || []).map((o) => (typeof o === 'string' ? { name: o, name_bn: '' } : { name: o.name || '', name_bn: o.name_bn || '' })),
+        aliases: p.aliases || [],
+        snapped: !!p.snapped,
         line: f.geometry.coordinates.map((c) => [c[0], c[1]]),
       });
     } else if (p.kind === 'stop') {
@@ -109,12 +117,27 @@ function parseFeatureCollection(fc) {
   return route;
 }
 
+// "Ramjan Paribahan | রমজান পরিবহন" per line <-> [{name, name_bn}]
+function operatorsToText(ops) {
+  return (ops || []).map((o) => (o.name_bn ? `${o.name} | ${o.name_bn}` : o.name)).join('\n');
+}
+
+function textToOperators(text) {
+  return String(text).split('\n').map((line) => {
+    const [name, nameBn] = line.split('|').map((x) => x.trim());
+    return { name: name || '', name_bn: nameBn || '' };
+  }).filter((o) => o.name);
+}
+
 function round6(x) {
   return Math.round(x * 1e6) / 1e6;
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { slugify, uniqueId, nearestSegment, thin, stopsInLineOrder, buildFeatureCollection, parseFeatureCollection };
+  module.exports = {
+    slugify, uniqueId, nearestSegment, thin, stopsInLineOrder, buildFeatureCollection, parseFeatureCollection,
+    operatorsToText, textToOperators,
+  };
 }
 
 // ------------------------------------------------------------------ browser app
@@ -251,8 +274,10 @@ if (typeof window !== 'undefined') {
         return;
       }
       $('labelled').innerHTML = '<table>' + trips.map((t) =>
-        `<tr><td>${t.label}</td><td>${t.route_id || ''}</td><td>${Math.round(t.duration_s / 60)} min</td>` +
-        `<td>${t.stops} stops</td><td><a href="/labelled-trips/${t.id}">download</a></td></tr>`).join('') + '</table>';
+        `<tr><td>${t.label}</td><td>${escapeHtml(t.bus_name || t.route_id || '')}</td><td>${Math.round(t.duration_s / 60)} min</td>` +
+        `<td>${t.stops} stops</td><td><a href="/labelled-trips/${t.id}">download</a></td>` +
+        `<td>${t.label === 'bus' ? `<button class="btn" data-draft="${escapeHtml(t.id)}" title="Start a new route from this ride">Make route</button>` : ''}</td></tr>`).join('') + '</table>';
+      $('labelled').querySelectorAll('[data-draft]').forEach((b) => { b.onclick = () => routeFromTrip(b.dataset.draft); });
     } catch (e) {
       $('labelled').textContent = e.message;
     }
@@ -294,10 +319,30 @@ if (typeof window !== 'undefined') {
     $('msg').className = '';
   }
 
+  async function routeFromTrip(tripId) {
+    try {
+      const fc = await api(`/admin/labelled-trips/${encodeURIComponent(tripId)}/route-draft`);
+      const route = parseFeatureCollection(fc);
+      route.id = uniqueId(route.id, new Set(app.routes.map((r) => r.id)));
+      route.isNew = true;
+      app.original = JSON.stringify(route);
+      showTab('routes');
+      setEditing(route);
+      fillForm();
+      fitTo(route.line);
+      message('Draft route from the recorded ride. Rename the stops, fix the company name, snap to roads if needed, then save.', true);
+    } catch (e) {
+      message(`Could not make a route: ${e.message}`, false);
+      showTab('routes');
+    }
+  }
+
   function newRoute() {
     const taken = new Set(app.routes.map((r) => r.id));
     const id = uniqueId('D', taken);
-    const route = { id, name: '', name_bn: '', color: '#8E24AA', note: '', line: [], stops: [], isNew: true };
+    const route = {
+      id, name: '', name_bn: '', color: '#8E24AA', note: '', operators: [], aliases: [], snapped: false, line: [], stops: [], isNew: true,
+    };
     app.original = JSON.stringify(route);
     setEditing(route);
     fillForm();
@@ -311,6 +356,8 @@ if (typeof window !== 'undefined') {
     $('f-id').disabled = !r.isNew;
     $('f-name').value = r.name;
     $('f-name-bn').value = r.name_bn;
+    $('f-operators').value = operatorsToText(r.operators);
+    $('f-aliases').value = (r.aliases || []).join(', ');
     $('f-color').value = /^#[0-9a-fA-F]{6}$/.test(r.color) ? r.color : '#1E88E5';
     $('delete-route').style.display = r.isNew ? 'none' : '';
   }
@@ -443,6 +490,7 @@ if (typeof window !== 'undefined') {
       const data = await res.json();
       if (data.code !== 'Ok') throw new Error(data.message || data.code);
       r.line = data.routes[0].geometry.coordinates;
+      r.snapped = true;
       render();
       message(`Snapped: ${r.line.length} points, ${(data.routes[0].distance / 1000).toFixed(1)} km. Check it, then save.`, true);
     } catch (e) {
@@ -455,6 +503,8 @@ if (typeof window !== 'undefined') {
     r.id = $('f-id').value.trim();
     r.name = $('f-name').value.trim();
     r.name_bn = $('f-name-bn').value.trim();
+    r.operators = textToOperators($('f-operators').value);
+    r.aliases = $('f-aliases').value.split(',').map((a) => a.trim()).filter(Boolean);
     r.color = $('f-color').value;
     const body = JSON.stringify(buildFeatureCollection(r));
     try {

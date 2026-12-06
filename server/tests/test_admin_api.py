@@ -86,3 +86,20 @@ def test_create_and_delete_route(admin):
     assert admin.delete("/admin/routes/D", headers=H).json() == {"ok": True}
     assert "D" not in {x["id"] for x in admin.get("/routes").json()}
     assert admin.delete("/admin/routes/D", headers=H).status_code == 404
+
+
+def test_route_draft_from_recorded_ride(admin):
+    lines = [json.dumps({"type": "meta", "version": 1, "label": "bus", "bus_name": "Test Paribahan", "started": 1802224800000})]
+    for i in range(60):
+        lines.append(
+            json.dumps({"type": "fix", "ts": 1802224800000 + i * 5000, "lat": 23.80 - i * 0.0005, "lon": 90.40, "accuracy_m": 8})
+        )
+    trip = admin.post("/labelled-trips", content="\n".join(lines)).json()
+    assert trip["bus_name"] == "Test Paribahan"
+    fc = admin.get(f"/admin/labelled-trips/{trip['id']}/route-draft").json()
+    props = fc["features"][0]["properties"]
+    assert props["id"] == "test-paribahan" and props["operators"][0]["name"] == "Test Paribahan"
+    saved = admin.post("/admin/routes", json=fc, headers=H)
+    assert saved.status_code == 200, saved.text
+    assert "test-paribahan" in {r["id"] for r in admin.get("/routes").json()}
+    assert admin.get("/admin/labelled-trips/nope-nope-nope/route-draft").status_code == 404

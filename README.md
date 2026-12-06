@@ -16,6 +16,7 @@ When a rider with the app boards a bus, the app detects the ride on the device, 
 - [Tech stack](#tech-stack)
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
+- [Adding every Dhaka bus](#adding-every-dhaka-bus)
 - [Simulator and evaluation](#simulator-and-evaluation)
 - [API overview](#api-overview)
 - [Privacy](#privacy)
@@ -37,6 +38,9 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 **Server (working)**
 - WebSocket and HTTP ingest with validation: mock locations, impossible jumps, bad accuracy, rate limits
 - Route matching: which route and which direction a phone is riding, with "route A or B" while routes share a road
+- Built for hundreds of routes: bus company names (Bangla and English), forgiving search (Ramjan = Romjan = Ramzan = রমজান), a spatial index so matching stays fast
+- "Which bus are you on?": a rider's answer tells apart companies that share the same road
+- "When will it reach me?": arrival time of each bus at *your* place, not just at a stop, and a list of buses near you
 - Rider fusion: several riders on one bus become one bus; trust-weighted median position
 - Arrival estimates: distance/speed baseline plus a learned per-segment, per-hour model
 - Live updates to viewers over WebSocket; optional Redis fan-out
@@ -48,7 +52,7 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Offline evaluation against ground truth ([results](docs/evaluation.md))
 
 **Website (working, at `/`)**
-- The rider app in any browser: live buses on a map, arrival times, ride sharing while the page is open
+- The rider app in any browser: find your bus by name, see where it is and when it reaches you, buses near you, arrival times at a stop, ride sharing while the page is open
 - Installable on a phone (Add to Home screen) and opens like an app; Bangla and English
 
 **Rider app (Android, working)**
@@ -61,6 +65,11 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 **Admin web (working, at `/admin`)**
 - Live dashboard: every bus on one map, pings accepted and dropped by reason, labelled trips to download
 - Route and stop editor: drag line points and stops, add and remove them, snap a route to real roads, save with validation
+- Bus company names and other spellings per route; **Make route** turns a rider's recorded bus ride into a new route
+
+**Route tools (working)**
+- Bulk import: bus companies and their stops from two CSV files ([guide](data/import/README.md))
+- Snap every imported route to real roads in one command (free OSRM demo server)
 
 ## How it works
 
@@ -111,7 +120,9 @@ buskothay/
 ├── server/
 │   ├── buskothay/          # server package
 │   │   ├── geo.py          # projection and distance helpers
-│   │   ├── routes.py       # routes, stops, distance along a route
+│   │   ├── routes.py       # routes, bus companies, stops, spatial index
+│   │   ├── search.py       # forgiving bus and stop name search
+│   │   ├── route_draft.py  # route files from stop lists and recorded rides
 │   │   ├── validation.py   # drops broken, spoofed and impossible pings
 │   │   ├── matching.py     # which route and direction a phone is on
 │   │   ├── fusion.py       # riders -> buses
@@ -123,8 +134,10 @@ buskothay/
 │   ├── Dockerfile
 │   └── requirements.txt
 ├── simulator/              # synthetic trips, replay, evaluation
+├── tools/                  # import_routes.py (CSV -> routes), snap_routes.py (follow real roads)
 ├── data/
-│   ├── routes/             # pilot routes and stops (GeoJSON)
+│   ├── routes/             # routes and stops (GeoJSON), one file per bus route
+│   ├── import/             # stop list and bus list (CSV) for bulk import
 │   └── traces/sample/      # sample trips for replay
 ├── infra/                  # docker-compose.yml
 ├── docs/                   # PRD and evaluation results
@@ -136,7 +149,7 @@ buskothay/
 │       └── ui/             # Compose screens and the map
 ```
 
-The three routes in `data/routes` are **samples**: straight lines between main stops with approximate coordinates. Redraw them along the real roads before the pilot: open the admin web, pick a route, press **Snap to roads**, check and save.
+The three routes in `data/routes` are **samples** (*Demo Paribahan A, B, C*): straight lines between main stops with approximate coordinates. Redraw them along the real roads before the pilot: open the admin web, pick a route, press **Snap to roads**, check and save. To add real bus companies, see [Adding every Dhaka bus](#adding-every-dhaka-bus).
 
 ## Getting started
 
@@ -208,6 +221,18 @@ Saving needs the admin token. Set `ADMIN_TOKEN` (see `.env.example`); if you do 
 
 All settings are optional; see [`.env.example`](.env.example). With Option A, copy it to `.env` and run `uvicorn buskothay.api.main:app --env-file ../.env`.
 
+## Adding every Dhaka bus
+
+BusKothay works the same way for every bus: pick a bus by name (say *Ramjan Paribahan*), press **Where is it? When will it reach me?**, and the website shows where its buses are and how many minutes until one reaches you, worked out from the phones of passengers on board. **📍 Near me** lists every bus that passes within 600 m of you, soonest first.
+
+The server needs each bus's **name and stops in order**. No free, open and complete list of Dhaka's roughly 388 routes exists, so the repository ships 3 sample routes and the tools to add the rest quickly:
+
+1. **Bulk import:** write the bus companies and their stops in `data/import/buses.csv`, run `python -m tools.import_routes --buses data/import/buses.csv`, then `python -m tools.snap_routes` to follow the real roads. A starter list of about 50 Dhaka stops is included. Step-by-step guide: [`data/import/README.md`](data/import/README.md).
+2. **Admin web:** add or fix one route by hand, including its company name and other spellings.
+3. **Riders map routes:** record a bus ride in the app with the company name; the admin presses **Make route**.
+
+Many companies drive the same roads (Mirpur Road, Pragati Sarani), and GPS alone cannot tell which company's bus a phone is on until the routes split. So the website asks sharers **Which bus are you on?** That answer is a strong hint to route matching; the GPS can still overrule a wrong answer within a few fixes. Without it, a rider on a shared road is shown only once the routes split.
+
 ## Simulator and evaluation
 
 Run from the repository root.
@@ -254,7 +279,11 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/status` | Status page for people, refreshes every 5 s |
 | GET | `/ride-model` | Ride detection v2 weights (used by the website) |
 | GET | `/health` | Liveness check |
-| GET | `/routes` | List routes |
+| GET | `/routes` | List routes, with bus company names |
+| GET | `/search?q=ramjan` | Find buses by company, route or stop name; forgiving spelling, Bangla works |
+| GET | `/near?lat=..&lon=..&radius_m=500` | Buses that pass near a place, with arrival times there |
+| GET | `/routes/{route_id}/eta-to?lat=..&lon=..` | Where a route's buses are and when each reaches a place |
+| GET | `/network` | Every route's line and stops in one download (ride detection) |
 | GET | `/routes/{route_id}` | Route line and stops for both directions |
 | GET | `/routes/{route_id}/stops?direction=0` | Stops on a route, in order |
 | GET | `/routes/{route_id}/buses` | Live buses on a route |
@@ -264,6 +293,7 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/admin` | Admin web: live dashboard and route editor |
 | GET | `/admin/stats` | Counters for the data-quality dashboard |
 | GET | `/admin/routes/{route_id}/geojson` | A route file, for editing |
+| GET | `/admin/labelled-trips/{id}/route-draft` | A new route drawn from a recorded bus ride |
 | PUT / POST / DELETE | `/admin/routes[/{route_id}]` | Save, create or delete a route (header `X-Admin-Token`) |
 | POST | `/labelled-trips` | Upload a trip recorded with the app (JSON Lines) |
 | GET | `/labelled-trips` | List uploaded labelled trips |
@@ -281,9 +311,12 @@ Example ping (`ts` may be ISO-8601 with a timezone, unix seconds or unix millise
   "lon": 90.3687,
   "accuracy_m": 9,
   "speed_mps": 4.2,
-  "is_mock": false
+  "is_mock": false,
+  "route_id": "A"
 }
 ```
+
+`route_id` is optional: the bus the rider says they are on.
 
 Acknowledgement:
 
@@ -321,13 +354,17 @@ Nothing in BusKothay needs a paid service or an API key:
 - [x] Admin web: live dashboard and route editor with snap to roads
 - [x] Website (PWA) for computers and phones, installable from the browser
 - [ ] Redraw the 3 pilot routes along real roads (admin → Routes → Snap to roads)
+- [x] Many bus companies: names, search, "near me", arrival time at your place, "which bus are you on?"
+- [x] Bulk route import from CSV, snap to roads, routes from recorded rides
+- [ ] Collect the stop lists of Dhaka's bus companies and import them
+- [ ] "Which bus are you on?" in the Android app (the website has it)
 - [ ] MVP demo (end of week 9)
 - [ ] 2-week live pilot
 - [ ] Evaluation report on real trips and demo video
 
 ## Contributing
 
-Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest`, `ruff check server simulator ml --config server/pyproject.toml` and `node --test server/tests/js/admin.test.cjs server/tests/js/ride.test.cjs` before you push.
+Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest`, `ruff check server simulator ml tools --config server/pyproject.toml` and `node --test server/tests/js/admin.test.cjs server/tests/js/ride.test.cjs` before you push.
 
 ## License
 

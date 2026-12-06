@@ -48,3 +48,22 @@ test('feature collection round trip matches the server format', () => {
   assert.equal(back.name_bn, 'টেস্ট');
   assert.equal(back.stops[0].id, 'one');
 });
+
+test('bus companies and spellings survive the round trip', () => {
+  const ops = a.textToOperators('Ramjan Paribahan | রমজান পরিবহন\n\n  Second Co  \n');
+  assert.deepEqual(ops, [{ name: 'Ramjan Paribahan', name_bn: 'রমজান পরিবহন' }, { name: 'Second Co', name_bn: '' }]);
+  assert.equal(a.operatorsToText(ops), 'Ramjan Paribahan | রমজান পরিবহন\nSecond Co');
+  const route = {
+    id: 'ramjan', name: 'Uttara - Rampura', name_bn: '', color: '#1E88E5', note: '', operators: ops, aliases: ['Romjan'],
+    snapped: true, line: [[90.4, 23.8], [90.42, 23.76]], stops: [],
+  };
+  const fc = a.buildFeatureCollection(route);
+  assert.deepEqual(fc.features[0].properties.operators, ops);
+  const back = a.parseFeatureCollection(fc);
+  assert.deepEqual(back.operators, ops);
+  assert.deepEqual(back.aliases, ['Romjan']);
+  assert.equal(back.snapped, true);
+  // Old files with plain-string operators still load.
+  fc.features[0].properties.operators = ['Plain Name'];
+  assert.deepEqual(a.parseFeatureCollection(fc).operators, [{ name: 'Plain Name', name_bn: '' }]);
+});

@@ -145,3 +145,48 @@ def test_labelled_trip_upload(client):
     assert client.get("/labelled-trips/../../etc").status_code == 404
     bad = client.post("/labelled-trips", content=b'{"type":"fix"}')
     assert bad.status_code == 400 and "meta" in bad.json()["detail"]
+
+
+def test_search_near_and_eta_to_me(client):
+    found = client.get("/search", params={"q": "demo paribahan a"}).json()["routes"]
+    assert found[0]["id"] == "A" and found[0]["operators"][0]["name"] == "Demo Paribahan A"
+    assert {r["id"] for r in client.get("/search", params={"q": "farmgate"}).json()["routes"]} == {"A", "B", "C"}
+    assert client.get("/search", params={"q": ""}).status_code == 422
+
+    detail = client.get("/routes/A").json()
+    stops = detail["stops"]["0"]
+    far = stops[5]  # a place ahead of the riders, on route A
+    client.post("/pings", json=pings_along_route_a(client, n=20))
+    near = client.get("/near", params={"lat": far["lat"], "lon": far["lon"], "radius_m": 300}).json()
+    ids = [r["id"] for r in near["routes"]]
+    assert "A" in ids
+    a = next(r for r in near["routes"] if r["id"] == "A")
+    assert a["walk_m"] < 50 and {d["direction"] for d in a["directions"]} == {0, 1}
+
+    eta = client.get("/routes/A/eta-to", params={"lat": far["lat"], "lon": far["lon"]}).json()
+    assert eta["id"] == "A" and eta["live_buses"] >= 1
+    coming = [b for d in eta["directions"] for b in d["buses"]]
+    assert coming and coming[0]["eta_s"] > 0 and coming[0]["distance_m"] > 0
+    assert eta["next_eta_s"] == min(b["eta_s"] for b in coming)
+    assert client.get("/routes/nope/eta-to", params={"lat": 23.8, "lon": 90.4}).status_code == 404
+    assert client.get("/near", params={"lat": 23.8}).status_code == 422
+
+
+def test_ping_with_route_hint(client):
+    pings = pings_along_route_a(client, n=12, dev="hinted")
+    for p in pings:
+        p["route_id"] = "A"
+    acks = client.post("/pings", json=pings).json()
+    assert all(a["ok"] for a in acks)
+    assert acks[-1]["route_id"] == "A"
+    bad = client.post("/pings", json={**pings[0], "route_id": 7}).json()
+    assert bad[0]["reason"] == "bad_format"
+
+
+def test_network_download(client):
+    net = client.get("/network").json()["routes"]
+    assert {r["id"] for r in net} == {"A", "B", "C"}
+    a = next(r for r in net if r["id"] == "A")
+    assert len(a["line"]) >= 2 and len(a["stops"]) >= 2 and 23 < a["line"][0][0] < 24
+    summary = client.get("/routes").json()[0]
+    assert "to_bn" in summary["directions"][0]

@@ -69,9 +69,11 @@ def median3(values: list[float]) -> list[float]:
 
 @dataclass(slots=True)
 class _Track:
-    loglik: float = 0.0
+    loglik: float = 0.0  # as of the fix numbered ``seen``
     s: float | None = None
     offset: float = math.inf
+    seen: int = -1  # number of the last fix this route variant was near
+    mark: float = 0.0  # far-cost total when loglik was last updated
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,8 +102,14 @@ class DeviceMatcher:
         self.reset()
 
     def reset(self) -> None:
-        self.tracks: dict[str, _Track] = {k: _Track() for k in self.network.variants}
-        self.along: dict[str, list[float]] = {r: [] for r in self.network.routes}
+        # Only route variants that have been near the phone get a track. A
+        # variant that is far away costs ``outlier_cost`` per fix; instead of
+        # charging every far variant on every fix, the total is kept once
+        # (``far_total``) and each track settles its bill when it comes near.
+        self.tracks: dict[str, _Track] = {}
+        self.along: dict[str, list[float]] = {}
+        self.far_total = 0.0
+        self.n_fixes = 0
         self.last_t: float | None = None
         self.n_on = 0
         self.off_count = 0
@@ -112,7 +120,7 @@ class DeviceMatcher:
     # ---------------------------------------------------------------- helpers
     def _direction_evidence(self, route_id: str) -> tuple[float, float, float]:
         """(log-lik direction 0, log-lik direction 1, distance moved along the route)."""
-        u = self.along[route_id]
+        u = self.along.get(route_id, [])
         if len(u) < 3:
             return 0.0, 0.0, 0.0
         sm = median3(u)
@@ -123,7 +131,15 @@ class DeviceMatcher:
         return ll0 - top, ll1 - top, abs(sm[-1] - sm[0])
 
     # ----------------------------------------------------------------- update
-    def update(self, t: float, x: float, y: float, accuracy_m: float) -> MatchResult:
+    def update(
+        self,
+        t: float,
+        x: float,
+        y: float,
+        accuracy_m: float,
+        route_hint: str | None = None,
+    ) -> MatchResult:
+        """Add one fix. ``route_hint`` is the route the rider says they are on."""
         p = self.p
         new_trip = self.last_t is None or self.n_on == 0
         if self.last_t is not None and t - self.last_t > p.trip_gap_s:
@@ -132,34 +148,46 @@ class DeviceMatcher:
         dt = None if self.last_t is None else max(t - self.last_t, 0.0)
 
         sigma = max(accuracy_m, p.gps_sigma_m)
+        far_before = self.far_total
+        self.far_total += p.outlier_cost
+        fix_no = self.n_fixes
+        self.n_fixes += 1
         min_offset = math.inf
-        for key, variant in self.network.variants.items():
-            tr = self.tracks[key]
-            lower_bound = variant.bbox_distance(x, y)
-            if lower_bound > p.emission_cap_m:
-                tr.loglik -= p.outlier_cost
-                tr.s = None
-                tr.offset = lower_bound
-                continue
-            if tr.s is not None and dt is not None:
-                proj = variant.project(
-                    x,
-                    y,
-                    s_min=tr.s - p.window_margin_m,
-                    s_max=tr.s + p.max_bus_speed_mps * dt + p.window_margin_m,
-                )
-            else:
-                proj = variant.project(x, y)
-            d = proj.offset
-            min_offset = min(min_offset, d)
-            tr.loglik -= min(0.5 * (d / sigma) ** 2, p.outlier_cost)
-            tr.s = proj.s
-            tr.offset = d
-            if variant.direction == 0 and d <= p.outlier_sigmas * sigma:
-                hist = self.along[variant.route_id]
-                hist.append(proj.s)
-                if len(hist) > MAX_HISTORY:
-                    del hist[0]
+        near: list[str] = []
+        for route_id in self.network.routes_near_xy(x, y):
+            for variant in self.network.routes[route_id].variants:
+                if variant.bbox_distance(x, y) > p.emission_cap_m:
+                    continue
+                key = variant.key
+                tr = self.tracks.get(key)
+                if tr is None:
+                    tr = self.tracks[key] = _Track()
+                continuing = tr.seen == fix_no - 1 and tr.s is not None and dt is not None
+                if continuing:
+                    proj = variant.project(
+                        x,
+                        y,
+                        s_min=tr.s - p.window_margin_m,  # type: ignore[operator]
+                        s_max=tr.s + p.max_bus_speed_mps * dt + p.window_margin_m,  # type: ignore[operator]
+                    )
+                else:
+                    proj = variant.project(x, y)
+                d = proj.offset
+                if d > p.emission_cap_m:
+                    continue  # stays "far"; its bill is settled later
+                before = tr.loglik - (far_before - tr.mark)
+                tr.loglik = before - min(0.5 * (d / sigma) ** 2, p.outlier_cost)
+                tr.mark = self.far_total
+                tr.seen = fix_no
+                tr.s = proj.s
+                tr.offset = d
+                near.append(key)
+                min_offset = min(min_offset, d)
+                if variant.direction == 0 and d <= p.outlier_sigmas * sigma:
+                    hist = self.along.setdefault(variant.route_id, [])
+                    hist.append(proj.s)
+                    if len(hist) > MAX_HISTORY:
+                        del hist[0]
 
         self.last_t = t
         if min_offset <= p.max_offset_m:
@@ -175,17 +203,24 @@ class DeviceMatcher:
                 self.last_t = t
             return MatchResult(False, None, 0.0, False, (), {}, None, new_trip, self.n_on)
 
-        # Posterior over the variants near the phone.
+        # Posterior over the variants near the phone. A rider's own word about
+        # which bus they are on is a strong prior, but the GPS can still
+        # overrule it: a far fix costs at most outlier_cost, so a wrong hint
+        # loses after a few fixes off that route.
         direction: dict[str, tuple[float, float, float]] = {}
         scores = []
-        for key, tr in self.tracks.items():
-            if tr.offset > p.max_offset_m or tr.s is None:
+        for key in near:
+            tr = self.tracks[key]
+            if tr.offset > p.max_offset_m:
                 continue
             v = self.network.variants[key]
             if v.route_id not in direction:
                 direction[v.route_id] = self._direction_evidence(v.route_id)
             ll0, ll1, _ = direction[v.route_id]
-            scores.append((key, tr.loglik + (ll0 if v.direction == 0 else ll1)))
+            score = tr.loglik + (ll0 if v.direction == 0 else ll1)
+            if route_hint is not None and v.route_id == route_hint:
+                score += p.hint_log_prior
+            scores.append((key, score))
         top = max(sc for _, sc in scores)
         weights = [(k, math.exp(sc - top)) for k, sc in scores]
         total = sum(w for _, w in weights)
@@ -235,12 +270,22 @@ class RouteMatcher:
     params: MatchingParams = field(default_factory=MatchingParams)
     _devices: dict[str, DeviceMatcher] = field(default_factory=dict)
 
-    def update(self, device_id: str, t: float, lat: float, lon: float, accuracy_m: float) -> MatchResult:
+    def update(
+        self,
+        device_id: str,
+        t: float,
+        lat: float,
+        lon: float,
+        accuracy_m: float,
+        route_hint: str | None = None,
+    ) -> MatchResult:
         dm = self._devices.get(device_id)
         if dm is None:
             dm = self._devices[device_id] = DeviceMatcher(self.network, self.params)
         x, y = self.network.proj.to_xy(lat, lon)
-        return dm.update(t, x, y, accuracy_m)
+        if route_hint is not None and route_hint not in self.network.routes:
+            route_hint = None
+        return dm.update(t, x, y, accuracy_m, route_hint)
 
     def forget(self, device_id: str) -> None:
         self._devices.pop(device_id, None)

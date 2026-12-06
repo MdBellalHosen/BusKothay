@@ -24,6 +24,18 @@ class JsonTest {
     }
 
     @Test
+    fun parsesBusCompanies() {
+        val routes = Json.parseRoutes(
+            """[{"id":"ramjan","name":"Abdullahpur - Gulistan","name_bn":"","color":"#546E7A","length_m":17807,
+               "operators":[{"name":"Ramjan Paribahan","name_bn":"রমজান পরিবহন"},"Second Co",{"name":""}],
+               "aliases":["Romjan"],"snapped":false,"directions":[]},
+               {"id":"A","name":"Old","color":"#1E88E5","directions":[]}]""",
+        )
+        assertEquals(listOf(Operator("Ramjan Paribahan", "রমজান পরিবহন"), Operator("Second Co")), routes[0].operators)
+        assertTrue(routes[1].operators.isEmpty())
+    }
+
+    @Test
     fun parsesRouteDetail() {
         val d = Json.parseRouteDetail(
             """{"id":"B","name":"Mohammadpur - Gulistan","name_bn":"","color":"#43A047","length_m":7254,

@@ -54,6 +54,8 @@
     <string name="recorder_how">আপনি কীভাবে যাচ্ছেন?</string>
     <string name="recorder_which_route">কোন বাস রুট?</string>
     <string name="recorder_route_unknown">নিশ্চিত নই</string>
+    <string name="recorder_bus_name">বাস কোম্পানির নাম (বাসের গায়ে যা লেখা)</string>
+    <string name="recorder_bus_name_hint">ঐচ্ছিক। তালিকায় না থাকা বাসের জন্য: অ্যাডমিন আপনার যাত্রা থেকে নতুন রুট বানাতে পারবেন।</string>
     <string name="recorder_start">রেকর্ড শুরু করুন</string>
     <string name="recorder_recording">রেকর্ড হচ্ছে: %1$s</string>
     <string name="recorder_counts">%1$d মিনিট · %2$dটি অবস্থান · %3$dটি স্টপ চিহ্নিত</string>

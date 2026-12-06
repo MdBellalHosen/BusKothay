@@ -21,6 +21,7 @@ from .trips import JsonlTripStore, TripRecorder
 from .validation import Validator
 
 LEARN_STEP_M = 100.0  # learn pace over stretches of at least this length
+PASSED_TOLERANCE_M = 30.0  # a bus this little past you is "here now", not gone
 
 
 @dataclass(frozen=True)
@@ -82,7 +83,7 @@ class Pipeline:
         self.counters["accepted"] += 1
         dev = ping.device_id
         self._last_seen[dev] = now
-        match = self.matcher.update(dev, ping.ts, ping.lat, ping.lon, ping.accuracy_m)
+        match = self.matcher.update(dev, ping.ts, ping.lat, ping.lon, ping.accuracy_m, ping.route_id)
         if match.new_trip:
             self._end_trip(dev)
         if not match.on_network:
@@ -183,6 +184,75 @@ class Pipeline:
                     }
                 )
         out.sort(key=lambda e: e["eta_s"])
+        return out
+
+    def etas_to_point(
+        self,
+        lat: float,
+        lon: float,
+        routes: list[tuple[str, float]],
+        now: float | None = None,
+        views: dict[str, list[BusView]] | None = None,
+        max_buses: int = 3,
+    ) -> list[dict]:
+        """Arrival times of live buses at a place, for "where is my bus" and "near me".
+
+        ``routes`` is a list of (route id, walking distance to the route). The
+        place is put on each direction of each route; every bus behind it on
+        that direction gets an arrival estimate. Buses that already passed are
+        left out.
+        """
+        now = time.time() if now is None else now
+        views = views if views is not None else self.bus_views(now)
+        hour = hour_of_day(now, self.tz_offset_h)
+        x, y = self.network.proj.to_xy(lat, lon)
+        out = []
+        for route_id, walk_m in routes:
+            route = self.network.routes[route_id]
+            item = route.to_summary()
+            item["walk_m"] = round(walk_m)
+            item["live_buses"] = sum(len(views.get(v.key, [])) for v in route.variants)
+            dirs = []
+            for variant in route.variants:
+                s_here = variant.project(x, y).s
+                towards = variant.stops[-1].stop if variant.stops else None
+                buses = []
+                for v in views.get(variant.key, []):
+                    gap = s_here - v.s
+                    if gap < -PASSED_TOLERANCE_M:
+                        continue  # already went by
+                    eta = 0.0 if gap <= 0 else self.eta.estimate(variant.key, v.s, v.avg_speed_mps, s_here, hour)
+                    if eta is None:
+                        continue
+                    buses.append(
+                        {
+                            "bus_id": v.id,
+                            "eta_s": round(eta),
+                            "distance_m": round(max(gap, 0.0)),
+                            "lat": round(v.lat, 6),
+                            "lon": round(v.lon, 6),
+                            "riders": v.riders,
+                            "confirmed": v.confirmed,
+                            "age_s": round(v.age_s, 1),
+                        }
+                    )
+                buses.sort(key=lambda b: b["eta_s"])
+                lat_on, lon_on = variant.latlon_at(s_here)
+                dirs.append(
+                    {
+                        "direction": variant.direction,
+                        "towards": towards.name if towards else None,
+                        "towards_bn": towards.name_bn if towards else None,
+                        "s_m": round(s_here),
+                        "board_lat": round(lat_on, 6),
+                        "board_lon": round(lon_on, 6),
+                        "buses": buses[:max_buses],
+                    }
+                )
+            item["directions"] = dirs
+            soonest = [d["buses"][0]["eta_s"] for d in dirs if d["buses"]]
+            item["next_eta_s"] = min(soonest) if soonest else None
+            out.append(item)
         return out
 
     def stats(self) -> dict:

@@ -9,6 +9,13 @@
         "name": "Mirpur 10 - Motijheel",
         "name_bn": "মিরপুর ১০ - মতিঝিল",
         "color": "#1E88E5",
+        "operators": [
+          {
+            "name": "Demo Paribahan A",
+            "name_bn": "ডেমো পরিবহন এ"
+          }
+        ],
+        "snapped": false,
         "note": "Sample route: a straight line between main stops with approximate coordinates. Redraw it along the real road (admin editor or a recorded ride) before the pilot."
       },
       "geometry": {

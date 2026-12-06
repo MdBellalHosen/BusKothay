@@ -10,7 +10,11 @@ GET  /                           web app (installable PWA): live buses, arrivals
 GET  /status                     status page for people (refreshes every 5 s)
 GET  /ride-model                 ride detection v2 weights, for the web app
 GET  /health                     liveness check
-GET  /routes                     all routes
+GET  /routes                     all routes (with bus company names)
+GET  /network                    every route's line and stops in one download (for ride detection)
+GET  /search?q=                  find buses by company, route or stop name (Ramjan, Romjan, রমজান...)
+GET  /near?lat=&lon=             buses that pass near a place, with arrival times there
+GET  /routes/{route_id}/eta-to?lat=&lon=   where this route's buses are and when they reach a place
 GET  /routes/{route_id}          one route: line and stops for both directions
 GET  /routes/{route_id}/buses    live buses on a route right now
 GET  /stops                      all stops and the routes that serve them
@@ -258,6 +262,55 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/routes")
     def list_routes() -> list[dict]:
         return [r.to_summary() for r in state.network.routes.values()]
+
+    @app.get("/network")
+    def network() -> dict:
+        """All route lines and stops, compact: [lat, lon] pairs rounded to ~1 m."""
+        out = []
+        for r in state.network.routes.values():
+            out.append(
+                {
+                    "id": r.id,
+                    "line": [[round(lat, 5), round(lon, 5)] for lat, lon in r.coords_latlon],
+                    "stops": [[round(s.lat, 5), round(s.lon, 5)] for s in r.stops],
+                }
+            )
+        return {"routes": out}
+
+    @app.get("/search")
+    def search(q: str = Query(..., min_length=1, max_length=60), limit: int = Query(30, ge=1, le=100)) -> dict:
+        views = state.pipeline.bus_views()
+        routes = []
+        for route, why in state.network.search(q, limit):
+            item = route.to_summary()
+            item["matched"] = why
+            item["live_buses"] = sum(len(views.get(v.key, [])) for v in route.variants)
+            routes.append(item)
+        return {"query": q, "routes": routes}
+
+    @app.get("/near")
+    def near(
+        lat: float = Query(..., ge=-90, le=90),
+        lon: float = Query(..., ge=-180, le=180),
+        radius_m: float = Query(500, ge=50, le=3000),
+        limit: int = Query(30, ge=1, le=100),
+    ) -> dict:
+        found = state.network.routes_near(lat, lon, radius_m)[:limit]
+        items = state.pipeline.etas_to_point(lat, lon, [(r.id, d) for r, d in found])
+        # Routes with a bus on its way first, soonest first; then the rest by walking distance.
+        items.sort(key=lambda it: (it["next_eta_s"] is None, it["next_eta_s"] or 0, it["walk_m"]))
+        return {"lat": lat, "lon": lon, "radius_m": radius_m, "routes": items}
+
+    @app.get("/routes/{route_id}/eta-to")
+    def eta_to(
+        route_id: str,
+        lat: float = Query(..., ge=-90, le=90),
+        lon: float = Query(..., ge=-180, le=180),
+    ) -> dict:
+        route = _route_or_404(route_id)
+        x, y = state.network.proj.to_xy(lat, lon)
+        walk = route.variants[0].project(x, y).offset
+        return state.pipeline.etas_to_point(lat, lon, [(route_id, walk)], max_buses=5)[0]
 
     @app.get("/routes/{route_id}")
     def get_route(route_id: str) -> dict:

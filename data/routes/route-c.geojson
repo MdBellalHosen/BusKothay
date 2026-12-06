@@ -9,6 +9,13 @@
         "name": "Uttara - Shahbag",
         "name_bn": "উত্তরা - শাহবাগ",
         "color": "#E53935",
+        "operators": [
+          {
+            "name": "Demo Paribahan C",
+            "name_bn": "ডেমো পরিবহন সি"
+          }
+        ],
+        "snapped": false,
         "note": "Sample route: a straight line between main stops with approximate coordinates. Redraw it along the real road (admin editor or a recorded ride) before the pilot."
       },
       "geometry": {
