@@ -26,6 +26,15 @@ object Json {
         directions = o.optJSONArray("directions")?.mapObjects {
             DirectionInfo(it.getInt("direction"), it.strOrNull("from"), it.strOrNull("to"))
         } ?: emptyList(),
+        operators = o.optJSONArray("operators")?.let { arr ->
+            (0 until arr.length()).mapNotNull { i ->
+                when (val item = arr.get(i)) {
+                    is JSONObject -> Operator(item.optString("name", ""), item.optString("name_bn", ""))
+                    is String -> Operator(item)
+                    else -> null
+                }
+            }.filter { it.name.isNotBlank() }
+        } ?: emptyList(),
     )
 
     private fun stop(o: JSONObject) = StopInfo(

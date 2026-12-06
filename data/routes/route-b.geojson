@@ -9,6 +9,13 @@
         "name": "Mohammadpur - Gulistan",
         "name_bn": "মোহাম্মদপুর - গুলিস্তান",
         "color": "#43A047",
+        "operators": [
+          {
+            "name": "Demo Paribahan B",
+            "name_bn": "ডেমো পরিবহন বি"
+          }
+        ],
+        "snapped": false,
         "note": "Sample route: a straight line between main stops with approximate coordinates. Redraw it along the real road (admin editor or a recorded ride) before the pilot."
       },
       "geometry": {

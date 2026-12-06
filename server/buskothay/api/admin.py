@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import FileResponse
 
+from ..labelled import parse_trip
+from ..route_draft import draft_from_trip
 from ..route_files import RouteFiles
 
 if TYPE_CHECKING:
@@ -52,6 +54,18 @@ def make_admin_router(state: "AppState") -> APIRouter:
     def admin_login(x_admin_token: str | None = Header(default=None)) -> dict:
         require_token(x_admin_token)
         return {"ok": True}
+
+    @router.get("/admin/labelled-trips/{trip_id}/route-draft")
+    def route_draft(trip_id: str, route_id: str | None = None, operator: str | None = None) -> dict:
+        """A new route drawn from a recorded bus ride, for the editor (not saved)."""
+        path = state.labelled.path(trip_id)
+        if path is None:
+            raise HTTPException(status_code=404, detail=f"unknown labelled trip: {trip_id}")
+        try:
+            trip = parse_trip(path.read_text(encoding="utf-8"), name=trip_id)
+            return draft_from_trip(trip, route_id=route_id, operator=operator)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @router.get("/admin/routes/{route_id}/geojson")
     def route_geojson(route_id: str) -> dict:

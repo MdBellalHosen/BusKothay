@@ -57,6 +57,7 @@ class Ping:
     speed_mps: float | None = None
     bearing: float | None = None
     is_mock: bool = False
+    route_id: str | None = None  # the bus the rider says they are on, if they picked one
 
     @classmethod
     def from_dict(cls, d: Any) -> "Ping":
@@ -68,6 +69,9 @@ class Ping:
         if "ts" not in d:
             raise ValueError("missing field: ts")
         accuracy = _num(d, "accuracy_m")
+        route_id = d.get("route_id")
+        if route_id is not None and (not isinstance(route_id, str) or not (1 <= len(route_id) <= 40)):
+            raise ValueError("route_id must be a string of 1 to 40 characters")
         return cls(
             device_id=device_id,
             ts=parse_timestamp(d["ts"]),
@@ -77,4 +81,5 @@ class Ping:
             speed_mps=_num(d, "speed_mps"),
             bearing=_num(d, "bearing"),
             is_mock=bool(d.get("is_mock", False)),
+            route_id=route_id or None,
         )

@@ -4,6 +4,9 @@ data class LatLon(val lat: Double, val lon: Double)
 
 data class DirectionInfo(val direction: Int, val from: String?, val to: String?)
 
+/** A bus company (paribahan) running on a route. */
+data class Operator(val name: String, val nameBn: String = "")
+
 data class RouteSummary(
     val id: String,
     val name: String,
@@ -11,6 +14,7 @@ data class RouteSummary(
     val color: String,
     val lengthM: Int,
     val directions: List<DirectionInfo>,
+    val operators: List<Operator> = emptyList(),
 )
 
 data class StopInfo(

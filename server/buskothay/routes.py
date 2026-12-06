@@ -32,6 +32,17 @@ class Stop:
 
 
 @dataclass(frozen=True, slots=True)
+class Operator:
+    """A bus company (paribahan) that runs buses on a route."""
+
+    name: str
+    name_bn: str = ""
+
+    def to_dict(self) -> dict:
+        return {"name": self.name, "name_bn": self.name_bn}
+
+
+@dataclass(frozen=True, slots=True)
 class StopOnVariant:
     stop: Stop
     s: float  # distance along the variant, metres
@@ -177,6 +188,14 @@ class Route:
     stops: list[Stop]
     variants: tuple[RouteVariant, RouteVariant] = field(repr=False, default=None)  # type: ignore[assignment]
     note: str = ""
+    operators: list[Operator] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
+    snapped: bool = False
+
+    @property
+    def title(self) -> str:
+        """What riders call it: the company name if there is one, else the route name."""
+        return self.operators[0].name if self.operators else self.name
 
     def to_summary(self) -> dict:
         return {
@@ -184,12 +203,17 @@ class Route:
             "name": self.name,
             "name_bn": self.name_bn,
             "color": self.color,
+            "operators": [o.to_dict() for o in self.operators],
+            "aliases": list(self.aliases),
+            "snapped": self.snapped,
             "length_m": round(self.variants[0].length),
             "directions": [
                 {
                     "direction": v.direction,
                     "from": v.stops[0].stop.name if v.stops else None,
                     "to": v.stops[-1].stop.name if v.stops else None,
+                    "from_bn": v.stops[0].stop.name_bn if v.stops else None,
+                    "to_bn": v.stops[-1].stop.name_bn if v.stops else None,
                 }
                 for v in self.variants
             ],
@@ -220,16 +244,90 @@ class Route:
         return d
 
 
+GRID_CELL_M = 500.0  # spatial index cell size
+GRID_PAD_M = 250.0  # routes are indexed this far beyond their line
+
+
 class RouteNetwork:
-    """All routes, stops and route variants known to the server."""
+    """All routes, stops and route variants known to the server.
+
+    A grid index finds the routes near a point without looking at every
+    route, so a network of several hundred Dhaka routes stays fast.
+    """
 
     def __init__(self, routes: list[Route], proj: LocalProjection = DHAKA) -> None:
         self.proj = proj
         self.routes: dict[str, Route] = {}
         self.variants: dict[str, RouteVariant] = {}
         self.stops: dict[str, Stop] = {}
+        self._grid: dict[tuple[int, int], set[str]] = {}
         for route in routes:
             self._add(route)
+
+    # ---------------------------------------------------------------- spatial
+    def _index_route(self, route: Route) -> None:
+        v = route.variants[0]
+        pad = GRID_PAD_M
+        for i in range(len(v.xs) - 1):
+            x0, x1 = sorted((v.xs[i], v.xs[i + 1]))
+            y0, y1 = sorted((v.ys[i], v.ys[i + 1]))
+            for cx in range(math.floor((x0 - pad) / GRID_CELL_M), math.floor((x1 + pad) / GRID_CELL_M) + 1):
+                for cy in range(math.floor((y0 - pad) / GRID_CELL_M), math.floor((y1 + pad) / GRID_CELL_M) + 1):
+                    self._grid.setdefault((cx, cy), set()).add(route.id)
+
+    def routes_near_xy(self, x: float, y: float, radius_m: float = 0.0) -> set[str]:
+        """Route ids that may pass within GRID_PAD_M + radius_m of (x, y).
+
+        Every route that really is that close is in the result; a few more may be.
+        """
+        r = max(radius_m, 0.0)
+        out: set[str] = set()
+        for cx in range(math.floor((x - r) / GRID_CELL_M), math.floor((x + r) / GRID_CELL_M) + 1):
+            for cy in range(math.floor((y - r) / GRID_CELL_M), math.floor((y + r) / GRID_CELL_M) + 1):
+                out |= self._grid.get((cx, cy), set())
+        return out
+
+    def routes_near(self, lat: float, lon: float, radius_m: float) -> list[tuple[Route, float]]:
+        """(route, walking-line distance in metres) for routes within radius_m, nearest first."""
+        x, y = self.proj.to_xy(lat, lon)
+        out = []
+        for rid in self.routes_near_xy(x, y, max(radius_m - GRID_PAD_M, 0.0)):
+            route = self.routes[rid]
+            d = route.variants[0].project(x, y).offset
+            if d <= radius_m:
+                out.append((route, d))
+        out.sort(key=lambda item: item[1])
+        return out
+
+    # ----------------------------------------------------------------- search
+    def search(self, query: str, limit: int = 30) -> list[tuple[Route, str]]:
+        """Routes whose company, name, alias or stops match the query, best first.
+
+        Matching forgives the usual spelling differences of Bangla names in
+        English letters (Ramjan, Romjan, Ramzan) and also works in Bangla.
+        """
+        from .search import match_score
+
+        scored = []
+        for route in self.routes.values():
+            best = (0.0, "")
+            fields: list[tuple[str, str, float]] = []
+            for op in route.operators:
+                fields += [(op.name, "operator", 1.0), (op.name_bn, "operator", 1.0)]
+            fields += [(a, "alias", 0.95) for a in route.aliases]
+            fields += [(route.name, "name", 0.9), (route.name_bn, "name", 0.9), (route.id, "id", 0.9)]
+            for st in route.stops:
+                fields += [(st.name, "stop", 0.6), (st.name_bn, "stop", 0.6)]
+            for text, why, weight in fields:
+                if not text:
+                    continue
+                sc = match_score(query, text) * weight
+                if sc > best[0]:
+                    best = (sc, why)
+            if best[0] > 0:
+                scored.append((best[0], route, best[1]))
+        scored.sort(key=lambda item: (-item[0], item[1].title.lower()))
+        return [(route, why) for _, route, why in scored[:limit]]
 
     def _add(self, route: Route) -> None:
         if route.id in self.routes:
@@ -249,6 +347,7 @@ class RouteNetwork:
             placed.sort(key=lambda item: item[0])
             variant.stops = [StopOnVariant(stop=st, s=s, index=i) for i, (s, st) in enumerate(placed)]
         route.variants = (fwd, rev)
+        self._index_route(route)
         self.routes[route.id] = route
         self.variants[fwd.key] = fwd
         self.variants[rev.key] = rev
@@ -313,6 +412,19 @@ def route_from_geojson(data: dict, source: str = "<geojson>") -> Route:
     if line is None:
         raise ValueError(f"{source}: no feature with properties.kind = 'route'")
     props, coords = line
+    operators = []
+    raw_ops = props.get("operators") or []
+    if not isinstance(raw_ops, list):
+        raise ValueError(f"{source}: operators must be a list")
+    for op in raw_ops:
+        if isinstance(op, str):
+            op = {"name": op}
+        if not isinstance(op, dict) or not str(op.get("name", "")).strip():
+            raise ValueError(f"{source}: each operator needs a name")
+        operators.append(Operator(name=str(op["name"]).strip(), name_bn=str(op.get("name_bn", "")).strip()))
+    aliases = props.get("aliases") or []
+    if not isinstance(aliases, list):
+        raise ValueError(f"{source}: aliases must be a list")
     return Route(
         id=str(props["id"]),
         name=str(props.get("name", props["id"])),
@@ -321,4 +433,7 @@ def route_from_geojson(data: dict, source: str = "<geojson>") -> Route:
         coords_latlon=[(float(lat), float(lon)) for lon, lat, *_ in coords],
         stops=stops,
         note=str(props.get("note", "")),
+        operators=operators,
+        aliases=[str(a).strip() for a in aliases if str(a).strip()],
+        snapped=bool(props.get("snapped", False)),
     )

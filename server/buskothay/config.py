@@ -45,6 +45,7 @@ class MatchingParams:
     candidate_probability: float = 0.25
     off_network_pings: int = 3
     trip_gap_s: float = 120.0  # silence longer than this starts a new trip
+    hint_log_prior: float = 8.0  # weight of "I am on bus X" (log-odds), see matching.py
 
 
 @dataclass

@@ -69,7 +69,11 @@ class TripRecorderService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ACTION_START -> start(intent.getStringExtra(EXTRA_LABEL) ?: "other", intent.getStringExtra(EXTRA_ROUTE))
+            ACTION_START -> start(
+                intent.getStringExtra(EXTRA_LABEL) ?: "other",
+                intent.getStringExtra(EXTRA_ROUTE),
+                intent.getStringExtra(EXTRA_BUS_NAME) ?: "",
+            )
             ACTION_STOP_TAP -> markStop()
             ACTION_FINISH -> {
                 stopSelf()
@@ -80,7 +84,7 @@ class TripRecorderService : Service() {
     }
 
     @SuppressLint("MissingPermission") // checked below
-    private fun start(label: String, routeId: String?) {
+    private fun start(label: String, routeId: String?, busName: String) {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(label), type)
         if (writer != null) return
@@ -92,7 +96,7 @@ class TripRecorderService : Service() {
         }
         val now = System.currentTimeMillis()
         val file = TripLogWriter.folder(filesDir).resolve(TripLogWriter.fileName(now, label))
-        writer = TripLogWriter(file, label, routeId, now, BuildConfig.VERSION_NAME)
+        writer = TripLogWriter(file, label, routeId, now, BuildConfig.VERSION_NAME, busName)
         val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 5_000L)
             .setMinUpdateIntervalMillis(4_000L)
             .build()
@@ -153,6 +157,7 @@ class TripRecorderService : Service() {
         private const val ACTION_FINISH = "bd.buskothay.app.record.FINISH"
         private const val EXTRA_LABEL = "label"
         private const val EXTRA_ROUTE = "route"
+        private const val EXTRA_BUS_NAME = "bus_name"
 
         private val _status = MutableStateFlow(RecorderStatus())
         val status: StateFlow<RecorderStatus> = _status.asStateFlow()
@@ -161,11 +166,12 @@ class TripRecorderService : Service() {
         private val _savedVersion = MutableStateFlow(0)
         val savedVersion: StateFlow<Int> = _savedVersion.asStateFlow()
 
-        fun start(context: Context, label: String, routeId: String?) {
+        fun start(context: Context, label: String, routeId: String?, busName: String = "") {
             val intent = Intent(context, TripRecorderService::class.java)
                 .setAction(ACTION_START)
                 .putExtra(EXTRA_LABEL, label)
                 .putExtra(EXTRA_ROUTE, routeId)
+                .putExtra(EXTRA_BUS_NAME, busName)
             ContextCompat.startForegroundService(context, intent)
         }
 

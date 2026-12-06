@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .routes import Route, RouteNetwork, route_from_geojson
 
-ROUTE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,20}$")
+ROUTE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 STOP_ID_RE = re.compile(r"^[a-z0-9_-]{1,40}$")
 
 
@@ -38,7 +38,7 @@ class RouteFiles:
             raise ValueError("body must be a GeoJSON FeatureCollection")
         route = route_from_geojson(data, source="upload")
         if not ROUTE_ID_RE.match(route.id):
-            raise ValueError("route id: 1-20 letters, digits, - or _")
+            raise ValueError("route id: 1-40 letters, digits, - or _")
         if replacing is not None and route.id != replacing:
             raise ValueError(f"route id in the file ({route.id}) does not match the URL ({replacing})")
         if len(route.coords_latlon) < 2:

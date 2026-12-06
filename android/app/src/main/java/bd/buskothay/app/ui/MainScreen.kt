@@ -59,6 +59,13 @@ fun localized(name: String, nameBn: String): String {
     return if (lang == "bn" && nameBn.isNotBlank()) nameBn else name
 }
 
+/** What riders call a route: its bus company if known, else "id · name". */
+@Composable
+fun routeTitle(r: RouteSummary): String {
+    val op = r.operators.firstOrNull()
+    return if (op != null) localized(op.name, op.nameBn) else "${r.id} · ${localized(r.name, r.nameBn)}"
+}
+
 fun parseColor(hex: String): Color =
     runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color(0xFF1E88E5))
 
@@ -138,7 +145,7 @@ private fun RouteChips(routes: List<RouteSummary>, selectedId: String?, onSelect
             FilterChip(
                 selected = r.id == selectedId,
                 onClick = { onSelect(r.id) },
-                label = { Text("${r.id} · ${localized(r.name, r.nameBn)}") },
+                label = { Text(routeTitle(r)) },
                 leadingIcon = {
                     Box(
                         Modifier

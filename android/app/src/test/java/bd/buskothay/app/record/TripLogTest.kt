@@ -33,6 +33,13 @@ class TripLogTest {
     }
 
     @Test
+    fun busNameIsWritten() {
+        val file = File(tempDir(), "t.jsonl")
+        TripLogWriter(file, "bus", null, 1_802_224_800_000, "0.1.0", "  Ramjan Paribahan ")
+        assertEquals("Ramjan Paribahan", JSONObject(file.readLines().first()).getString("bus_name"))
+    }
+
+    @Test
     fun unknownRouteIsJsonNull() {
         val file = File(tempDir(), "t.jsonl")
         TripLogWriter(file, "walk", null, 1_802_224_800_000, "0.1.0")

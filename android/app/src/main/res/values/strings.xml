@@ -54,6 +54,8 @@
     <string name="recorder_how">How are you travelling?</string>
     <string name="recorder_which_route">Which bus route?</string>
     <string name="recorder_route_unknown">Not sure</string>
+    <string name="recorder_bus_name">Bus company name (as written on the bus)</string>
+    <string name="recorder_bus_name_hint">Optional. For a bus that is not in the list yet: the admin can turn your ride into a new route.</string>
     <string name="recorder_start">Start recording</string>
     <string name="recorder_recording">Recording: %1$s</string>
     <string name="recorder_counts">%1$d min · %2$d positions · %3$d stops marked</string>

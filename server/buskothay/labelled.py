@@ -4,10 +4,14 @@ A tester picks how they are travelling (bus, rickshaw, CNG, ...), records the
 trip with the app's recorder, and taps "bus at stop" each time the bus stops
 at a bus stop. The file is JSON Lines:
 
-    {"type": "meta", "version": 1, "label": "bus", "route_id": "A", "started": 1802224800000}
+    {"type": "meta", "version": 1, "label": "bus", "route_id": "A", "bus_name": "Ramjan Paribahan", "started": 1802224800000}
     {"type": "fix", "ts": 1802224805000, "lat": 23.80, "lon": 90.36, "accuracy_m": 8, "speed_mps": 6.1}
     {"type": "stop", "ts": 1802224860000, "lat": 23.79, "lon": 90.37}
     {"type": "end", "ts": 1802225400000}
+
+``bus_name`` (optional) is the company name written on the bus. A bus trip
+with a name but no known route is how riders map a new route: the admin
+page turns it into a draft route.
 
 Times are unix milliseconds, as Android reports them. Testers record with
 their consent, so these files keep the full trace; they carry no device ID.
@@ -47,12 +51,14 @@ class LabelledTrip:
     stops: list[tuple[float, float, float]] = field(default_factory=list)  # ts, lat, lon
     ended: float | None = None
     name: str = ""
+    bus_name: str = ""
 
     def summary(self) -> dict:
         return {
             "id": self.name,
             "label": self.label,
             "route_id": self.route_id,
+            "bus_name": self.bus_name,
             "started": round(self.started, 1),
             "duration_s": round((self.fixes[-1].ts - self.fixes[0].ts) if len(self.fixes) > 1 else 0.0),
             "fixes": len(self.fixes),
@@ -101,7 +107,16 @@ def parse_trip(text: str, name: str = "") -> LabelledTrip:
             route_id = d.get("route_id")
             if route_id is not None and not isinstance(route_id, str):
                 raise ValueError("line 1: route_id must be a string or null")
-            trip = LabelledTrip(label=label, route_id=route_id, started=_ms(d.get("started"), what), name=name)
+            bus_name = d.get("bus_name") or ""
+            if not isinstance(bus_name, str) or len(bus_name) > 60:
+                raise ValueError("line 1: bus_name must be text of up to 60 characters")
+            trip = LabelledTrip(
+                label=label,
+                route_id=route_id,
+                started=_ms(d.get("started"), what),
+                name=name,
+                bus_name=bus_name.strip(),
+            )
             continue
         assert trip is not None
         if kind == "fix":
