@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "features": [
+    "mean_speed",
+    "std_speed",
+    "p90_speed",
+    "stopped_share",
+    "stops_per_km",
+    "bus_stop_share",
+    "mean_stop_s",
+    "accel_std"
+  ],
+  "mean": [
+    4.844339,
+    2.38746,
+    7.159717,
+    0.182096,
+    1.154051,
+    0.482053,
+    21.870547,
+    0.286037
+  ],
+  "scale": [
+    2.271957,
+    1.000779,
+    2.674964,
+    0.12068,
+    0.851017,
+    0.391973,
+    12.012188,
+    0.104257
+  ],
+  "weights": [
+    -1.830823,
+    5.74335,
+    -0.433351,
+    0.827621,
+    -0.549165,
+    2.132623,
+    -0.015965,
+    -5.084838
+  ],
+  "bias": 0.876756,
+  "threshold": 0.7,
+  "votes": 6,
+  "window_s": 300.0,
+  "trained_on": "SYNTHETIC: 188 generated trips. Retrain on real labelled trips."
+}

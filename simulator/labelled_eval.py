@@ -24,6 +24,7 @@ from buskothay.geo import haversine_m
 from buskothay.labelled import LabelledTrip, load_dir, parse_trip
 from buskothay.models import Ping
 from buskothay.pipeline import Pipeline
+from buskothay.ride_features import DEFAULT_MODEL, RideClassifier
 from buskothay.ride_rules import RideDetector, RideState
 from buskothay.routes import RouteNetwork
 
@@ -33,9 +34,18 @@ from .synth import build_labelled_trips
 REPO = Path(__file__).resolve().parents[1]
 
 
-def detect_ride(trip: LabelledTrip, network: RouteNetwork) -> tuple[bool, float | None]:
-    """Did the phone's rules call this a bus ride, and after how many seconds?"""
-    det = RideDetector([r.coords_latlon for r in network.routes.values()])
+def detect_ride(
+    trip: LabelledTrip, network: RouteNetwork, classifier: RideClassifier | None = None
+) -> tuple[bool, float | None]:
+    """Did the phone's detector call this a bus ride, and after how many seconds?
+
+    Without a classifier this is version 1 (rules only); with one, version 2.
+    """
+    det = RideDetector(
+        [r.coords_latlon for r in network.routes.values()],
+        classifier=classifier,
+        bus_stops=[(s.lat, s.lon) for s in network.stops.values()],
+    )
     for f in trip.fixes:
         if det.on_fix(f.ts, f.lat, f.lon, f.accuracy_m, f.speed_mps) == RideState.RIDING:
             return True, f.ts - trip.fixes[0].ts
@@ -96,7 +106,7 @@ def run_bus_trip(trip: LabelledTrip, network: RouteNetwork, pace: SegmentPaceMod
     return first, err_base, err_model
 
 
-def evaluate(trips: list[LabelledTrip], network: RouteNetwork) -> str:
+def evaluate(trips: list[LabelledTrip], network: RouteNetwork, classifier: RideClassifier | None = None) -> str:
     rows = []
     # 1) ride detection per travel mode
     by_label: dict[str, Counter] = defaultdict(Counter)
@@ -106,17 +116,21 @@ def evaluate(trips: list[LabelledTrip], network: RouteNetwork) -> str:
         c = by_label[t.label]
         c["trips"] += 1
         c["rules"] += int(detected)
+        if classifier is not None:
+            c["v2"] += int(detect_ride(t, network, classifier)[0])
         c["speed"] += int(speed_only_baseline(t))
         if detected and t.label == "bus" and after is not None:
             delays.append(after)
-    rows.append("## Ride detection on the phone (rules v1)\n")
-    rows.append("A bus trip should be detected; every other mode should not.\n")
-    rows.append("| Travel mode | Trips | Called a bus ride by the app's rules | By speed alone (baseline) |")
-    rows.append("| --- | --- | --- | --- |")
+    rows.append("## Ride detection on the phone\n")
+    rows.append("Share of trips called a bus ride. A bus trip should be detected; every other mode should not.\n")
+    v2_head = " v2: rules + classifier |" if classifier is not None else ""
+    rows.append(f"| Travel mode | Trips | By speed alone (baseline) | v1: rules |{v2_head}")
+    rows.append("| --- | --- | --- | --- |" + (" --- |" if classifier is not None else ""))
     for label in sorted(by_label, key=lambda k: (k != "bus", k)):
         c = by_label[label]
-        rows.append(f"| {label} | {c['trips']} | {c['rules']} ({c['rules'] / c['trips']:.0%}) "
-                    f"| {c['speed']} ({c['speed'] / c['trips']:.0%}) |")
+        n = c["trips"]
+        v2_cell = f" {c['v2']} ({c['v2'] / n:.0%}) |" if classifier is not None else ""
+        rows.append(f"| {label} | {n} | {c['speed']} ({c['speed'] / n:.0%}) | {c['rules']} ({c['rules'] / n:.0%}) |{v2_cell}")
     if delays:
         rows.append(f"\nBus rides were detected a median {_pct(delays, 0.5):.0f} s after boarding.\n")
 
@@ -178,6 +192,7 @@ def main() -> None:
     ap.add_argument("--synthetic", action="store_true", help="evaluate on generated trips instead")
     ap.add_argument("--export-synthetic", metavar="DIR", help="write generated trips to DIR and exit")
     ap.add_argument("--out", help="write the markdown report to this file")
+    ap.add_argument("--model", default=str(DEFAULT_MODEL), help="ride classifier for v2 (ml/ride_model.json)")
     args = ap.parse_args()
     network = RouteNetwork.from_geojson_dir(args.routes)
     if args.export_synthetic:
@@ -193,7 +208,8 @@ def main() -> None:
         trips = load_dir(args.folder)
     else:
         ap.error("give a folder of labelled trips, or --synthetic")
-    report = evaluate(trips, network)
+    classifier = RideClassifier.load(args.model) if Path(args.model).is_file() else None
+    report = evaluate(trips, network, classifier)
     if args.synthetic:
         report = report.replace("# BusKothay evaluation on labelled trips",
                                 "# BusKothay evaluation on labelled trips (synthetic demo)", 1)

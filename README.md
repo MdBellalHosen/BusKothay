@@ -49,7 +49,7 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 
 **Rider app (Android, working)**
 - Live buses on a map (free OpenStreetMap tiles), route and stop picker, arrival times at your stop
-- Automatic bus-ride detection on the phone; position is shared only while riding
+- Automatic bus-ride detection on the phone (rules plus a small classifier); position is shared only while riding
 - One-tap pause from the app or the notification; daily random device ID
 - Bangla and English, following the phone's language
 - **Record trips** screen for the pilot: label how you travel, tap at every bus stop, upload or share the file
@@ -197,6 +197,18 @@ python -m simulator.labelled_eval data/runtime/labelled
 python -m simulator.labelled_eval --synthetic      # demo on generated trips
 ```
 
+### Ride detection v2
+
+The phone first applies simple rules (vehicle speed, near a bus route, for 2 minutes and 300 m), then asks a small classifier whether the last few minutes *moved like a bus*: how often it stopped, whether the stops were at bus stops, how speed changed. Eight features, logistic regression, about 1 KB of weights in `ml/ride_model.json`; the app and the server compute identical features (checked by `ml/test_vectors.json`).
+
+```bash
+pip install -r ml/requirements.txt
+python -m ml.train_ride_classifier                         # train on synthetic trips (current model)
+python -m ml.train_ride_classifier data/runtime/labelled   # retrain on real labelled trips
+```
+
+The shipped model is trained on **synthetic** trips. Retrain it on the pilot's labelled trips before reporting results; the script writes the model into the app's assets, so the next build uses it.
+
 ### Labelled trips for the pilot
 
 In the app, tap **Record trips**, choose how you are travelling (bus, rickshaw, CNG, car, motorbike, walking) and, for a bus, the route. During a bus ride tap **Bus at a stop** each time the bus stops at a bus stop; those taps are the ground truth for arrival times. Finish, then **Upload** (sends the file to your server) or **Share** (send it any other way). `simulator.labelled_eval` then reports ride detection per travel mode, route matching and arrival errors on the real trips, as the PRD's evaluation plan asks.
@@ -266,7 +278,8 @@ Nothing in BusKothay needs a paid service or an API key:
 - [x] WebSocket and HTTP API with live updates
 - [x] Trace simulator, replay and synthetic evaluation
 - [x] Rider app MVP (Android) with rule-based ride detection
-- [ ] Ride detection version 2: Android activity recognition and a learned classifier
+- [x] Ride detection v2: classifier on how the phone moves (trained on synthetic trips for now)
+- [ ] Retrain ride detection v2 on real labelled trips
 - [x] Trip recorder in the app and labelled-trip evaluation tool
 - [ ] Labelled trip collection on 3 pilot routes
 - [ ] Redraw the 3 pilot routes along real roads
