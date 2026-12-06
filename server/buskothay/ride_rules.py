@@ -3,6 +3,9 @@
 The app decides on the phone whether it is on a bus; this copy lets the same
 rules be measured on recorded trips. Keep the two in step: same states, same
 thresholds, same order of checks.
+
+Version 1 is rules only. Version 2 adds the classifier from ride_features.py:
+a candidate ride becomes a bus ride only when the classifier agrees.
 """
 
 from __future__ import annotations
@@ -11,6 +14,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from .geo import DHAKA, LocalProjection, haversine_m
+from .ride_features import RideClassifier, WindowFix, compute_features
 
 
 class RideState(str, Enum):
@@ -58,6 +62,8 @@ class RideDetector:
     route_lines: list[list[tuple[float, float]]]
     params: RideParams = field(default_factory=RideParams)
     proj: LocalProjection = DHAKA
+    classifier: RideClassifier | None = None  # None = version 1 (rules only)
+    bus_stops: list[tuple[float, float]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self._lines = [_Line(c, self.proj) for c in self.route_lines if len(c) >= 2]
@@ -67,6 +73,9 @@ class RideDetector:
         self._cand_dist = 0.0
         self._last_near = 0.0
         self._last_moving = 0.0
+        self._window: list[WindowFix] = []
+        self._votes = 0
+        self.last_probability: float | None = None
 
     def distance_to_route(self, lat: float, lon: float) -> float:
         return min((ln.distance(lat, lon) for ln in self._lines), default=float("inf"))
@@ -89,6 +98,10 @@ class RideDetector:
             self._last_near = ts
         if speed >= p.still_speed_mps:
             self._last_moving = ts
+        if self.classifier is not None and self.state != RideState.RIDING:
+            self._window.append(WindowFix(ts, lat, lon, speed_mps))
+            while self._window and ts - self._window[0].ts > self.classifier.window_s:
+                del self._window[0]
 
         if self.state == RideState.IDLE:
             if near and speed >= p.vehicle_speed_mps:
@@ -106,10 +119,23 @@ class RideDetector:
             elif elapsed >= p.confirm_after_s and average < p.walking_average_mps:
                 self.state = RideState.IDLE
             elif elapsed >= p.confirm_after_s and self._cand_dist >= p.confirm_min_distance_m:
-                self.state = RideState.RIDING
+                if self._classifier_agrees():
+                    self.state = RideState.RIDING
         else:
             if ts - self._last_near > p.end_off_route_s:
                 self.state = RideState.IDLE
             elif ts - self._last_moving > p.end_still_s:
                 self.state = RideState.IDLE
+        if self.state == RideState.IDLE:
+            self._window.clear()
+            self._votes = 0
         return self.state
+
+    def _classifier_agrees(self) -> bool:
+        """True once the classifier has said "bus" for `votes` fixes in a row."""
+        if self.classifier is None:
+            return True
+        prob = self.classifier.probability(compute_features(self._window, self.bus_stops))
+        self.last_probability = prob
+        self._votes = self._votes + 1 if prob >= self.classifier.threshold else 0
+        return self._votes >= self.classifier.votes

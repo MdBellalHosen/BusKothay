@@ -23,6 +23,7 @@ import bd.buskothay.app.data.ApiClient
 import bd.buskothay.app.data.AppSettings
 import bd.buskothay.app.data.LatLon
 import bd.buskothay.app.ride.Fix
+import bd.buskothay.app.ride.RideClassifier
 import bd.buskothay.app.ride.RideDetector
 import bd.buskothay.app.ride.RideState
 import bd.buskothay.app.ui.MainActivity
@@ -132,8 +133,13 @@ class RideSharingService : Service() {
     private suspend fun loadRoutes() {
         while (detector == null) {
             runCatching {
-                val lines: List<List<LatLon>> = api.routes().map { api.route(it.id).line }
-                detector = RideDetector(lines)
+                val details = api.routes().map { api.route(it.id) }
+                val lines: List<List<LatLon>> = details.map { it.line }
+                val stops = details.flatMap { d -> d.stops.values.flatten() }.map { LatLon(it.lat, it.lon) }
+                val classifier = runCatching {
+                    RideClassifier.fromJson(assets.open("ride_model.json").bufferedReader().use { it.readText() })
+                }.getOrNull()
+                detector = RideDetector(lines, classifier = classifier, busStops = stops)
                 _status.value = _status.value.copy(problem = null)
             }.onFailure {
                 _status.value = _status.value.copy(problem = getString(R.string.problem_server))

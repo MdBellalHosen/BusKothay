@@ -24,14 +24,19 @@ enum class RideState { IDLE, CANDIDATE, RIDING }
  *   at an average speed above walking pace.
  * - RIDING -> IDLE: away from every route for 90 s, or not moving for 10 minutes.
  *
- * The server confirms the exact route and direction; a car on the same road
- * may still pass these rules, which the server's fusion and the planned
- * learned classifier (version 2) handle.
+ * Version 2 adds [classifier]: a candidate becomes a ride only when the
+ * classifier says "bus" for [RideClassifier.votes] fixes in a row, judged on
+ * how the phone moved over the last few minutes (see [RideFeatures]). Without
+ * a classifier this is version 1, rules only.
+ *
+ * Keep in step with server/buskothay/ride_rules.py.
  */
 class RideDetector(
     routeLines: List<List<LatLon>>,
     private val params: Params = Params(),
     projection: LocalProjection = LocalProjection(23.78, 90.40),
+    private val classifier: RideClassifier? = null,
+    private val busStops: List<LatLon> = emptyList(),
 ) {
     data class Params(
         val nearRouteM: Double = 40.0,
@@ -56,6 +61,12 @@ class RideDetector(
     private var candidateDistanceM = 0.0
     private var lastNearRouteMs = 0L
     private var lastMovingMs = 0L
+    private val window = ArrayDeque<RideFeatures.WindowFix>()
+    private var votes = 0
+
+    /** The classifier's latest "this is a bus" probability, for display and debugging. */
+    var lastProbability: Double? = null
+        private set
 
     val hasRoutes: Boolean get() = lines.isNotEmpty()
 
@@ -65,6 +76,8 @@ class RideDetector(
         state = RideState.IDLE
         last = null
         candidateDistanceM = 0.0
+        window.clear()
+        votes = 0
     }
 
     /** Feed one fix; returns the state after it. */
@@ -81,6 +94,12 @@ class RideDetector(
         val near = distanceToNearestRouteM(fix.latLon) <= tolerance
         if (near) lastNearRouteMs = fix.timeMs
         if (speed >= params.stillSpeedMps) lastMovingMs = fix.timeMs
+        if (classifier != null && state != RideState.RIDING) {
+            window.addLast(RideFeatures.WindowFix(fix.timeMs / 1000.0, fix.lat, fix.lon, fix.speedMps?.toDouble()))
+            while (window.isNotEmpty() && fix.timeMs / 1000.0 - window.first().ts > classifier.windowS) {
+                window.removeFirst()
+            }
+        }
 
         when (state) {
             RideState.IDLE -> if (near && speed >= params.vehicleSpeedMps) {
@@ -98,7 +117,7 @@ class RideDetector(
                     fix.timeMs - lastNearRouteMs > params.candidateOffRouteMs -> state = RideState.IDLE
                     elapsed >= params.confirmAfterMs && average < params.walkingAverageMps -> state = RideState.IDLE
                     elapsed >= params.confirmAfterMs && candidateDistanceM >= params.confirmMinDistanceM ->
-                        state = RideState.RIDING
+                        if (classifierAgrees()) state = RideState.RIDING
                 }
             }
 
@@ -107,6 +126,18 @@ class RideDetector(
                 fix.timeMs - lastMovingMs > params.endStillMs -> state = RideState.IDLE
             }
         }
+        if (state == RideState.IDLE) {
+            window.clear()
+            votes = 0
+        }
         return state
+    }
+
+    private fun classifierAgrees(): Boolean {
+        val c = classifier ?: return true
+        val p = c.probability(RideFeatures.compute(window.toList(), busStops))
+        lastProbability = p
+        votes = if (p >= c.threshold) votes + 1 else 0
+        return votes >= c.votes
     }
 }
