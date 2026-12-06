@@ -267,3 +267,105 @@ def _add_fakes(network: RouteNetwork, rng: random.Random, start: float, end: flo
                 pings.append(Ping(dev, t, lat, lon, accuracy_m=12.0))
             t += 5.0
     return devices
+
+
+# --------------------------------------------------------------------------
+# Labelled trips: what testers would record with the app's recorder
+# --------------------------------------------------------------------------
+
+LABEL_SPEEDS = {  # (cruise m/s, chance per second of a short stop)
+    "walk": (1.3, 0.002),
+    "rickshaw": (3.2, 0.01),
+    "cng": (7.0, 0.006),
+    "car": (9.0, 0.005),
+    "motorbike": (10.0, 0.004),
+}
+
+
+def _labelled_lines(label: str, route_id: str | None, fixes: list[tuple], stops: list[tuple]) -> str:
+    import json
+
+    lines = [json.dumps({"type": "meta", "version": 1, "label": label, "route_id": route_id,
+                         "started": int(fixes[0][0] * 1000)})]
+    events = [(t, "fix", lat, lon, acc, spd) for t, lat, lon, acc, spd in fixes]
+    events += [(t, "stop", lat, lon, None, None) for t, lat, lon in stops]
+    events.sort(key=lambda e: e[0])
+    for t, kind, lat, lon, acc, spd in events:
+        d = {"type": kind, "ts": int(t * 1000), "lat": round(lat, 6), "lon": round(lon, 6)}
+        if kind == "fix":
+            d["accuracy_m"] = round(acc, 1)
+            if spd is not None:
+                d["speed_mps"] = round(max(spd, 0.0), 2)
+        lines.append(json.dumps(d, separators=(",", ":")))
+    lines.append(json.dumps({"type": "end", "ts": int(fixes[-1][0] * 1000)}))
+    return "\n".join(lines) + "\n"
+
+
+def _fix_at(variant: RouteVariant, s: float, sigma: float, rng: random.Random, offset_m: float = 0.0):
+    x, y = variant.point_at(s)
+    y += offset_m
+    x += rng.gauss(0, sigma)
+    y += rng.gauss(0, sigma)
+    return variant.proj.to_latlon(x, y)
+
+
+def build_labelled_trips(network: RouteNetwork, seed: int = 21, bus_trips: int = 12, other_trips: int = 3,
+                         start: float = 1_802_224_800.0) -> list[tuple[str, str]]:
+    """Synthetic labelled trips: (file name, JSON Lines text) pairs."""
+    rng = random.Random(seed)
+    variants = list(network.variants.values())
+    out: list[tuple[str, str]] = []
+    t0 = start
+
+    # Bus trips: board at a stop, tap at every stop, alight at a later stop.
+    for k in range(bus_trips):
+        variant = variants[k % len(variants)]
+        run = simulate_run(variant, f"lab-bus-{k}", t0 + k * 900, rng)
+        i = rng.randrange(0, max(1, len(variant.stops) - 3))
+        j = rng.randrange(i + 2, len(variant.stops))
+        board, alight = run.arrival_time(variant.stops[i].s), run.arrival_time(variant.stops[j].s)
+        if board is None or alight is None:
+            continue
+        sigma = rng.uniform(5, 12)
+        fixes, t = [], board
+        while t <= alight + 20:
+            s = run.s_at(t)
+            if s is not None:
+                lat, lon = _fix_at(variant, s, sigma, rng)
+                s2 = run.s_at(t + 1)
+                speed = (s2 - s) if s2 is not None else 0.0
+                fixes.append((t, lat, lon, sigma * 1.5, speed + rng.gauss(0, 0.3)))
+            t += 5.0
+        stops = []
+        for st in variant.stops[i + 1 : j + 1]:
+            arr = run.arrival_time(st.s)
+            if arr is not None:
+                lat, lon = _fix_at(variant, st.s, 5, rng)
+                stops.append((arr + rng.uniform(0, 6), lat, lon))
+        out.append((f"bus-{k:02d}.jsonl", _labelled_lines("bus", variant.route_id, fixes, stops)))
+
+    # Other ways of travelling along the same roads, and a walk away from them.
+    n = 0
+    for label, (cruise, stop_rate) in LABEL_SPEEDS.items():
+        for _ in range(other_trips):
+            variant = rng.choice(variants)
+            s = rng.uniform(0, variant.length * 0.4)
+            t = t0 + rng.uniform(0, 3600)
+            off = 600.0 if label == "walk" and n % 2 else 0.0  # some walks are away from routes
+            v, pause, fixes = 0.0, 0.0, []
+            for sec in range(int(rng.uniform(600, 1200))):
+                if pause > 0:
+                    pause -= 1
+                    v = 0.0
+                else:
+                    if rng.random() < stop_rate:
+                        pause = rng.uniform(5, 40)
+                    target = cruise * rng.uniform(0.8, 1.2)
+                    v = min(v + 1.0, target) if v < target else max(v - 1.0, target)
+                s = min(s + v, variant.length)
+                if sec % 5 == 0:
+                    lat, lon = _fix_at(variant, s, 8, rng, offset_m=off)
+                    fixes.append((t + sec, lat, lon, 12.0, v + rng.gauss(0, 0.3)))
+            out.append((f"{label}-{n:02d}.jsonl", _labelled_lines(label, None, fixes, [])))
+            n += 1
+    return out

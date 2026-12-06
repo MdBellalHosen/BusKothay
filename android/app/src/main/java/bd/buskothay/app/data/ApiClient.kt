@@ -37,6 +37,19 @@ class ApiClient(
         http.newCall(request).execute().use { response -> Json.parseAcks(response.bodyOrThrow()) }
     }
 
+    /** Uploads a labelled trip file (JSON Lines); returns the server's trip ID. */
+    suspend fun uploadLabelledTrip(text: String): String = withContext(Dispatchers.IO) {
+        val request = Request.Builder()
+            .url(baseUrl() + "/labelled-trips")
+            .post(text.toRequestBody(NDJSON))
+            .build()
+        http.newCall(request).execute().use { response ->
+            val body = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw IOException("HTTP ${response.code}: $body")
+            org.json.JSONObject(body).getString("id")
+        }
+    }
+
     fun webSocketUrl(path: String): String {
         val base = baseUrl()
         return when {
@@ -87,6 +100,7 @@ class ApiClient(
 
     companion object {
         private val JSON = "application/json".toMediaType()
+        private val NDJSON = "application/x-ndjson".toMediaType()
         const val RECONNECT_MS = 3_000L
 
         val defaultHttpClient: OkHttpClient = OkHttpClient.Builder()

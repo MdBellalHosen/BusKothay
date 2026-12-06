@@ -77,6 +77,7 @@ fun MainScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
                 actions = {
+                    TextButton(onClick = { vm.openRecorder(true) }) { Text(stringResource(R.string.recorder_open)) }
                     IconButton(onClick = { showSettings = true }) {
                         Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
                     }

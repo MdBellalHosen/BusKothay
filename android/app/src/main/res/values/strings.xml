@@ -46,4 +46,33 @@
     <string name="onboarding_how_4">You can pause sharing any time from the app or the notification.</string>
     <string name="onboarding_share">Share my rides</string>
     <string name="onboarding_skip">Just look at buses</string>
+
+    <string name="recorder_open">Record trips</string>
+    <string name="back">Back</string>
+    <string name="recorder_title">Record a trip</string>
+    <string name="recorder_intro">For the pilot: record how you travel so the team can test BusKothay on real trips. The file stays on your phone until you upload or share it.</string>
+    <string name="recorder_how">How are you travelling?</string>
+    <string name="recorder_which_route">Which bus route?</string>
+    <string name="recorder_route_unknown">Not sure</string>
+    <string name="recorder_start">Start recording</string>
+    <string name="recorder_recording">Recording: %1$s</string>
+    <string name="recorder_counts">%1$d min · %2$d positions · %3$d stops marked</string>
+    <string name="recorder_bus_at_stop">Bus at a stop</string>
+    <string name="recorder_tap_help">Tap each time the bus stops at a bus stop.</string>
+    <string name="recorder_finish">Finish recording</string>
+    <string name="recorder_saved">Saved trips</string>
+    <string name="recorder_none">No trips recorded yet.</string>
+    <string name="recorder_upload">Upload</string>
+    <string name="recorder_uploading">Uploading…</string>
+    <string name="recorder_share">Share</string>
+    <string name="recorder_delete">Delete</string>
+    <string name="recorder_notif_title">Recording a trip</string>
+    <string name="recorder_notif_text">Travel mode: %1$s</string>
+    <string name="label_bus">Bus</string>
+    <string name="label_rickshaw">Rickshaw</string>
+    <string name="label_cng">CNG</string>
+    <string name="label_car">Car</string>
+    <string name="label_motorbike">Motorbike</string>
+    <string name="label_walk">Walking</string>
+    <string name="label_other">Other</string>
 </resources>

@@ -102,3 +102,24 @@ def test_websocket_route_updates(client):
         client.post("/pings", json=pings_along_route_a(client, dev="viewer-test"))
         update = ws.receive_json()  # pushed by the broadcast loop
         assert update["route_id"] == "A"
+
+
+def test_labelled_trip_upload(client):
+    lines = [
+        '{"type":"meta","version":1,"label":"bus","route_id":"A","started":1802224800000}',
+        '{"type":"fix","ts":1802224805000,"lat":23.8069,"lon":90.3687,"accuracy_m":8,"speed_mps":0}',
+        '{"type":"fix","ts":1802224810000,"lat":23.8060,"lon":90.3690,"accuracy_m":8,"speed_mps":6.5}',
+        '{"type":"stop","ts":1802224812000,"lat":23.8060,"lon":90.3690}',
+        '{"type":"end","ts":1802224815000}',
+    ]
+    r = client.post("/labelled-trips", content="\n".join(lines).encode(), headers={"content-type": "application/x-ndjson"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["ok"] and body["label"] == "bus" and body["fixes"] == 2 and body["stops"] == 1
+    listed = client.get("/labelled-trips").json()
+    assert [t["id"] for t in listed] == [body["id"]]
+    download = client.get(f"/labelled-trips/{body['id']}")
+    assert download.status_code == 200 and download.text.startswith('{"type":"meta"')
+    assert client.get("/labelled-trips/../../etc").status_code == 404
+    bad = client.post("/labelled-trips", content=b'{"type":"fix"}')
+    assert bad.status_code == 400 and "meta" in bad.json()["detail"]

@@ -15,6 +15,9 @@ GET  /stops                      all stops and the routes that serve them
 GET  /stops/{stop_id}/eta        arrival estimates at a stop
 POST /pings                      position pings (one object or a list), HTTP fallback
 GET  /admin/stats                counters for the data-quality dashboard
+POST /labelled-trips             upload a trip recorded with the app's recorder (JSON Lines)
+GET  /labelled-trips             list uploaded labelled trips
+GET  /labelled-trips/{trip_id}   download one labelled trip
 WS   /ws/ingest                  rider phones stream pings; one ack per message
 WS   /ws/routes/{route_id}       viewers get a snapshot, then live updates
 """
@@ -31,11 +34,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
 from .. import __version__
 from ..config import Params, Settings
 from ..eta import SegmentPaceModel
+from ..labelled import LabelledTripStore
 from ..models import Ping
 from ..pipeline import Pipeline
 from ..routes import RouteNetwork
@@ -62,6 +66,7 @@ class AppState:
             tz_offset_h=settings.timezone_offset_h,
         )
         self.hub = make_hub(settings.redis_url)
+        self.labelled = LabelledTripStore(settings.data_dir / "labelled")
         self.started = time.time()
 
     def ingest_many(self, payload: object) -> list[dict]:
@@ -246,6 +251,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/admin/stats")
     def admin_stats() -> dict:
         return state.pipeline.stats()
+
+    @app.post("/labelled-trips")
+    async def upload_labelled_trip(request: Request) -> dict:
+        body = await request.body()
+        try:
+            trip = state.labelled.save(body.decode("utf-8"))
+        except UnicodeDecodeError as exc:
+            raise HTTPException(status_code=400, detail="file must be UTF-8 text") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"ok": True, **trip.summary()}
+
+    @app.get("/labelled-trips")
+    def list_labelled_trips() -> list[dict]:
+        return state.labelled.list()
+
+    @app.get("/labelled-trips/{trip_id}")
+    def get_labelled_trip(trip_id: str) -> FileResponse:
+        path = state.labelled.path(trip_id)
+        if path is None:
+            raise HTTPException(status_code=404, detail=f"unknown labelled trip: {trip_id}")
+        return FileResponse(path, media_type="application/x-ndjson", filename=path.name)
 
     @app.websocket("/ws/ingest")
     async def ws_ingest(ws: WebSocket) -> None:

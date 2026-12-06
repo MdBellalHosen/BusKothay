@@ -52,6 +52,7 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Automatic bus-ride detection on the phone; position is shared only while riding
 - One-tap pause from the app or the notification; daily random device ID
 - Bangla and English, following the phone's language
+- **Record trips** screen for the pilot: label how you travel, tap at every bus stop, upload or share the file
 
 **Admin web (later)**
 - Route and stop editor on a map, live data-quality dashboard
@@ -190,7 +191,15 @@ python -m simulator.replay --url http://localhost:8000 --speedup 4   # keep spee
 
 # Replay recorded trips (JSON Lines, one ping per line)
 python -m simulator.replay --traces data/traces/sample
+
+# Evaluate on labelled trips recorded with the app (uploaded ones land in data/runtime/labelled)
+python -m simulator.labelled_eval data/runtime/labelled
+python -m simulator.labelled_eval --synthetic      # demo on generated trips
 ```
+
+### Labelled trips for the pilot
+
+In the app, tap **Record trips**, choose how you are travelling (bus, rickshaw, CNG, car, motorbike, walking) and, for a bus, the route. During a bus ride tap **Bus at a stop** each time the bus stops at a bus stop; those taps are the ground truth for arrival times. Finish, then **Upload** (sends the file to your server) or **Share** (send it any other way). `simulator.labelled_eval` then reports ride detection per travel mode, route matching and arrival errors on the real trips, as the PRD's evaluation plan asks.
 
 Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove the pipeline works end to end; the real evaluation uses trips recorded during the pilot.
 
@@ -208,6 +217,9 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/stops/{stop_id}/eta` | Arrival estimates at a stop |
 | POST | `/pings` | Pings over HTTP (one object or a list of up to 50) |
 | GET | `/admin/stats` | Counters for the data-quality dashboard |
+| POST | `/labelled-trips` | Upload a trip recorded with the app (JSON Lines) |
+| GET | `/labelled-trips` | List uploaded labelled trips |
+| GET | `/labelled-trips/{id}` | Download one labelled trip |
 | WS | `/ws/ingest` | Rider phones send pings; one acknowledgement per message |
 | WS | `/ws/routes/{route_id}` | Viewers get a snapshot, then live updates every 2 s |
 
@@ -255,7 +267,8 @@ Nothing in BusKothay needs a paid service or an API key:
 - [x] Trace simulator, replay and synthetic evaluation
 - [x] Rider app MVP (Android) with rule-based ride detection
 - [ ] Ride detection version 2: Android activity recognition and a learned classifier
-- [ ] Labelled trip collection on 3 pilot routes (debug build of the app)
+- [x] Trip recorder in the app and labelled-trip evaluation tool
+- [ ] Labelled trip collection on 3 pilot routes
 - [ ] Redraw the 3 pilot routes along real roads
 - [ ] MVP demo (end of week 9)
 - [ ] Admin web: route editor and data-quality dashboard
