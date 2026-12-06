@@ -10,8 +10,9 @@ services:
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: "*"
       RETENTION_DAYS: "30"
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}   # set it in your shell or .env; empty = random token printed in the logs
     volumes:
-      - ../data/routes:/app/data/routes:ro
+      - ../data/routes:/app/data/routes   # writable: the admin editor saves here
       - buskothay-data:/app/data/runtime
     depends_on:
       - redis
