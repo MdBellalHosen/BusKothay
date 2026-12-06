@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BusKothay</string>
+    <string name="settings">Settings</string>
+    <string name="server_url">Server address</string>
+    <string name="server_help">Emulator: http://10.0.2.2:8000\nPhone on the same Wi-Fi: http://&lt;computer\'s IP&gt;:8000</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="error_server">Can\'t reach the server: %1$s</string>
+
+    <string name="share_title">Share my bus rides</string>
+    <string name="share_off">Off. You can still see buses.</string>
+    <string name="share_waiting">On. Waiting for a bus ride.</string>
+    <string name="share_checking">Checking if you are on a bus…</string>
+    <string name="share_riding">Sharing your bus position</string>
+    <string name="share_riding_route">Sharing your bus position · route %1$s</string>
+    <string name="share_pings">%1$d positions sent</string>
+    <string name="problem_no_permission">Location permission is needed to share rides.</string>
+    <string name="problem_server">Can\'t reach the server. Will retry.</string>
+    <string name="permission_denied">Without location permission the app can only show buses.</string>
+
+    <string name="notif_channel">Ride sharing</string>
+    <string name="notif_waiting">Waiting for a bus ride</string>
+    <string name="notif_checking">Checking if you are on a bus</string>
+    <string name="notif_sharing">Sharing your bus position</string>
+    <string name="notif_sharing_route">Sharing your bus position · route %1$s</string>
+    <string name="action_pause">Pause</string>
+
+    <string name="direction_to">To %1$s</string>
+    <string name="pick_stop">Pick your stop to see arrival times</string>
+    <string name="arriving_at">Arriving at %1$s</string>
+    <string name="no_buses">No buses on the way right now</string>
+    <string name="eta_now">Now</string>
+    <string name="eta_min">%1$d min</string>
+    <string name="distance_km">%1$.1f km away</string>
+    <string name="route_uncertain">route not confirmed yet</string>
+    <string name="live_buses">%1$d live</string>
+
+    <string name="onboarding_title">Welcome to BusKothay</string>
+    <string name="onboarding_intro">See where Dhaka\'s local buses are right now. The positions come from riders like you.</string>
+    <string name="onboarding_how_title">How sharing works</string>
+    <string name="onboarding_how_1">When your phone notices you are on a bus, it shares its position with other riders.</string>
+    <string name="onboarding_how_2">Nothing is shared when you are not on a bus.</string>
+    <string name="onboarding_how_3">Your name and phone number are never sent. The app uses a random ID that changes every day.</string>
+    <string name="onboarding_how_4">You can pause sharing any time from the app or the notification.</string>
+    <string name="onboarding_share">Share my rides</string>
+    <string name="onboarding_skip">Just look at buses</string>
+</resources>
