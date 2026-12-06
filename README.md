@@ -2,7 +2,7 @@
 
 **Live Dhaka local bus tracking, crowdsourced from riders' phones. No bus hardware, no driver app, no operator deal.**
 
-> Status: in development, final-year CSE project. Pilot covers 3 Dhaka routes.
+> Status: in development, final-year CSE project. Backend core and simulator are working; rider app and admin web are next. Pilot covers 3 Dhaka routes.
 
 When a rider with the app boards a bus, the app detects the ride on the device, matches the GPS trace to a known route and shares an anonymous position. Everyone else on that route sees live buses and an arrival estimate for their stop.
 
@@ -16,9 +16,10 @@ When a rider with the app boards a bus, the app detects the ride on the device, 
 - [Tech stack](#tech-stack)
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
+- [Simulator and evaluation](#simulator-and-evaluation)
 - [API overview](#api-overview)
-- [Evaluation](#evaluation)
 - [Privacy](#privacy)
+- [Runs for free](#runs-for-free)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
@@ -33,26 +34,24 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 
 ## Features
 
-**Rider app (Android)**
-- Live buses on a map for a chosen route
-- Arrival estimate at any stop, refreshed every 10 to 15 s
-- Automatic bus-ride detection in the background, no button needed
-- One-tap pause; a visible notification whenever sharing is on
-- Bangla and English interface
+**Server (working)**
+- WebSocket and HTTP ingest with validation: mock locations, impossible jumps, bad accuracy, rate limits
+- Route matching: which route and which direction a phone is riding, with "route A or B" while routes share a road
+- Rider fusion: several riders on one bus become one bus; trust-weighted median position
+- Arrival estimates: distance/speed baseline plus a learned per-segment, per-hour model
+- Live updates to viewers over WebSocket; optional Redis fan-out
+- Anonymised trip storage with trimmed ends and 30-day retention
 
-**Server**
-- WebSocket ingest with validation and per-device rate limits
-- Route matching with OSRM (hidden Markov model map matching)
-- Rider fusion: several riders on one bus become one virtual bus
-- Fake-report filter: impossible speed, jumps, off-route, mock location
-- Arrival estimates: distance/speed baseline plus a learned per-segment model
+**Simulator (working)**
+- Synthetic buses, riders and fake devices on the sample routes
+- Replays synthetic or recorded trips into a running server for demos
+- Offline evaluation against ground truth ([results](docs/evaluation.md))
 
-**Admin web**
-- Route and stop editor on a map
-- Live data-quality dashboard
+**Rider app (Android, next)**
+- Live buses on a map, arrival time at a stop, automatic ride detection, one-tap pause, Bangla and English
 
-**Simulator**
-- Replays recorded trips as virtual riders for demos and load tests
+**Admin web (later)**
+- Route and stop editor on a map, live data-quality dashboard
 
 ## How it works
 
@@ -60,25 +59,25 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
  Rider phone ──pings (rides only)──▶ 1. Ingest & validate
  (ride detection                         │
   on device)                             ▼
-                                     2. Route matching (OSRM)
+                                     2. Route matching
                                          │
                                          ▼
                                      3. Rider fusion
                                          │
                                          ▼
- PostgreSQL + PostGIS ─────────────▶ 4. Arrival estimate
- (routes, stops, trips,                  │
-  segment travel times)                  ▼
-          ▲                          Redis (live buses, pub/sub per route)
-          │                              │
-     Admin web                           ▼ WebSocket
+ Routes (GeoJSON) + learned ───────▶ 4. Arrival estimate
+ segment travel times                    │
+                                         ▼
+                                     Live buses per route (memory, optional Redis)
+                                         │
+                                         ▼ WebSocket
                                      Viewer phones
 ```
 
 1. **Ride detection (phone):** speed pattern, stops that line up with bus stops, Android activity recognition and distance to known routes decide whether the phone is on a bus. Raw sensor data never leaves the device.
-2. **Route matching:** OSRM snaps the noisy trace to roads; the route and direction with the best overlap win. Shared corridors stay ambiguous until the routes split.
-3. **Rider fusion:** riders on the same route and direction, within about 50 m and moving at similar speed for 60 s, are merged. The bus position is the median of its riders.
-4. **Arrival estimate:** remaining distance over recent speed as the baseline; per-segment travel times by hour of day, blended with live speed, as the improved model.
+2. **Route matching (server):** every route is a known line, so each phone keeps one hypothesis per route and direction. Distance from the line scores *where* (capped, so one GPS outlier cannot decide); an isotonic fit of the positions along the route scores *which way*. A route is confirmed only after it leads clearly for several fixes and the phone has moved 100 m along it. This is route-constrained hidden Markov map matching and needs no external routing engine.
+3. **Rider fusion (server):** riders on the same route and direction within about 50 m and at similar speed join one bus; buses that stay together for 60 s are merged. The bus position is the trust-weighted median of its riders.
+4. **Arrival estimate (server):** remaining distance over the bus's recent average speed as the baseline; per-200 m segment pace by hour of day, learned from past trips and blended with live speed, as the improved model.
 
 Full design: [`docs/PRD.md`](docs/PRD.md)
 
@@ -86,158 +85,165 @@ Full design: [`docs/PRD.md`](docs/PRD.md)
 
 | Layer | Technology |
 | --- | --- |
-| Rider app | Kotlin, Jetpack Compose, MapLibre, Fused Location Provider, Activity Recognition API, TensorFlow Lite |
-| API and real time | Python, FastAPI, WebSockets |
-| Live state | Redis (pub/sub per route) |
-| Database | PostgreSQL + PostGIS |
-| Map matching | OSRM on a Bangladesh OpenStreetMap extract |
-| ML | scikit-learn, LightGBM, TensorFlow Lite |
-| Admin web | React, MapLibre |
-| Deployment | Docker Compose |
+| Server core (matching, fusion, arrival) | Pure Python 3.11+, no third-party packages |
+| API and real time | FastAPI, Uvicorn, WebSockets |
+| Live fan-out (optional) | Redis pub/sub |
+| Routes | GeoJSON files in `data/routes` (OpenStreetMap-friendly) |
+| Trip storage | JSON Lines files, 30-day retention |
+| Rider app (next) | Kotlin, Jetpack Compose, MapLibre with free OpenStreetMap tiles |
+| Admin web (later) | React, MapLibre |
+| Deployment | Docker Compose, or plain Python |
+| CI | GitHub Actions |
 
 ## Repository structure
 
 ```
 buskothay/
-├── android/        # Kotlin rider app
-├── server/         # FastAPI app, WebSocket endpoints, workers
-│   ├── app/
-│   ├── workers/    # matching, fusion, eta
-│   └── tests/
-├── admin/          # React + MapLibre admin web
-├── ml/             # training scripts and notebooks (ride detection, ETA)
-├── simulator/      # trace replay and load testing
-├── infra/          # docker-compose.yml, OSRM setup
+├── server/
+│   ├── buskothay/          # server package
+│   │   ├── geo.py          # projection and distance helpers
+│   │   ├── routes.py       # routes, stops, distance along a route
+│   │   ├── validation.py   # drops broken, spoofed and impossible pings
+│   │   ├── matching.py     # which route and direction a phone is on
+│   │   ├── fusion.py       # riders -> buses
+│   │   ├── eta.py          # arrival estimates and the learned segment model
+│   │   ├── trips.py        # anonymised trip storage
+│   │   ├── pipeline.py     # ties the steps together
+│   │   └── api/            # FastAPI app and live fan-out
+│   ├── tests/
+│   ├── Dockerfile
+│   └── requirements.txt
+├── simulator/              # synthetic trips, replay, evaluation
 ├── data/
-│   ├── routes/     # pilot routes and stops (GeoJSON)
-│   └── traces/     # anonymised sample trips
-└── docs/           # PRD, architecture, evaluation results
+│   ├── routes/             # pilot routes and stops (GeoJSON)
+│   └── traces/sample/      # sample trips for replay
+├── infra/                  # docker-compose.yml
+├── docs/                   # PRD and evaluation results
+├── android/                # Kotlin rider app (next PR)
+└── admin/                  # React admin web (later)
 ```
+
+The three routes in `data/routes` are **samples**: straight lines between main stops with approximate coordinates. Redraw them along the real roads (for example in [geojson.io](https://geojson.io)) before the pilot.
 
 ## Getting started
 
-### Prerequisites
+### Option A: plain Python (no Docker)
 
-- Docker and Docker Compose
-- Python 3.11+
-- Node.js 20+
-- Android Studio (latest stable), Android 8.0+ test phone
-
-### 1. Clone and configure
+Prerequisite: Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/MdBellalHosen/BusKothay.git
 cd BusKothay
-cp .env.example .env   # set DB password, JWT secret, etc.
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r server/requirements-dev.txt
+
+cd server
+pytest                              # run the tests
+uvicorn buskothay.api.main:app --reload
 ```
 
-### 2. Prepare the OSRM map data (one time)
+Open http://localhost:8000/docs for the interactive API.
+
+### Option B: Docker Compose
 
 ```bash
-cd infra/osrm
-wget https://download.geofabrik.de/asia/bangladesh-latest.osm.pbf
-docker run -t -v "${PWD}:/data" ghcr.io/project-osrm/osrm-backend osrm-extract -p /opt/car.lua /data/bangladesh-latest.osm.pbf
-docker run -t -v "${PWD}:/data" ghcr.io/project-osrm/osrm-backend osrm-partition /data/bangladesh-latest.osrm
-docker run -t -v "${PWD}:/data" ghcr.io/project-osrm/osrm-backend osrm-customize /data/bangladesh-latest.osrm
-cd ../..
+docker compose -f infra/docker-compose.yml up -d --build
 ```
 
-### 3. Start the backend
+This starts the API on port 8000 and Redis.
+
+### Configuration
+
+All settings are optional; see [`.env.example`](.env.example). With Option A, copy it to `.env` and run `uvicorn buskothay.api.main:app --env-file ../.env`.
+
+## Simulator and evaluation
+
+Run from the repository root.
 
 ```bash
-docker compose -f infra/docker-compose.yml up -d
-docker compose -f infra/docker-compose.yml exec api python -m app.scripts.load_routes data/routes/
+# Measure the pipeline against ground truth on synthetic trips
+python -m simulator.evaluate
+python -m simulator.evaluate --out docs/evaluation.md
+
+# Live demo with zero real riders: stream simulated buses into a running server
+python -m simulator.replay --url http://localhost:8000 --speedup 4   # keep speedup at 4 or less
+
+# Replay recorded trips (JSON Lines, one ping per line)
+python -m simulator.replay --traces data/traces/sample
 ```
 
-API docs: http://localhost:8000/docs
-
-### 4. Run the simulator (no real riders needed)
-
-```bash
-cd simulator
-pip install -r requirements.txt
-python -m replay --traces ../data/traces/sample --riders 50 --speedup 4
-```
-
-### 5. Run the admin web
-
-```bash
-cd admin
-npm install
-npm run dev
-```
-
-### 6. Run the rider app
-
-Open `android/` in Android Studio, add your server address to `local.properties`:
-
-```properties
-API_BASE_URL=http://<your-machine-ip>:8000
-```
-
-Then run on a phone or emulator.
+Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove the pipeline works end to end; the real evaluation uses trips recorded during the pilot.
 
 ## API overview
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| WS | `/ws/ingest` | Rider phones send position pings during a ride |
-| WS | `/ws/routes/{route_id}` | Viewers receive live buses for a route |
+| GET | `/health` | Liveness check |
 | GET | `/routes` | List routes |
-| GET | `/routes/{route_id}/stops` | Stops on a route, in order |
+| GET | `/routes/{route_id}` | Route line and stops for both directions |
+| GET | `/routes/{route_id}/stops?direction=0` | Stops on a route, in order |
+| GET | `/routes/{route_id}/buses` | Live buses on a route |
+| GET | `/stops` | All stops and the routes that serve them |
 | GET | `/stops/{stop_id}/eta` | Arrival estimates at a stop |
+| POST | `/pings` | Pings over HTTP (one object or a list of up to 50) |
+| GET | `/admin/stats` | Counters for the data-quality dashboard |
+| WS | `/ws/ingest` | Rider phones send pings; one acknowledgement per message |
+| WS | `/ws/routes/{route_id}` | Viewers get a snapshot, then live updates every 2 s |
 
-Example ping:
+Example ping (`ts` may be ISO-8601 with a timezone, unix seconds or unix milliseconds):
 
 ```json
 {
   "device_id": "d-7f3a91",
-  "ts": "2027-02-10T08:15:22Z",
+  "ts": "2027-02-10T02:15:22Z",
   "lat": 23.8069,
   "lon": 90.3687,
-  "speed_mps": 4.2,
   "accuracy_m": 9,
-  "bearing": 172
+  "speed_mps": 4.2,
+  "is_mock": false
 }
 ```
 
-## Evaluation
+Acknowledgement:
 
-Every component is measured against ground truth from labelled test trips and compared with a simple baseline.
+```json
+{"ok": true, "on_route": true, "route_id": "A", "direction": 0, "confirmed": true}
+```
 
-| Metric | Target |
-| --- | --- |
-| Ride detection accuracy | ≥ 90% |
-| Route matching accuracy | ≥ 90% |
-| Bus position error | median < 100 m |
-| Arrival estimate error | median < 3 min (arrivals within 20 min) |
-| Phone-to-map delay | < 5 s |
-| Battery while sharing | < 5% per hour |
-
-Results will be published in [`docs/evaluation.md`](docs/evaluation.md).
+A rejected ping comes back as `{"ok": false, "reason": "jump"}`; other reasons are `mock_location`, `outside_area`, `low_accuracy`, `too_fast`, `future_timestamp`, `stale_timestamp`, `rate_limited`, `out_of_order` and `bad_format`.
 
 ## Privacy
 
 - Viewing needs no account.
-- Contributors get a random device ID that rotates daily; no name or phone number is stored.
-- Only bus rides are shared, and the first and last 200 m of each ride are trimmed.
-- Raw pings are deleted after 30 days; only per-segment travel times are kept.
+- The server treats `device_id` as an opaque random string, which the app will rotate daily. No name or phone number is ever sent.
+- Only bus rides are shared, and stored trips have their first and last 200 m cut off.
+- Stored trips get a fresh random ID and no device ID; files older than 30 days are deleted.
+
+## Runs for free
+
+Nothing in BusKothay needs a paid service or an API key:
+
+- Routes and maps come from OpenStreetMap data; map tiles for the app can use a free provider such as [OpenFreeMap](https://openfreemap.org).
+- The server runs on a laptop. For a demo, put the phone on the same Wi-Fi, or expose the laptop with a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (`cloudflared tunnel --url http://localhost:8000`).
+- CI runs on GitHub Actions, free for public repositories.
 
 ## Roadmap
 
-- [ ] Labelled trip collection on 3 pilot routes
-- [ ] Backend core: ingest, PostGIS, Redis, WebSocket
-- [ ] Rider app MVP with rule-based ride detection
-- [ ] Route matching and rider fusion
-- [ ] Trace simulator and load test
+- [x] Backend core: validation, route matching, rider fusion, arrival estimates
+- [x] WebSocket and HTTP API with live updates
+- [x] Trace simulator, replay and synthetic evaluation
+- [ ] Rider app MVP (Android) with rule-based ride detection
+- [ ] Labelled trip collection on 3 pilot routes (debug build of the app)
+- [ ] Redraw the 3 pilot routes along real roads
 - [ ] MVP demo (end of week 9)
-- [ ] Learned arrival-estimate model
+- [ ] Admin web: route editor and data-quality dashboard
 - [ ] 2-week live pilot
-- [ ] Evaluation report and demo video
+- [ ] Evaluation report on real trips and demo video
 
 ## Contributing
 
-Issues and pull requests are welcome. Please open an issue before starting a large change.
+Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest` and `ruff check server simulator --config server/pyproject.toml` before you push.
 
 ## License
 

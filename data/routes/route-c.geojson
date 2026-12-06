@@ -1,0 +1,241 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "C",
+        "name": "Uttara - Shahbag",
+        "name_bn": "উত্তরা - শাহবাগ",
+        "color": "#E53935",
+        "note": "Sample route: a straight line between main stops with approximate coordinates. Redraw it along the real road (admin editor or a recorded ride) before the pilot."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.4005,
+            23.874
+          ],
+          [
+            90.4078,
+            23.8516
+          ],
+          [
+            90.42,
+            23.829
+          ],
+          [
+            90.401,
+            23.794
+          ],
+          [
+            90.4005,
+            23.7778
+          ],
+          [
+            90.396,
+            23.772
+          ],
+          [
+            90.3895,
+            23.7645
+          ],
+          [
+            90.3897,
+            23.7578
+          ],
+          [
+            90.3932,
+            23.7505
+          ],
+          [
+            90.3943,
+            23.7468
+          ],
+          [
+            90.3958,
+            23.7385
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "uttara",
+        "name": "Uttara House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4005,
+          23.874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমানবন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4078,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilkhet",
+        "name": "Khilkhet",
+        "name_bn": "খিলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42,
+          23.829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.401,
+          23.794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4005,
+          23.7778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.396,
+          23.772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bijoy-sarani",
+        "name": "Bijoy Sarani",
+        "name_bn": "বিজয় সরণি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3895,
+          23.7645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3897,
+          23.7578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3932,
+          23.7505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3943,
+          23.7468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3958,
+          23.7385
+        ]
+      }
+    }
+  ]
+}

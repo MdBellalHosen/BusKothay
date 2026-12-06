@@ -1,0 +1,25 @@
+# Start everything:  docker compose -f infra/docker-compose.yml up -d --build
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: "*"
+      RETENTION_DAYS: "30"
+    volumes:
+      - ../data/routes:/app/data/routes:ro
+      - buskothay-data:/app/data/runtime
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  buskothay-data:
