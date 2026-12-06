@@ -13,6 +13,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,17 +42,19 @@ fun AppRoot(vm: MainViewModel) {
     val sharing by RideSharingService.status.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    var afterPermission by remember { mutableStateOf<(() -> Unit)?>(null) }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { granted ->
         if (granted[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
-            RideSharingService.start(context)
+            afterPermission?.invoke()
         } else {
             Toast.makeText(context, R.string.permission_denied, Toast.LENGTH_LONG).show()
         }
+        afterPermission = null
     }
 
-    val startSharing = {
+    val withLocationPermission: (() -> Unit) -> Unit = { action ->
         val wanted = buildList {
             add(Manifest.permission.ACCESS_FINE_LOCATION)
             add(Manifest.permission.ACCESS_COARSE_LOCATION)
@@ -58,10 +63,18 @@ fun AppRoot(vm: MainViewModel) {
         val missing = wanted.filter {
             ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
         }
-        if (missing.isEmpty()) RideSharingService.start(context) else permissionLauncher.launch(missing.toTypedArray())
+        if (missing.isEmpty()) {
+            action()
+        } else {
+            afterPermission = action
+            permissionLauncher.launch(missing.toTypedArray())
+        }
     }
+    val startSharing = { withLocationPermission { RideSharingService.start(context) } }
 
-    if (state.showOnboarding) {
+    if (state.showRecorder) {
+        RecorderScreen(state = state, vm = vm, ensureLocationPermission = withLocationPermission)
+    } else if (state.showOnboarding) {
         OnboardingScreen(
             onShare = {
                 vm.finishOnboarding()

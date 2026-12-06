@@ -10,6 +10,8 @@ import bd.buskothay.app.data.RouteDetail
 import bd.buskothay.app.data.RouteSnapshot
 import bd.buskothay.app.data.RouteSummary
 import bd.buskothay.app.data.StopInfo
+import bd.buskothay.app.record.TripLogWriter
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class UiState(
     val loading: Boolean = true,
@@ -31,6 +34,10 @@ data class UiState(
     val arrivalsUpdatedAtMs: Long = 0,
     val serverUrl: String = "",
     val showOnboarding: Boolean = false,
+    val showRecorder: Boolean = false,
+    val recordedFiles: List<java.io.File> = emptyList(),
+    val uploading: String? = null,
+    val recorderMessage: String? = null,
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -105,6 +112,41 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         settings.serverUrl = url
         _state.update { it.copy(serverUrl = settings.serverUrl) }
         loadRoutes()
+    }
+
+    fun openRecorder(open: Boolean) {
+        _state.update { it.copy(showRecorder = open, recorderMessage = null) }
+        if (open) refreshRecordedFiles()
+    }
+
+    fun refreshRecordedFiles() {
+        val dir = TripLogWriter.folder(getApplication<Application>().filesDir)
+        val files = dir.listFiles { f -> f.name.endsWith(".jsonl") }?.sortedByDescending { it.name }.orEmpty()
+        _state.update { it.copy(recordedFiles = files) }
+    }
+
+    fun upload(file: java.io.File) {
+        _state.update { it.copy(uploading = file.name, recorderMessage = null) }
+        viewModelScope.launch {
+            val result = runCatching {
+                val text = withContext(Dispatchers.IO) { file.readText() }
+                api.uploadLabelledTrip(text)
+            }
+            _state.update {
+                it.copy(
+                    uploading = null,
+                    recorderMessage = result.fold(
+                        onSuccess = { id -> "✓ ${file.name} → $id" },
+                        onFailure = { e -> "✗ ${file.name}: ${e.message}" },
+                    ),
+                )
+            }
+        }
+    }
+
+    fun delete(file: java.io.File) {
+        file.delete()
+        refreshRecordedFiles()
     }
 
     fun finishOnboarding() {

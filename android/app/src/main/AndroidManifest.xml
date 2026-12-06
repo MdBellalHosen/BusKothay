@@ -41,5 +41,22 @@
             android:name=".service.RideSharingService"
             android:exported="false"
             android:foregroundServiceType="location" />
+
+        <!-- Records labelled trips for the pilot (the "Record trips" screen). -->
+        <service
+            android:name=".record.TripRecorderService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- Lets testers share a recorded trip file with another app. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

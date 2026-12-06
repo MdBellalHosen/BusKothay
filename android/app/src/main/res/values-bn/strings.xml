@@ -46,4 +46,33 @@
     <string name="onboarding_how_4">অ্যাপ বা নোটিফিকেশন থেকে যেকোনো সময় শেয়ার বন্ধ করতে পারবেন।</string>
     <string name="onboarding_share">আমার যাত্রা শেয়ার করুন</string>
     <string name="onboarding_skip">শুধু বাস দেখব</string>
+
+    <string name="recorder_open">যাত্রা রেকর্ড</string>
+    <string name="back">ফিরে যান</string>
+    <string name="recorder_title">যাত্রা রেকর্ড করুন</string>
+    <string name="recorder_intro">পাইলটের জন্য: আপনি কীভাবে যাতায়াত করছেন তা রেকর্ড করুন, যাতে আসল যাত্রায় বাস কোথায় পরীক্ষা করা যায়। আপলোড বা শেয়ার না করা পর্যন্ত ফাইলটি আপনার ফোনেই থাকবে।</string>
+    <string name="recorder_how">আপনি কীভাবে যাচ্ছেন?</string>
+    <string name="recorder_which_route">কোন বাস রুট?</string>
+    <string name="recorder_route_unknown">নিশ্চিত নই</string>
+    <string name="recorder_start">রেকর্ড শুরু করুন</string>
+    <string name="recorder_recording">রেকর্ড হচ্ছে: %1$s</string>
+    <string name="recorder_counts">%1$d মিনিট · %2$dটি অবস্থান · %3$dটি স্টপ চিহ্নিত</string>
+    <string name="recorder_bus_at_stop">বাস স্টপে থেমেছে</string>
+    <string name="recorder_tap_help">বাস প্রতিবার কোনো বাস স্টপে থামলে চাপুন।</string>
+    <string name="recorder_finish">রেকর্ড শেষ করুন</string>
+    <string name="recorder_saved">সেভ করা যাত্রা</string>
+    <string name="recorder_none">এখনো কোনো যাত্রা রেকর্ড হয়নি।</string>
+    <string name="recorder_upload">আপলোড</string>
+    <string name="recorder_uploading">আপলোড হচ্ছে…</string>
+    <string name="recorder_share">শেয়ার</string>
+    <string name="recorder_delete">মুছুন</string>
+    <string name="recorder_notif_title">যাত্রা রেকর্ড হচ্ছে</string>
+    <string name="recorder_notif_text">যাতায়াতের ধরন: %1$s</string>
+    <string name="label_bus">বাস</string>
+    <string name="label_rickshaw">রিকশা</string>
+    <string name="label_cng">সিএনজি</string>
+    <string name="label_car">গাড়ি</string>
+    <string name="label_motorbike">মোটরসাইকেল</string>
+    <string name="label_walk">হেঁটে</string>
+    <string name="label_other">অন্যান্য</string>
 </resources>
