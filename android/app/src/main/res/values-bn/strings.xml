@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">বাস কোথায়</string>
+    <string name="settings">সেটিংস</string>
+    <string name="server_url">সার্ভারের ঠিকানা</string>
+    <string name="server_help">এমুলেটর: http://10.0.2.2:8000\nএকই ওয়াই-ফাইতে ফোন: http://&lt;কম্পিউটারের IP&gt;:8000</string>
+    <string name="save">সেভ করুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="error_server">সার্ভারে পৌঁছানো যাচ্ছে না: %1$s</string>
+
+    <string name="share_title">আমার বাস যাত্রা শেয়ার করুন</string>
+    <string name="share_off">বন্ধ। আপনি তবুও বাস দেখতে পারবেন।</string>
+    <string name="share_waiting">চালু। বাসে ওঠার অপেক্ষায়।</string>
+    <string name="share_checking">আপনি বাসে আছেন কিনা দেখা হচ্ছে…</string>
+    <string name="share_riding">আপনার বাসের অবস্থান শেয়ার হচ্ছে</string>
+    <string name="share_riding_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · রুট %1$s</string>
+    <string name="share_pings">%1$dটি অবস্থান পাঠানো হয়েছে</string>
+    <string name="problem_no_permission">যাত্রা শেয়ার করতে লোকেশনের অনুমতি লাগবে।</string>
+    <string name="problem_server">সার্ভারে পৌঁছানো যাচ্ছে না। আবার চেষ্টা করা হবে।</string>
+    <string name="permission_denied">লোকেশনের অনুমতি ছাড়া অ্যাপ শুধু বাস দেখাতে পারবে।</string>
+
+    <string name="notif_channel">যাত্রা শেয়ার</string>
+    <string name="notif_waiting">বাসে ওঠার অপেক্ষায়</string>
+    <string name="notif_checking">আপনি বাসে আছেন কিনা দেখা হচ্ছে</string>
+    <string name="notif_sharing">আপনার বাসের অবস্থান শেয়ার হচ্ছে</string>
+    <string name="notif_sharing_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · রুট %1$s</string>
+    <string name="action_pause">বিরতি</string>
+
+    <string name="direction_to">%1$s অভিমুখে</string>
+    <string name="pick_stop">আসার সময় দেখতে আপনার স্টপ বেছে নিন</string>
+    <string name="arriving_at">%1$s-এ আসছে</string>
+    <string name="no_buses">এই মুহূর্তে কোনো বাস আসছে না</string>
+    <string name="eta_now">এখনই</string>
+    <string name="eta_min">%1$d মিনিট</string>
+    <string name="distance_km">%1$.1f কিমি দূরে</string>
+    <string name="route_uncertain">রুট এখনো নিশ্চিত নয়</string>
+    <string name="live_buses">%1$dটি লাইভ</string>
+
+    <string name="onboarding_title">বাস কোথায়-তে স্বাগতম</string>
+    <string name="onboarding_intro">ঢাকার লোকাল বাস এখন কোথায় আছে দেখুন। অবস্থানগুলো আসে আপনার মতো যাত্রীদের কাছ থেকে।</string>
+    <string name="onboarding_how_title">শেয়ার কীভাবে কাজ করে</string>
+    <string name="onboarding_how_1">আপনার ফোন যখন বুঝবে আপনি বাসে আছেন, তখন অন্য যাত্রীদের সাথে অবস্থান শেয়ার করবে।</string>
+    <string name="onboarding_how_2">বাসে না থাকলে কিছুই শেয়ার হয় না।</string>
+    <string name="onboarding_how_3">আপনার নাম বা ফোন নম্বর কখনো পাঠানো হয় না। অ্যাপ একটি র‍্যান্ডম আইডি ব্যবহার করে, যা প্রতিদিন বদলায়।</string>
+    <string name="onboarding_how_4">অ্যাপ বা নোটিফিকেশন থেকে যেকোনো সময় শেয়ার বন্ধ করতে পারবেন।</string>
+    <string name="onboarding_share">আমার যাত্রা শেয়ার করুন</string>
+    <string name="onboarding_skip">শুধু বাস দেখব</string>
+</resources>

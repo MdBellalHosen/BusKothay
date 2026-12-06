@@ -2,7 +2,7 @@
 
 **Live Dhaka local bus tracking, crowdsourced from riders' phones. No bus hardware, no driver app, no operator deal.**
 
-> Status: in development, final-year CSE project. Backend core and simulator are working; rider app and admin web are next. Pilot covers 3 Dhaka routes.
+> Status: in development, final-year CSE project. Backend, simulator and the Android rider app are working; the admin web is next. Pilot covers 3 Dhaka routes.
 
 When a rider with the app boards a bus, the app detects the ride on the device, matches the GPS trace to a known route and shares an anonymous position. Everyone else on that route sees live buses and an arrival estimate for their stop.
 
@@ -47,8 +47,11 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Replays synthetic or recorded trips into a running server for demos
 - Offline evaluation against ground truth ([results](docs/evaluation.md))
 
-**Rider app (Android, next)**
-- Live buses on a map, arrival time at a stop, automatic ride detection, one-tap pause, Bangla and English
+**Rider app (Android, working)**
+- Live buses on a map (free OpenStreetMap tiles), route and stop picker, arrival times at your stop
+- Automatic bus-ride detection on the phone; position is shared only while riding
+- One-tap pause from the app or the notification; daily random device ID
+- Bangla and English, following the phone's language
 
 **Admin web (later)**
 - Route and stop editor on a map, live data-quality dashboard
@@ -90,7 +93,7 @@ Full design: [`docs/PRD.md`](docs/PRD.md)
 | Live fan-out (optional) | Redis pub/sub |
 | Routes | GeoJSON files in `data/routes` (OpenStreetMap-friendly) |
 | Trip storage | JSON Lines files, 30-day retention |
-| Rider app (next) | Kotlin, Jetpack Compose, MapLibre with free OpenStreetMap tiles |
+| Rider app | Kotlin, Jetpack Compose, MapLibre with free OpenFreeMap tiles, OkHttp, Google Play location services |
 | Admin web (later) | React, MapLibre |
 | Deployment | Docker Compose, or plain Python |
 | CI | GitHub Actions |
@@ -119,7 +122,12 @@ buskothay/
 │   └── traces/sample/      # sample trips for replay
 ├── infra/                  # docker-compose.yml
 ├── docs/                   # PRD and evaluation results
-├── android/                # Kotlin rider app (next PR)
+├── android/                # Kotlin rider app
+│   └── app/src/main/java/bd/buskothay/app/
+│       ├── data/           # API client, JSON, settings
+│       ├── ride/           # on-phone ride detection
+│       ├── service/        # foreground sharing service, ping sender
+│       └── ui/             # Compose screens and the map
 └── admin/                  # React admin web (later)
 ```
 
@@ -140,10 +148,10 @@ pip install -r server/requirements-dev.txt
 
 cd server
 pytest                              # run the tests
-uvicorn buskothay.api.main:app --reload
+uvicorn buskothay.api.main:app --reload --host 0.0.0.0
 ```
 
-Open http://localhost:8000/docs for the interactive API.
+Open http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
 
 ### Option B: Docker Compose
 
@@ -152,6 +160,17 @@ docker compose -f infra/docker-compose.yml up -d --build
 ```
 
 This starts the API on port 8000 and Redis.
+
+### Try the Android app
+
+1. **Get the APK.** Every pull request and every push to `main` builds one for free on GitHub Actions: open the repository's **Actions** tab, pick the latest **CI** run, and download **buskothay-debug-apk** under *Artifacts* (you must be signed in to GitHub). Unzip it and install `app-debug.apk` on the phone (allow installing unknown apps). Or open the `android` folder in Android Studio and press Run.
+2. **Point the app at your server.** Tap the gear icon and enter the server address:
+   - Android emulator: `http://10.0.2.2:8000` (the default)
+   - Phone on the same Wi-Fi as your laptop: `http://<laptop IP>:8000`
+   - Anywhere: a free Cloudflare quick tunnel URL (see [Runs for free](#runs-for-free))
+3. **See buses without riding.** Run `python -m simulator.replay --url http://localhost:8000` and the simulated buses appear on the phone's map.
+
+Each CI build is signed with a new debug key, so uninstall the old app before installing a newer APK.
 
 ### Configuration
 
@@ -224,7 +243,7 @@ A rejected ping comes back as `{"ok": false, "reason": "jump"}`; other reasons a
 
 Nothing in BusKothay needs a paid service or an API key:
 
-- Routes and maps come from OpenStreetMap data; map tiles for the app can use a free provider such as [OpenFreeMap](https://openfreemap.org).
+- Routes and maps come from OpenStreetMap data; the app's map tiles come from [OpenFreeMap](https://openfreemap.org), free and with no API key.
 - The server runs on a laptop. For a demo, put the phone on the same Wi-Fi, or expose the laptop with a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (`cloudflared tunnel --url http://localhost:8000`).
 - CI runs on GitHub Actions, free for public repositories.
 
@@ -233,7 +252,8 @@ Nothing in BusKothay needs a paid service or an API key:
 - [x] Backend core: validation, route matching, rider fusion, arrival estimates
 - [x] WebSocket and HTTP API with live updates
 - [x] Trace simulator, replay and synthetic evaluation
-- [ ] Rider app MVP (Android) with rule-based ride detection
+- [x] Rider app MVP (Android) with rule-based ride detection
+- [ ] Ride detection version 2: Android activity recognition and a learned classifier
 - [ ] Labelled trip collection on 3 pilot routes (debug build of the app)
 - [ ] Redraw the 3 pilot routes along real roads
 - [ ] MVP demo (end of week 9)
