@@ -2,7 +2,7 @@
 
 **Live Dhaka local bus tracking, crowdsourced from riders' phones. No bus hardware, no driver app, no operator deal.**
 
-> Status: in development, final-year CSE project. Backend, simulator and the Android rider app are working; the admin web is next. Pilot covers 3 Dhaka routes.
+> Status: in development, final-year CSE project. Backend, simulator, Android rider app and admin web are working; next is the pilot on 3 Dhaka routes.
 
 When a rider with the app boards a bus, the app detects the ride on the device, matches the GPS trace to a known route and shares an anonymous position. Everyone else on that route sees live buses and an arrival estimate for their stop.
 
@@ -54,8 +54,9 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Bangla and English, following the phone's language
 - **Record trips** screen for the pilot: label how you travel, tap at every bus stop, upload or share the file
 
-**Admin web (later)**
-- Route and stop editor on a map, live data-quality dashboard
+**Admin web (working, at `/admin`)**
+- Live dashboard: every bus on one map, pings accepted and dropped by reason, labelled trips to download
+- Route and stop editor: drag line points and stops, add and remove them, snap a route to real roads, save with validation
 
 ## How it works
 
@@ -95,7 +96,7 @@ Full design: [`docs/PRD.md`](docs/PRD.md)
 | Routes | GeoJSON files in `data/routes` (OpenStreetMap-friendly) |
 | Trip storage | JSON Lines files, 30-day retention |
 | Rider app | Kotlin, Jetpack Compose, MapLibre with free OpenFreeMap tiles, OkHttp, Google Play location services |
-| Admin web (later) | React, MapLibre |
+| Admin web | Plain HTML and JavaScript served by the API, MapLibre GL JS, OpenFreeMap tiles |
 | Deployment | Docker Compose, or plain Python |
 | CI | GitHub Actions |
 
@@ -113,7 +114,7 @@ buskothay/
 │   │   ├── eta.py          # arrival estimates and the learned segment model
 │   │   ├── trips.py        # anonymised trip storage
 │   │   ├── pipeline.py     # ties the steps together
-│   │   └── api/            # FastAPI app and live fan-out
+│   │   └── api/            # FastAPI app, live fan-out, admin web (static/)
 │   ├── tests/
 │   ├── Dockerfile
 │   └── requirements.txt
@@ -129,10 +130,9 @@ buskothay/
 │       ├── ride/           # on-phone ride detection
 │       ├── service/        # foreground sharing service, ping sender
 │       └── ui/             # Compose screens and the map
-└── admin/                  # React admin web (later)
 ```
 
-The three routes in `data/routes` are **samples**: straight lines between main stops with approximate coordinates. Redraw them along the real roads (for example in [geojson.io](https://geojson.io)) before the pilot.
+The three routes in `data/routes` are **samples**: straight lines between main stops with approximate coordinates. Redraw them along the real roads before the pilot: open the admin web, pick a route, press **Snap to roads**, check and save.
 
 ## Getting started
 
@@ -172,6 +172,16 @@ This starts the API on port 8000 and Redis.
 3. **See buses without riding.** Run `python -m simulator.replay --url http://localhost:8000` and the simulated buses appear on the phone's map.
 
 Each CI build is signed with a new debug key, so uninstall the old app before installing a newer APK.
+
+### Admin web
+
+Open **http://localhost:8000/admin**. The *Live* tab shows every bus and the data-quality counters. The *Routes* tab edits the route files in `data/routes`:
+
+- **Move**: drag line points and stops · **Add point**: extend the line · **Insert point**: click near the line · **Add stop** · **Delete**
+- **Snap to roads**: replaces the straight sample lines with the real road between the stops, using the free [OSRM demo server](https://project-osrm.org) (fine for occasional admin use)
+- **Save** checks the route (every stop within 80 m of the line, unique stop IDs) and the server reloads it at once. Live buses restart; the learned arrival model is kept.
+
+Saving needs the admin token. Set `ADMIN_TOKEN` (see `.env.example`); if you do not, the server prints a random one when it starts. Paste it into the box at the top of the admin page.
 
 ### Configuration
 
@@ -228,7 +238,10 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/stops` | All stops and the routes that serve them |
 | GET | `/stops/{stop_id}/eta` | Arrival estimates at a stop |
 | POST | `/pings` | Pings over HTTP (one object or a list of up to 50) |
+| GET | `/admin` | Admin web: live dashboard and route editor |
 | GET | `/admin/stats` | Counters for the data-quality dashboard |
+| GET | `/admin/routes/{route_id}/geojson` | A route file, for editing |
+| PUT / POST / DELETE | `/admin/routes[/{route_id}]` | Save, create or delete a route (header `X-Admin-Token`) |
 | POST | `/labelled-trips` | Upload a trip recorded with the app (JSON Lines) |
 | GET | `/labelled-trips` | List uploaded labelled trips |
 | GET | `/labelled-trips/{id}` | Download one labelled trip |
@@ -282,15 +295,15 @@ Nothing in BusKothay needs a paid service or an API key:
 - [ ] Retrain ride detection v2 on real labelled trips
 - [x] Trip recorder in the app and labelled-trip evaluation tool
 - [ ] Labelled trip collection on 3 pilot routes
-- [ ] Redraw the 3 pilot routes along real roads
+- [x] Admin web: live dashboard and route editor with snap to roads
+- [ ] Redraw the 3 pilot routes along real roads (admin → Routes → Snap to roads)
 - [ ] MVP demo (end of week 9)
-- [ ] Admin web: route editor and data-quality dashboard
 - [ ] 2-week live pilot
 - [ ] Evaluation report on real trips and demo video
 
 ## Contributing
 
-Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest` and `ruff check server simulator --config server/pyproject.toml` before you push.
+Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest`, `ruff check server simulator ml --config server/pyproject.toml` and `node --test server/tests/js/admin.test.cjs` before you push.
 
 ## License
 

@@ -14,7 +14,9 @@ GET  /routes/{route_id}/buses    live buses on a route right now
 GET  /stops                      all stops and the routes that serve them
 GET  /stops/{stop_id}/eta        arrival estimates at a stop
 POST /pings                      position pings (one object or a list), HTTP fallback
+GET  /admin                      admin web: live dashboard and route editor
 GET  /admin/stats                counters for the data-quality dashboard
+PUT/POST/DELETE /admin/routes...  edit route files (needs X-Admin-Token)
 POST /labelled-trips             upload a trip recorded with the app's recorder (JSON Lines)
 GET  /labelled-trips             list uploaded labelled trips
 GET  /labelled-trips/{trip_id}   download one labelled trip
@@ -29,6 +31,7 @@ import contextlib
 import html
 import json
 import logging
+import secrets
 import time
 from contextlib import asynccontextmanager
 
@@ -44,6 +47,7 @@ from ..models import Ping
 from ..pipeline import Pipeline
 from ..routes import RouteNetwork
 from ..trips import JsonlTripStore
+from .admin import make_admin_router
 from .hub import make_hub
 
 log = logging.getLogger("buskothay")
@@ -67,7 +71,23 @@ class AppState:
         )
         self.hub = make_hub(settings.redis_url)
         self.labelled = LabelledTripStore(settings.data_dir / "labelled")
+        self.admin_token = settings.admin_token or secrets.token_urlsafe(9)
         self.started = time.time()
+        if not settings.admin_token:
+            print(f"BusKothay admin token for this run: {self.admin_token}  (set ADMIN_TOKEN to choose one)", flush=True)
+
+    def reload_routes(self) -> None:
+        """Pick up edited route files. Live buses restart; the learned arrival model is kept."""
+        network = RouteNetwork.from_geojson_dir(self.settings.routes_dir)
+        self.pipeline.trips.finish_all()
+        self.network = network
+        self.pipeline = Pipeline(
+            network,
+            Params(),
+            pace_model=self.pipeline.pace_model,
+            trip_store=self.store,
+            tz_offset_h=self.settings.timezone_offset_h,
+        )
 
     def ingest_many(self, payload: object) -> list[dict]:
         items = payload if isinstance(payload, list) else [payload]
@@ -175,6 +195,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="BusKothay API", version=__version__, lifespan=lifespan)
     app.state.bk = state
+    app.include_router(make_admin_router(state))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),

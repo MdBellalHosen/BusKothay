@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusKothay admin</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --green:#0e7c4a; --line:#e3e3e3; --muted:#666; --bg:#fff; --fg:#1b1b1b; --soft:#f4f6f5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; color:var(--fg); background:var(--bg); display:flex; height:100vh; }
+  #side { width:380px; min-width:320px; border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  #map { flex:1; }
+  header { padding:14px 16px 8px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:18px; color:var(--green); }
+  header .token { display:flex; gap:6px; margin-top:8px; }
+  header input { flex:1; }
+  nav { display:flex; border-bottom:1px solid var(--line); }
+  nav button { flex:1; border:0; background:none; padding:10px; cursor:pointer; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; }
+  nav button.on { color:var(--green); border-bottom-color:var(--green); }
+  .panel { padding:14px 16px; overflow:auto; flex:1; display:none; }
+  .panel.on { display:block; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .card b { display:block; font-size:22px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 2px; }
+  input, select { width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:6px; font:inherit; background:var(--bg); color:var(--fg); }
+  input[type=color] { padding:0; height:32px; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  button.btn { padding:7px 10px; border:1px solid #ccc; border-radius:6px; background:var(--bg); color:var(--fg); cursor:pointer; font:inherit; }
+  button.btn.primary { background:var(--green); color:#fff; border-color:var(--green); }
+  button.btn.danger { color:#b3261e; border-color:#e6b3af; }
+  button.btn.on { background:var(--soft); border-color:var(--green); color:var(--green); font-weight:600; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  #msg { margin:8px 0; padding:8px 10px; border-radius:6px; display:none; white-space:pre-wrap; }
+  #msg.ok { display:block; background:#e6f4ec; color:#0b5c37; }
+  #msg.err { display:block; background:#fde8e6; color:#8c1d18; }
+  #stops .stop { border:1px solid var(--line); border-radius:8px; padding:6px 8px; margin:6px 0; }
+  #stops .stop .head { display:flex; justify-content:space-between; align-items:center; font-weight:600; cursor:pointer; }
+  .hint { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:5px 4px; border-bottom:1px solid var(--line); }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#333; --muted:#aaa; --bg:#151515; --fg:#eee; --soft:#1f2a24; }
+    input, select { border-color:#444; }
+  }
+</style>
+</head>
+<body>
+<aside id="side">
+  <header>
+    <h1>BusKothay admin</h1>
+    <div class="token">
+      <input id="token" type="password" placeholder="Admin token (printed by the server)" autocomplete="off">
+      <button class="btn" id="token-check">Check</button>
+    </div>
+    <div class="hint" id="token-state"></div>
+  </header>
+  <nav>
+    <button id="tab-live" class="on">Live</button>
+    <button id="tab-routes">Routes</button>
+  </nav>
+
+  <section class="panel on" id="panel-live">
+    <div class="cards">
+      <div class="card"><b id="c-buses">0</b>buses on the map</div>
+      <div class="card"><b id="c-devices">0</b>phones sharing</div>
+      <div class="card"><b id="c-accepted">0</b>pings accepted</div>
+      <div class="card"><b id="c-dropped">0</b>pings dropped</div>
+    </div>
+    <table id="live-routes"></table>
+    <h3>Dropped pings by reason</h3>
+    <table id="drops"></table>
+    <h3>Labelled trips</h3>
+    <div id="labelled" class="hint">Loading…</div>
+  </section>
+
+  <section class="panel" id="panel-routes">
+    <label for="route-select">Route</label>
+    <div class="row">
+      <select id="route-select"></select>
+      <button class="btn" id="new-route" style="flex:0 0 auto">New route</button>
+    </div>
+    <div id="editor" style="display:none">
+      <div class="row">
+        <div><label for="f-id">ID</label><input id="f-id" maxlength="20"></div>
+        <div><label for="f-color">Colour</label><input id="f-color" type="color"></div>
+      </div>
+      <label for="f-name">Name (English)</label><input id="f-name">
+      <label for="f-name-bn">Name (Bangla)</label><input id="f-name-bn">
+
+      <label>Map tool</label>
+      <div class="modes">
+        <button class="btn on" data-mode="move" title="Drag line points and stops">Move</button>
+        <button class="btn" data-mode="add-point" title="Click to add a point at the end of the line">Add point</button>
+        <button class="btn" data-mode="insert-point" title="Click near the line to insert a point">Insert point</button>
+        <button class="btn" data-mode="add-stop" title="Click on the line to add a stop">Add stop</button>
+        <button class="btn" data-mode="delete" title="Click a point or stop to remove it">Delete</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="reverse">Reverse line</button>
+        <button class="btn" id="snap" title="Follow real roads between the stops (free OSRM demo server)">Snap to roads</button>
+        <button class="btn" id="discard">Discard changes</button>
+      </div>
+      <div class="hint" id="line-info"></div>
+
+      <h3>Stops <span class="hint">(in riding order for direction 0)</span></h3>
+      <div class="hint">Use the same stop ID as on another route to share a stop (for example <code>farmgate</code>).</div>
+      <div id="stops"></div>
+
+      <div id="msg"></div>
+      <div class="actions">
+        <button class="btn primary" id="save">Save route</button>
+        <button class="btn danger" id="delete-route">Delete route</button>
+      </div>
+    </div>
+  </section>
+</aside>
+<div id="map"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

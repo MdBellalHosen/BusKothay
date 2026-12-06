@@ -19,6 +19,8 @@ jobs:
         run: ruff check server simulator ml --config server/pyproject.toml
       - name: Tests
         run: cd server && pytest
+      - name: Admin page tests
+        run: node --test server/tests/js/admin.test.cjs
       - name: Synthetic evaluation
         run: python -m simulator.evaluate --window 1800
 

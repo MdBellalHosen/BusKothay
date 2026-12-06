@@ -104,6 +104,7 @@ class Settings:
     retention_days: int = 30
     timezone_offset_h: float = 6.0  # Asia/Dhaka, for hour-of-day statistics
     cors_origins: tuple[str, ...] = ("*",)
+    admin_token: str | None = None  # None: a random one is made at start-up and printed
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -117,6 +118,7 @@ class Settings:
             s.broadcast_interval_s = float(v)
         if v := os.getenv("RETENTION_DAYS"):
             s.retention_days = int(v)
+        s.admin_token = os.getenv("ADMIN_TOKEN") or None
         if v := os.getenv("CORS_ORIGINS"):
             s.cors_origins = tuple(o.strip() for o in v.split(",") if o.strip())
         return s
