@@ -6,6 +6,7 @@ Run locally (from the ``server`` folder):
 
 Endpoints
 ---------
+GET  /                           status page for people (refreshes every 5 s)
 GET  /health                     liveness check
 GET  /routes                     all routes
 GET  /routes/{route_id}          one route: line and stops for both directions
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import html
 import json
 import logging
 import time
@@ -29,6 +31,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from .. import __version__
 from ..config import Params, Settings
@@ -81,6 +84,55 @@ class AppState:
         self.store.cleanup(self.settings.retention_days, now)
 
 
+def render_status_page(state: AppState) -> str:
+    """A small HTML page so opening the server in a browser shows something useful."""
+    now = time.time()
+    views = state.pipeline.bus_views(now)
+    stats = state.pipeline.stats()
+    rows = []
+    for route in state.network.routes.values():
+        buses = [v for variant in route.variants for v in views.get(variant.key, [])]
+        confirmed = sum(1 for b in buses if b.confirmed)
+        riders = sum(b.riders for b in buses)
+        rid = html.escape(route.id)
+        rows.append(
+            f"<tr><td><span class='dot' style='background:{html.escape(route.color)}'></span>{rid}</td>"
+            f"<td>{html.escape(route.name)}<br><small>{html.escape(route.name_bn)}</small></td>"
+            f"<td>{len(buses)}</td><td>{confirmed}</td><td>{riders}</td>"
+            f"<td><a href='/routes/{rid}/buses'>buses</a> · <a href='/routes/{rid}'>stops</a></td></tr>"
+        )
+    counters = stats["counters"]
+    dropped = sum(v for k, v in counters.items() if k.startswith("dropped_"))
+    uptime_min = (now - state.started) / 60
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusKothay server</title>
+<style>
+body{{font-family:system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 16px;color:#1b1b1b}}
+h1{{color:#0e7c4a;margin-bottom:4px}} .sub{{color:#666;margin-top:0}}
+.cards{{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}}
+.card{{flex:1;min-width:140px;border:1px solid #ddd;border-radius:10px;padding:12px}}
+.card b{{display:block;font-size:28px}} table{{width:100%;border-collapse:collapse}}
+th,td{{text-align:left;padding:8px;border-bottom:1px solid #eee}} small{{color:#777}}
+.dot{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}}
+a{{color:#0e7c4a}}
+@media (prefers-color-scheme:dark){{body{{background:#111;color:#eee}}.card,th,td{{border-color:#333}}}}
+</style></head><body>
+<h1>BusKothay server is running</h1>
+<p class="sub">Updates every 5 seconds · up {uptime_min:.0f} min</p>
+<div class="cards">
+<div class="card"><b>{stats["buses"]}</b>buses on the map</div>
+<div class="card"><b>{stats["active_devices"]}</b>phones sharing</div>
+<div class="card"><b>{counters.get("accepted", 0)}</b>pings accepted</div>
+<div class="card"><b>{dropped}</b>pings dropped</div>
+</div>
+<table><tr><th>Route</th><th>Name</th><th>Buses</th><th>Confirmed</th><th>Riders</th><th></th></tr>
+{"".join(rows)}</table>
+<p>More: <a href="/docs">API docs</a> · <a href="/stops">stops</a> · <a href="/admin/stats">stats (JSON)</a></p>
+</body></html>"""
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     state = AppState(settings)
@@ -130,6 +182,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if route is None:
             raise HTTPException(status_code=404, detail=f"unknown route: {route_id}")
         return route
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def status_page() -> str:
+        return render_status_page(state)
 
     @app.get("/health")
     def health() -> dict:
