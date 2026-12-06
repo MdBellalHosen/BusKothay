@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7c4a">
+<meta name="description" content="See where Dhaka's local buses are right now, crowdsourced from riders' phones.">
+<title>BusKothay</title>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BusKothay">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --green:#0e7c4a; --amber:#f9a825; --bg:#fff; --fg:#1b1b1b; --muted:#666; --line:#e4e4e4; --chip:#f1f4f2; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131514; --fg:#eee; --muted:#a9a9a9; --line:#2e2e2e; --chip:#1f2622; --err:#ff8a80; } }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui, -apple-system, "Noto Sans Bengali", sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:8px; padding:10px 14px; padding-top:max(10px, env(safe-area-inset-top)); background:var(--green); color:#fff; }
+  header h1 { margin:0; font-size:19px; flex:1; }
+  header button { background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:16px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  #layout { flex:1; display:flex; min-height:0; }
+  #map { flex:1; min-height:0; position:relative; }
+  #panel { width:400px; border-left:1px solid var(--line); overflow:auto; padding:12px 14px calc(16px + env(safe-area-inset-bottom)); }
+  @media (max-width: 760px) {
+    #layout { flex-direction:column; }
+    #map { flex:0 0 52vh; }
+    #panel { width:auto; border-left:0; border-top:1px solid var(--line); flex:1; }
+  }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:none; }
+  @media (min-width: 761px) { .chips { flex-wrap:wrap; overflow:visible; } }
+  .chip { flex:0 0 auto; border:1px solid var(--line); background:var(--chip); color:var(--fg); border-radius:18px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .chip.on { background:var(--green); border-color:var(--green); color:#fff; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  h2 { font-size:15px; margin:14px 0 6px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .err { color:var(--err); font-size:13px; }
+  .share { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .share .txt { flex:1; }
+  .switch { position:relative; width:50px; height:30px; flex:0 0 auto; }
+  .switch input { opacity:0; width:0; height:0; }
+  .switch span { position:absolute; inset:0; background:#bbb; border-radius:30px; transition:.2s; cursor:pointer; }
+  .switch span:before { content:""; position:absolute; width:24px; height:24px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .switch input:checked + span { background:var(--green); }
+  .switch input:checked + span:before { transform:translateX(20px); }
+  .arrival { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .badge { width:30px; height:30px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; flex:0 0 auto; }
+  .arrival .what { flex:1; }
+  .arrival .eta { font-size:18px; font-weight:700; }
+  #live { position:absolute; top:10px; right:10px; z-index:2; background:var(--green); color:#fff; border-radius:12px; padding:3px 10px; font-size:13px; display:none; }
+  #banner { display:none; background:#fde8e6; color:#8c1d18; padding:8px 14px; font-size:13px; }
+  dialog { border:0; border-radius:16px; max-width:420px; width:calc(100% - 32px); background:var(--bg); color:var(--fg); padding:20px; }
+  dialog::backdrop { background:rgba(0,0,0,.45); }
+  dialog ul { padding-left:18px; }
+  dialog .btns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+  .btn { border:1px solid var(--line); background:var(--chip); color:var(--fg); border-radius:10px; padding:9px 14px; font:inherit; cursor:pointer; }
+  .btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
+  footer { margin-top:18px; }
+  footer a { color:var(--green); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">BusKothay</h1>
+  <button id="install" hidden></button>
+  <button id="lang">বাংলা</button>
+</header>
+<div id="banner"></div>
+<div id="layout">
+  <div id="map"><div id="live"></div></div>
+  <main id="panel">
+    <div class="chips" id="routes"></div>
+
+    <div class="share">
+      <div class="txt">
+        <div id="share-title" style="font-weight:600"></div>
+        <div id="share-status" class="muted"></div>
+        <div id="share-problem" class="err"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="share-toggle"><span></span></label>
+    </div>
+
+    <h2 id="dir-title"></h2>
+    <div class="chips" id="directions"></div>
+    <div class="chips" id="stops"></div>
+    <h2 id="arr-title"></h2>
+    <div id="arrivals" class="muted"></div>
+
+    <footer class="muted">
+      <span id="install-hint"></span><br>
+      <a href="/status">Server status</a> · <a href="/admin">Admin</a> · <a href="https://github.com/MdBellalHosen/BusKothay">GitHub</a>
+    </footer>
+  </main>
+</div>
+
+<dialog id="consent">
+  <h3 id="c-title"></h3>
+  <ul>
+    <li id="c-1"></li>
+    <li id="c-2"></li>
+    <li id="c-3"></li>
+    <li id="c-4"></li>
+  </ul>
+  <div class="btns">
+    <button class="btn" id="c-no"></button>
+    <button class="btn primary" id="c-yes"></button>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="/app/ride.js"></script>
+<script src="/app/app.js"></script>
+</body>
+</html>

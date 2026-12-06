@@ -43,8 +43,30 @@ def pings_along_route_a(client, n=20, dev="api-test"):
     return out
 
 
-def test_status_page(client):
+def test_web_app_is_served(client):
     page = client.get("/")
+    assert page.status_code == 200 and "text/html" in page.headers["content-type"]
+    assert '<link rel="manifest"' in page.text and "/app/app.js" in page.text
+    for path, kind in [
+        ("/app/app.js", "javascript"),
+        ("/app/ride.js", "javascript"),
+        ("/app/manifest.webmanifest", "manifest+json"),
+        ("/app/icons/icon-512.png", "image/png"),
+        ("/sw.js", "javascript"),
+    ]:
+        r = client.get(path)
+        assert r.status_code == 200 and kind in r.headers["content-type"], path
+    assert client.get("/sw.js").headers["service-worker-allowed"] == "/"
+    assert client.get("/app/../main.py").status_code == 404
+    assert client.get("/app/nothing.js").status_code == 404
+    manifest = client.get("/app/manifest.webmanifest").json()
+    assert manifest["display"] == "standalone" and {"192x192", "512x512"} <= {i["sizes"] for i in manifest["icons"]}
+    model = client.get("/ride-model").json()
+    assert model["features"][0] == "mean_speed"
+
+
+def test_status_page(client):
+    page = client.get("/status")
     assert page.status_code == 200
     assert "text/html" in page.headers["content-type"]
     assert "BusKothay server is running" in page.text

@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY server/buskothay ./buskothay
 COPY data/routes /app/data/routes
+COPY ml/ride_model.json /app/ml/ride_model.json
 
 EXPOSE 8000
 # One worker on purpose: live bus state lives in this process's memory.

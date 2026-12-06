@@ -47,6 +47,10 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Replays synthetic or recorded trips into a running server for demos
 - Offline evaluation against ground truth ([results](docs/evaluation.md))
 
+**Website (working, at `/`)**
+- The rider app in any browser: live buses on a map, arrival times, ride sharing while the page is open
+- Installable on a phone (Add to Home screen) and opens like an app; Bangla and English
+
 **Rider app (Android, working)**
 - Live buses on a map (free OpenStreetMap tiles), route and stop picker, arrival times at your stop
 - Automatic bus-ride detection on the phone (rules plus a small classifier); position is shared only while riding
@@ -152,7 +156,7 @@ pytest                              # run the tests
 uvicorn buskothay.api.main:app --reload --host 0.0.0.0
 ```
 
-Open http://localhost:8000 for a live status page (buses, phones sharing, pings) and http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
+Open http://localhost:8000 for the website (the rider app), http://localhost:8000/status for a live status page and http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
 
 ### Option B: Docker Compose
 
@@ -161,6 +165,23 @@ docker compose -f infra/docker-compose.yml up -d --build
 ```
 
 This starts the API on port 8000 and Redis.
+
+### Website on your computer and phone
+
+The server's home page **is** the rider app as a website (a PWA).
+
+- **Computer:** start the server and open **http://localhost:8000**. Run the simulator to see buses move.
+- **Phone, viewing only:** phone and computer on the same Wi-Fi, open `http://<computer IP>:8000` (find the IP with `ipconfig` on Windows).
+- **Phone, with ride sharing and "Add to Home screen":** browsers allow location and installing only on **https**. Get a free https link with a Cloudflare quick tunnel (no account needed):
+
+  ```bash
+  winget install --id Cloudflare.cloudflared     # once, on Windows
+  cloudflared tunnel --url http://localhost:8000
+  ```
+
+  It prints a link like `https://something.trycloudflare.com`. Open it on the phone, then **⋮ → Add to Home screen** (Android Chrome; or *Install app*) or **Share → Add to Home Screen** (iPhone Safari). BusKothay now opens from the home screen like an app. The link changes every time you start the tunnel.
+
+In a browser, sharing works only while the page is open (the page keeps the screen awake). For sharing in the background, use the Android app.
 
 ### Try the Android app
 
@@ -229,7 +250,9 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/` | Status page for people, refreshes every 5 s |
+| GET | `/` | Website: the rider app as an installable PWA |
+| GET | `/status` | Status page for people, refreshes every 5 s |
+| GET | `/ride-model` | Ride detection v2 weights (used by the website) |
 | GET | `/health` | Liveness check |
 | GET | `/routes` | List routes |
 | GET | `/routes/{route_id}` | Route line and stops for both directions |
@@ -296,6 +319,7 @@ Nothing in BusKothay needs a paid service or an API key:
 - [x] Trip recorder in the app and labelled-trip evaluation tool
 - [ ] Labelled trip collection on 3 pilot routes
 - [x] Admin web: live dashboard and route editor with snap to roads
+- [x] Website (PWA) for computers and phones, installable from the browser
 - [ ] Redraw the 3 pilot routes along real roads (admin → Routes → Snap to roads)
 - [ ] MVP demo (end of week 9)
 - [ ] 2-week live pilot
@@ -303,7 +327,7 @@ Nothing in BusKothay needs a paid service or an API key:
 
 ## Contributing
 
-Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest`, `ruff check server simulator ml --config server/pyproject.toml` and `node --test server/tests/js/admin.test.cjs` before you push.
+Issues and pull requests are welcome. Please open an issue before starting a large change, and run `pytest`, `ruff check server simulator ml --config server/pyproject.toml` and `node --test server/tests/js/admin.test.cjs server/tests/js/ride.test.cjs` before you push.
 
 ## License
 

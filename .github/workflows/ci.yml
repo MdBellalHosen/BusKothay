@@ -20,7 +20,7 @@ jobs:
       - name: Tests
         run: cd server && pytest
       - name: Admin page tests
-        run: node --test server/tests/js/admin.test.cjs
+        run: node --test server/tests/js/admin.test.cjs server/tests/js/ride.test.cjs
       - name: Synthetic evaluation
         run: python -m simulator.evaluate --window 1800
 
