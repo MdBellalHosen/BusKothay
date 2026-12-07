@@ -6,10 +6,10 @@
 
 Run it on a computer with internet. For each route it asks OSRM for the
 driving path through the stops in order, replaces the straight lines with
-that path, and moves each stop onto the road (stops more than 150 m from
-the nearest road are reported and left alone; fix those in the admin
-editor). The demo server allows about one request a second, so this waits
-between requests; 300 routes take a few minutes. A car route is a good guess
+that path, and moves each stop onto the road (stops that move more than
+150 m are reported: check those in the admin editor). The demo server
+allows about one request a second, so this waits between requests; 300
+routes take a few minutes. A car route is a good guess
 for a bus route but not always right (one-way streets, bus-only turns):
 look at each route once in the admin editor.
 """
@@ -88,10 +88,12 @@ def snap_route_file(path: Path, fetch: Fetch, osrm: str = OSRM_DEMO, pause_s: fl
     new_pos = {}
     for stop, (lat, lon) in zip(ordered, snapped):
         moved = haversine_m(stop.lat, stop.lon, lat, lon)
-        if moved <= MAX_STOP_MOVE_M:
-            new_pos[stop.id] = (lat, lon)
-        else:
-            warnings.append(f"{route.id}: stop {stop.id} is {moved:.0f} m from the nearest road; check its position")
+        # Every stop goes onto the road, or it would not lie on the new line.
+        # A long move usually means the stop's position was only approximate,
+        # but it can also mean the wrong road: report it for a look.
+        new_pos[stop.id] = (lat, lon)
+        if moved > MAX_STOP_MOVE_M:
+            warnings.append(f"{route.id}: stop {stop.id} moved {moved:.0f} m onto the nearest road; check it in the admin editor")
     for feat in data["features"]:
         props = feat.get("properties") or {}
         if props.get("kind") == "route":
