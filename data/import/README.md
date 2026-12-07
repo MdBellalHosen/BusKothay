@@ -8,18 +8,30 @@ own trips. This folder makes that quick.
 
 ## 1. The stop list: `stops.csv`
 
-A starter list of about 50 well-known stops is included. **The coordinates
-are approximate**; step 4 moves every stop onto the nearest road, and you can
-drag any stop in the admin editor.
+About **300 Dhaka bus stops with real coordinates** are included. They come
+from the bus stops mapped in [OpenStreetMap](https://www.openstreetmap.org)
+(© OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/)),
+cleaned up: duplicates on both sides of a road are merged, and bus company
+counters are left out. The `source` column says `osm` for these; a few stops
+OpenStreetMap did not have are marked `approx` (approximate position; check
+them in the admin editor).
+
+Because the stops come from OpenStreetMap, this file is under the ODbL:
+keep the credit line above if you share it, and share improvements to it
+under the same license.
 
 ```csv
-id,name,name_bn,lat,lon,aliases
-rampura-bridge,Rampura Bridge,রামপুরা ব্রিজ,23.7685,90.4230,Rampura
+id,name,name_bn,lat,lon,aliases,source
+rampura-bridge,Rampura Bridge,রামপুরা ব্রিজ,23.76792,90.42317,Rampura,osm
 ```
 
 - `id`: lowercase letters, digits and `-` (used in links and files)
 - `aliases`: other names people use, separated by `;`
-- To find a stop's coordinates: open it on [openstreetmap.org](https://www.openstreetmap.org), right-click → *Show address*, copy the two numbers (lat first).
+- Two different places with the same name get different ids, for example
+  `college-gate` (Mohammadpur) and `college-gate-tongi`. In `buses.csv`,
+  use the id for those.
+- A stop that is missing: find it on [openstreetmap.org](https://www.openstreetmap.org),
+  right-click → *Show address*, and copy the two numbers (lat first).
 
 ## 2. The bus list: `buses.csv`
 

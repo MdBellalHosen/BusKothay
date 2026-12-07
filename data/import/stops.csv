@@ -1,48 +1,298 @@
-id,name,name_bn,lat,lon,aliases
-abdullahpur,Abdullahpur,আব্দুল্লাহপুর,23.8795,90.4005,
-agargaon,Agargaon,আগারগাঁও,23.7778,90.3801,
-airport,Airport,বিমানবন্দর,23.8516,90.4078,
-asad-gate,Asad Gate,আসাদ গেট,23.76,90.3735,
-azimpur,Azimpur,আজিমপুর,23.728,90.386,
-badda,Badda,বাড্ডা,23.7795,90.4255,Madhya Badda
-banani,Banani,বনানী,23.794,90.401,
-bangla-motor,Bangla Motor,বাংলামোটর,23.7468,90.3943,
-bijoy-sarani,Bijoy Sarani,বিজয় সরণি,23.7645,90.3895,
-farmgate,Farmgate,ফার্মগেট,23.7578,90.3897,
-gabtoli,Gabtoli,গাবতলী,23.7835,90.3445,
-gulistan,Gulistan,গুলিস্তান,23.7243,90.411,
-gulshan-1,Gulshan 1,গুলশান ১,23.7805,90.4165,
-gulshan-2,Gulshan 2,গুলশান ২,23.7945,90.414,
-jahangir-gate,Jahangir Gate,জাহাঙ্গীর গেট,23.772,90.396,
-jatrabari,Jatrabari,যাত্রাবাড়ী,23.71,90.4345,
-kakrail,Kakrail,কাকরাইল,23.7375,90.4085,
-kamalapur,Kamalapur,কমলাপুর,23.732,90.426,
-karwan-bazar,Karwan Bazar,কারওয়ান বাজার,23.7505,90.3932,
-kazipara,Kazipara,কাজীপাড়া,23.7976,90.3727,
-khamarbari,Khamarbari,খামারবাড়ি,23.759,90.385,
-khilkhet,Khilkhet,খিলক্ষেত,23.829,90.42,
-kuril-bishwa-road,Kuril Bishwa Road,কুড়িল বিশ্বরোড,23.8165,90.421,Kuril
-malibagh,Malibagh,মালিবাগ,23.75,90.415,
-matsya-bhaban,Matsya Bhaban,মৎস্য ভবন,23.733,90.404,
-mirpur-1,Mirpur 1,মিরপুর ১,23.7955,90.3535,
-mirpur-10,Mirpur 10,মিরপুর ১০,23.8069,90.3687,
-mogbazar,Mogbazar,মগবাজার,23.7495,90.404,Moghbazar
-mohakhali,Mohakhali,মহাখালী,23.7778,90.4005,
-mohammadpur,Mohammadpur,মোহাম্মদপুর,23.7586,90.3628,
-motijheel,Motijheel,মতিঝিল,23.729,90.421,
-mouchak,Mouchak,মৌচাক,23.7465,90.4125,
-natun-bazar,Natun Bazar,নতুন বাজার,23.7975,90.4235,Notun Bazar
-nilkhet,Nilkhet,নীলক্ষেত,23.733,90.387,
-paltan,Paltan,পল্টন,23.7335,90.412,
-press-club,Press Club,প্রেস ক্লাব,23.7297,90.403,
-rampura-bridge,Rampura Bridge,রামপুরা ব্রিজ,23.7685,90.423,Rampura
-sadarghat,Sadarghat,সদরঘাট,23.7055,90.4105,
-sayedabad,Sayedabad,সায়েদাবাদ,23.7195,90.4275,
-science-lab,Science Lab,সায়েন্স ল্যাব,23.7385,90.3835,
-shahbag,Shahbag,শাহবাগ,23.7385,90.3958,
-shantinagar,Shantinagar,শান্তিনগর,23.74,90.414,
-shewrapara,Shewrapara,শেওড়াপাড়া,23.7907,90.3756,
-shyamoli,Shyamoli,শ্যামলী,23.7745,90.3655,
-taltola,Taltola,তালতলা,23.7835,90.3786,
-uttar-badda,Uttar Badda,উত্তর বাড্ডা,23.7855,90.4255,
-uttara,Uttara House Building,উত্তরা হাউস বিল্ডিং,23.874,90.4005,
+id,name,name_bn,lat,lon,aliases,source
+13-no,13 No,,23.75654,90.36227,,osm
+32-no-road,32 No. Road,,23.7516,90.37795,,osm
+abashik-mor,Abashik Mor,,23.81664,90.35609,,osm
+abdullahpur,Abdullahpur,আব্দুল্লাহপুর,23.87968,90.40135,"Abdullahpur Bus Stopage, Uttara",osm
+abdullahpur-dhaka-mawa-hwy-kalakandi,"Abdullahpur Dhaka - Mawa Hwy, Kalakandi",,23.66029,90.35929,,osm
+abul-hotel,Abul Hotel,আবুল হোটেল,23.75467,90.41559,,osm
+adabor,Adabor,আদাবর,23.77375,90.36174,,osm
+adamjee,Adamjee,,23.79511,90.39295,,osm
+agargaon,Agargaon,আগারগাঁও,23.7778,90.3801,,approx
+agricultural-university-2nd-gate,Agricultural University 2nd Gate,,23.77322,90.38153,,osm
+air-headquarter,Air Headquarter,,23.81719,90.40014,,osm
+airport,Airport,বিমান বন্দর,23.8516,90.40734,Biman Bandar;Bimanbandar,osm
+akran-bazar,Akran Bazar,,23.85744,90.31128,,osm
+aligonj,Aligonj,,23.65509,90.46271,,osm
+amin-bazar-truck,Amin Bazar Truck,আমিন বাজার ট্রাক স্ট্যান্ড,23.78504,90.33144,,osm
+aminbazar,Aminbazar,আমিনবাজার,23.78633,90.32925,,osm
+ansar-camp,Ansar Camp,আনসার ক্যাম্প,23.79103,90.35393,,osm
+anwar-khan-modern,Anwar Khan Modern,,23.74547,90.38153,,osm
+arambagh,Arambagh,আরামবাগ,23.73201,90.42082,Arambagh Bus Stopes,osm
+army-golf-club,Army Golf Club,,23.81816,90.41356,,osm
+asad-gate,Asad Gate,আসাদ গেট,23.76044,90.37286,Asad Gate Stopage,osm
+ashulia,Ashulia,,23.89207,90.36193,Ashulia Beribadh,osm
+ashulia-bazar,Ashulia Bazar,,23.89758,90.33093,,osm
+ashulia-model-town,Ashulia Model Town,,23.87426,90.31086,,osm
+asia-pump,Asia Pump,,23.91796,90.39364,,osm
+atcl,ATCL,,23.74383,90.3822,,osm
+azampur,Azampur,,23.86824,90.40036,,osm
+azimpur,Azimpur,আজিমপুর,23.72746,90.38641,,osm
+babu-bazar,Babu Bazar,,23.71126,90.40291,Babu Bazar Bridge,osm
+badda,Badda,বাড্ডা,23.7795,90.4255,Madhya Badda,approx
+bakshibazar,Bakshibazar,,23.72243,90.39554,,osm
+banani,Banani,বনানী,23.79409,90.40081,Banani South,osm
+banani-police-station,Banani Police Station,,23.79164,90.4007,,osm
+bangla-motor,Bangla Motor,বাংলামোটর,23.74535,90.39501,,osm
+bangladesh-university,Bangladesh University,,23.7673,90.34606,,osm
+bashabo-north,Bashabo North,বাসাবো,23.73924,90.4279,,osm
+bashabo-south,Bashabo South,বাসাবো দক্ষিণ,23.7397,90.42779,,osm
+bashtola,Bashtola,,23.79438,90.42408,,osm
+bashundhara-city,Bashundhara City,,23.74993,90.39234,,osm
+basundhara,Basundhara,বসুন্ধরা,23.8119,90.42118,,osm
+bata-signal,Bata Signal,বাটা সিগন্যাল,23.73904,90.38847,,osm
+bawnia-auto,Bawnia Auto,,23.84613,90.38793,,osm
+beribadh-tin-rasta,Beribadh Tin Rasta,,23.75664,90.3562,,osm
+bgmea-university,BGMEA University,,23.8846,90.36049,,osm
+bhuigor,Bhuigor,,23.67738,90.48237,,osm
+bijoy-sarani,Bijoy Sarani,বিজয় সরণি,23.76494,90.38917,Bijoy Shoroni,osm
+bilamalia,Bilamalia,,23.78999,90.31387,,osm
+birulia,Birulia,,23.85419,90.33242,,osm
+birulia-bridge,Birulia Bridge,,23.85077,90.34107,,osm
+bishwa-ijtema-road,Bishwa Ijtema Road,,23.8913,90.38891,,osm
+bishwa-road,Bishwa Road,,23.82117,90.41874,,osm
+block-b,Block B,,23.76531,90.34735,,osm
+bongo-bazar,Bongo Bazar,,23.72345,90.4056,,osm
+bonomala-road,Bonomala Road,,23.91048,90.39733,,osm
+bosila,Bosila,,23.74509,90.34755,,osm
+bosila-mor,Bosila Mor,,23.75613,90.35675,,osm
+bosila-projapoti,Bosila Projapoti,,23.74578,90.34986,,osm
+bot-tola-mor,Bot Tola Mor,,23.7988,90.34352,,osm
+bouddho-mondir,Bouddho Mondir,বৌদ্ধ মন্দির বাস স্টপেজ,23.73632,90.42859,,osm
+bup,BUP,,23.84043,90.35748,,osm
+chairman-bari,Chairman Bari,,23.78832,90.40016,,osm
+chankharpul,Chankharpul,,23.72384,90.4003,Chankharpul Mor,osm
+charabag-mor,Charabag Mor,,23.88593,90.31083,,osm
+cherag-ali,Cherag Ali,চেরাগ আলী,23.90539,90.39884,,osm
+chinese,Chinese,,23.79427,90.35346,Chinese Moniruddin Market,osm
+choitaly,Choitaly,,23.79951,90.35504,,osm
+chunkutiya-chunkutia-dhaka-keranigonj-ke,"Chunkutiya Chunkutia, Dhaka Keranigonj, Keraniganj",,23.6955,90.39859,,osm
+chunkutiya-matherkona-keraniganj-dhaka,"Chunkutiya Matherkona Keraniganj, Dhaka",,23.68806,90.40135,,osm
+city-centre,City Centre,,23.72869,90.41776,,osm
+coca-cola,Coca Cola,,23.80489,90.42183,,osm
+college-gate,College Gate,,23.76942,90.36889,,osm
+college-gate-tongi,College Gate (Tongi),কলেজ গেট,23.90875,90.3979,,osm
+dainik-bangla,Dainik Bangla,,23.7304,90.41496,Dainik Bangla Mor,osm
+dania,Dania,দনিয়া,23.70363,90.44836,,osm
+darusslam,Darusslam,,23.77987,90.35468,,osm
+dhaka-cantonment-railway-station,Dhaka Cantonment Railway Station,,23.8167,90.41043,,osm
+dhaka-college,Dhaka College,,23.73605,90.38396,,osm
+dhaka-medical-college,Dhaka Medical College,,23.72429,90.39786,,osm
+dhaka-uddan,Dhaka Uddan,,23.76437,90.34783,,osm
+dhaka-university,Dhaka University,,23.73224,90.3951,,osm
+dhakeshwari-mandir,Dhakeshwari Mandir,,23.72247,90.38972,,osm
+dhanmondi-15,Dhanmondi 15,,23.74436,90.37289,,osm
+dhanmondi-27,Dhanmondi 27,,23.75603,90.37572,,osm
+dhanmondi-32-no,Dhanmondi 32 No.,,23.75173,90.37787,,osm
+dhanmondi-6a,Dhanmondi 6A,,23.74226,90.3739,,osm
+dholairpar,Dholairpar,ধোলাইরপাড়,23.70279,90.43517,,osm
+dhour,Dhour,,23.89331,90.36661,,osm
+dilkusha,Dilkusha,,23.72567,90.42152,,osm
+doshaid-bazar,Doshaid Bazar,,23.88243,90.30227,,osm
+doyaganj,Doyaganj,,23.71614,90.42077,,osm
+doyagonj,Doyagonj,,23.71027,90.42412,,osm
+duaripara,Duaripara,,23.82357,90.35695,,osm
+eastern-housing-rupnagar,Eastern Housing Rupnagar,,23.82735,90.34526,,osm
+ecb-chottor,ECB Chottor,,23.82258,90.39362,,osm
+eden-mohila-college,Eden Mohila College,,23.72925,90.38607,,osm
+education-board,Education Board,শিক্ষা বোর্ড,23.72248,90.3926,,osm
+ekuria,Ekuria,ইকুরিয়া,23.68269,90.41996,,osm
+ershad-nagar,Ershad Nagar,এরশাদ নগর,23.91586,90.39485,,osm
+farmgate,Farmgate,ফার্মগেট,23.75793,90.39104,,osm
+gabtoli,Gabtoli,গাবতলী,23.78342,90.34381,,osm
+gabtoli-parbat,Gabtoli Parbat,,23.7825,90.33934,,osm
+garrison,Garrison,,23.80241,90.39553,,osm
+golapbagh-chowrasta,Golapbagh Chowrasta,,23.71767,90.42931,,osm
+golden-bridge,Golden Bridge,,23.7166,90.46578,,osm
+goshbag,Goshbag,,23.91889,90.31242,,osm
+gouripur,Gouripur,,23.88815,90.31738,,osm
+gpo,GPO,,23.72798,90.41068,,osm
+gulistan,Gulistan,গুলিস্তান,23.72352,90.41283,,osm
+gulistan-mor,Gulistan Mor,,23.72309,90.41436,,osm
+gulshan,Gulshan,গুলশান ১,23.78029,90.4163,Gulshan 1,osm
+gulshan-2,Gulshan 2,গুলশান ২,23.7945,90.414,,approx
+gulshan-bridge,Gulshan Bridge,,23.78037,90.41292,,osm
+hall-purobi,Hall Purobi,,23.81906,90.36523,,osm
+happy-homes-hatirjhil-circular-bus-servi,Happy Homes - Hatirjhil Circular Bus Service,,23.7671,90.40934,,osm
+hasnabad,Hasnabad,,23.68313,90.42261,,osm
+hatirjheel-mor,Hatirjheel Mor,,23.75356,90.40046,,osm
+hazaribagh,Hazaribagh,,23.73239,90.36284,,osm
+high-court,High Court,,23.73168,90.40489,,osm
+hijoltola-keraniganj,Hijoltola Keraniganj,,23.69241,90.39963,"Hijoltola Keraniganj, Dhaka",osm
+hossain-market,Hossain Market,,23.91322,90.39578,,osm
+house-building,House Building,উত্তরা হাউস বিল্ডিং,23.87367,90.40048,Uttara House Building;Uttara,osm
+indira-road,Indira Road,,23.75829,90.38946,,osm
+ittefaq,Ittefaq,,23.7215,90.42121,,osm
+iubat,IUBAT,,23.88765,90.3896,,osm
+jahangir-gate,Jahangir Gate,জাহাঙ্গীর গেট,23.77526,90.38977,,osm
+jalkuri,Jalkuri,জালকুড়ি,23.66372,90.48693,,osm
+janata-housing,Janata Housing,,23.80089,90.35695,,osm
+jashimuddin,Jashimuddin,,23.85926,90.40156,,osm
+jashimuddin-uttara,Jashimuddin Uttara,,23.86086,90.40005,,osm
+jatrabari,Jatrabari,যাত্রাবাড়ী,23.71051,90.43388,Jatrabari Mojib Market;Jatrabari North,osm
+jigatala,Jigatala,জিগাতলা,23.73909,90.37568,,osm
+jonopath-mor,Jonopath Mor,,23.71271,90.42861,,osm
+jurain-rail-gate,Jurain Rail Gate,জুরাইন রেল গেট,23.69382,90.43461,,osm
+kachukhet,Kachukhet,,23.79185,90.38791,,osm
+kajla,Kajla,কাজলা,23.70824,90.4427,,osm
+kakoli,Kakoli,,23.79478,90.40117,,osm
+kakrail,Kakrail,কাকরাইল,23.73765,90.40831,,osm
+kalabagan,Kalabagan,,23.7475,90.3802,,osm
+kalabagan-west,Kalabagan West,,23.74897,90.37952,,osm
+kalu-miah-haji,Kalu Miah Haji,,23.89383,90.37383,,osm
+kamalapur,Kamalapur,কমলাপুর,23.73268,90.42864,Kamalapur Foot Over Bridge;Kamalapur Station Overbridge,osm
+kamalapur-icd,Kamalapur ICD,,23.729,90.42551,,osm
+kamalapur-railway-station,Kamalapur Railway Station,,23.73274,90.42503,,osm
+kamarpara,Kamarpara,,23.89116,90.38858,,osm
+kamrangirchar,Kamrangirchar,,23.71455,90.38136,,osm
+karwan-bazar,Karwan Bazar,কারওয়ান বাজার,23.75031,90.39303,,osm
+kataban,Kataban,কাঁটাবন,23.73866,90.39174,,osm
+kawla-railgate,Kawla Railgate,,23.84582,90.41273,,osm
+kazibari,Kazibari,,23.6793,90.4823,,osm
+kazipara,Kazipara,কাজীপাড়া,23.7976,90.3727,,approx
+khamarbari,Khamarbari,খামারবাড়ি,23.75847,90.38325,,osm
+khan-shaheb-osman-ali-stadium,Khan Shaheb Osman Ali Stadium,খান সাহেব ওসমান আলী স্টেডিয়ামে,23.65123,90.49117,,osm
+khejur-bagan,Khejur Bagan,,23.88982,90.32192,,osm
+khilgaon,Khilgaon,,23.74811,90.4237,,osm
+khilgaon-colony,Khilgaon Colony,,23.74925,90.41893,,osm
+khilkhet,Khilkhet,খিলক্ষেত,23.82939,90.41992,Khilkhet South,osm
+kodomtoli-keraniganj,Kodomtoli Keraniganj,,23.7016,90.39737,,osm
+kollanpur,Kollanpur,,23.77806,90.36101,,osm
+konabari,Konabari,,23.79505,90.34844,,osm
+konapara,Konapara,,23.7169,90.46835,,osm
+krishi-bank-staff-quarter,Krishi Bank Staff Quarter,,23.80354,90.3777,,osm
+kuril-bishwa-road,Kuril Bishwa Road,কুড়িল বিশ্বরোড,23.82024,90.42038,Kuril,osm
+kutubkhali,Kutubkhali,কুতুবখালি,23.70811,90.43921,,osm
+labaid,Labaid,,23.74156,90.38268,,osm
+lalmatia,Lalmatia,,23.75851,90.37426,,osm
+le-meridien,Le Meridien,,23.83591,90.41895,,osm
+link-road,Link Road,লিংক রোড,23.78062,90.42475,,osm
+malancha,Malancha,,23.75785,90.36297,,osm
+malancha-jatrabari,Malancha (Jatrabari),,23.70566,90.41935,,osm
+malibag-mor,Malibag Mor,মালিবাগ মোড়,23.74388,90.41406,,osm
+malibagh,Malibagh,মালিবাগ,23.74991,90.41326,Malibagh Rail Gate;Malibagh Railgate South,osm
+mamudpur,Mamudpur,,23.68406,90.48209,,osm
+matsya-bhaban,Matsya Bhaban,মৎস্য ভবন,23.73376,90.40368,Motsho Vobon Mor Jatri Chauni;Motsho Bhaban,osm
+matuail,Matuail,মাতুয়াইল,23.6949,90.46693,Matuail medical,osm
+mazar-road,Mazar Road,মাজার রোড,23.78298,90.34714,,osm
+merul-badda,Merul Badda,,23.77166,90.42539,,osm
+mes,MES,এমইএস,23.81663,90.40572,,osm
+middle-badda,Middle Badda,,23.77738,90.42585,,osm
+mill-gate,Mill Gate,মিল গেট,23.89601,90.39938,,osm
+mir-hazirbagh,Mir Hazirbagh,,23.70587,90.43118,Mir Hazirbagh South Jatrabari,osm
+mirpur-1,Mirpur 1,মিরপুর ১,23.79828,90.3533,,osm
+mirpur-10,Mirpur 10,মিরপুর ১০,23.80703,90.36901,,osm
+mirpur-13,Mirpur 13,,23.80452,90.37656,,osm
+mirpur-14,Mirpur 14,,23.79839,90.38693,,osm
+mirpur-2,Mirpur 2,,23.80539,90.36313,,osm
+mirpur-college,Mirpur College,,23.80366,90.36147,,osm
+mirpur-original-10,Mirpur Original 10,মিরপুর অরিজিনাল ১০,23.81029,90.36753,,osm
+mirpur-police-line,Mirpur Police Line,,23.8002,90.3823,,osm
+mirpur-stadium,Mirpur Stadium,,23.80623,90.36584,,osm
+mogbazar,Mogbazar,মগবাজার,23.74888,90.40363,Moghbazar,osm
+moghbazar-wireless-gate,Moghbazar Wireless Gate,,23.74903,90.4079,,osm
+mohakhali,Mohakhali,মহাখালী,23.77818,90.39815,Mohakhali Railgate,osm
+mohakhali-commercial-area,Mohakhali Commercial Area,,23.78086,90.39921,,osm
+mohammadpur,Mohammadpur,মোহাম্মদপুর,23.7577,90.36232,,osm
+mohammadpur-town-hall,Mohammadpur Town Hall,,23.75967,90.36628,,osm
+motijheel,Motijheel,মতিঝিল,23.72683,90.42197,,osm
+motijheel-junction,Motijheel Junction,,23.72853,90.4221,,osm
+mouchak,Mouchak,মৌচাক,23.74555,90.41209,Mouchak Mor,osm
+mouchak-demra,Mouchak (Demra),,23.69539,90.49515,,osm
+moylar-mor,Moylar Mor,ময়লার মোর,23.87427,90.38391,,osm
+mridha-bari,Mridha bari,,23.71044,90.44309,,osm
+mugda-medical-college,Mugda Medical College,,23.73239,90.42841,,osm
+mugda-west,Mugda West,,23.72961,90.42858,,osm
+mugdapara,Mugdapara,,23.73119,90.4286,,osm
+murgitola,Murgitola,,23.7086,90.42044,,osm
+natun-bazar,Natun Bazar,নতুন বাজার,23.79691,90.42375,Notun Bazar,osm
+navy-mor,Navy Mor,,23.80336,90.40267,,osm
+nawabganj-section,Nawabganj Section,,23.72277,90.37448,,osm
+naya-bazar,Naya Bazar,,23.71429,90.40699,Naya Bazar Mor,osm
+naya-paltan,Naya Paltan,,23.73632,90.41324,,osm
+new-market,New Market,,23.73422,90.38447,,osm
+nilkhet,Nilkhet,নীলক্ষেত,23.7319,90.38509,,osm
+norda,Norda,নর্দা,23.8094,90.42128,,osm
+north-saidabad,North Saidabad,,23.71219,90.42989,,osm
+pagla,Pagla,,23.66155,90.45659,,osm
+paltan,Paltan,পল্টন,23.7303,90.40981,,osm
+panchaboti,Panchaboti,,23.86004,90.34853,,osm
+parliament-house,Parliament House,,23.75877,90.38039,,osm
+police-staff-college,Police Staff College,,23.80202,90.38002,,osm
+post-office,Post Office,,23.79976,90.39397,,osm
+postagola,Postagola,,23.69118,90.43207,,osm
+press-club,Press Club,প্রেস ক্লাব,23.7299,90.40686,Pressclub,osm
+proshika-more,Proshika More,,23.80963,90.36101,,osm
+prottasha-bridge,Prottasha Bridge,,23.89719,90.37935,,osm
+rajarbagh,Rajarbagh,,23.7402,90.41987,,osm
+rajendrapur-dhaka-mawa-hwy-baghair,"Rajendrapur Dhaka - Mawa Hwy, Baghair",,23.66333,90.39012,,osm
+rajendrapur-dhaka-mawa-hwy-ekuria,"Rajendrapur Dhaka - Mawa Hwy, Ekuria",,23.66632,90.39432,,osm
+rajlakshmi-bus-stopage-uttara,"Rajlakshmi Bus Stopage, Uttara",,23.86433,90.39994,,osm
+rajuk,Rajuk,,23.72612,90.41537,,osm
+ramna-park,Ramna Park,,23.73456,90.40083,,osm
+rampura-bridge,Rampura Bridge,রামপুরা ব্রিজ,23.76792,90.42317,Rampura,osm
+rampura-bus-stop-hatirjheel-circular-bus,Rampura Bus Stop - Hatirjheel Circular Bus,রামপুরা স্টপ - হাতিরঝিল চক্রাকার,23.76797,90.42173,,osm
+ray-saheb-bazar,Ray Saheb Bazar,,23.71367,90.41152,Ray Saheb Bazar Mor,osm
+rayer-bazar,Rayer Bazar,,23.74463,90.35963,,osm
+rayer-bazar-boddhobhumi,Rayer Bazar Boddhobhumi,,23.75129,90.35803,,osm
+rayerbag,Rayerbag,রায়েরবাগ,23.69943,90.45702,,osm
+rongila-bazar,Rongila Bazar,,23.81241,90.34018,,osm
+rupayan-town,Rupayan Town,রূপায়ন টাউন,23.67554,90.48291,,osm
+rupnagar,Rupnagar,,23.82732,90.34537,,osm
+rustampur,Rustampur,,23.87482,90.35268,,osm
+sadarghat,Sadarghat,সদরঘাট,23.7055,90.4105,,approx
+saddam-market,Saddam market,,23.693,90.47398,,osm
+sainik-club,Sainik Club,সৈনিক ক্লাব,23.7906,90.40008,Shoinik Club,osm
+salikchura,Salikchura,,23.91791,90.39383,,osm
+salimuddin-market,Salimuddin Market,,23.79458,90.35356,,osm
+sanarpar,sanarpar,,23.69491,90.49025,,osm
+sankar,Sankar,,23.7507,90.36853,,osm
+saudi-colony,Saudi Colony,,23.77834,90.38937,,osm
+sayedabad,Sayedabad,সায়েদাবাদ,23.71457,90.42535,Saidabad Rail Gate,osm
+sayedabad-golapbag,Sayedabad Golapbag,,23.71553,90.42931,,osm
+science-lab,Science Lab,সায়েন্স ল্যাব,23.73877,90.3835,,osm
+shahbag,Shahbag,শাহবাগ,23.73831,90.39541,,osm
+shaheen-college,Shaheen College,,23.82756,90.40157,,osm
+shahjadpur,Shahjadpur,,23.79209,90.4245,,osm
+shamim-saroni,Shamim Saroni,,23.78618,90.37742,,osm
+shantinagar,Shantinagar,শান্তিনগর,23.74153,90.41166,,osm
+shekhpara-mir-hajir-bag,Shekhpara Mir Hajir Bag,,23.70496,90.43323,,osm
+shewra,Shewra,শেওড়া,23.81909,90.415,Shewra Bazar,osm
+shewrapara,Shewrapara,শেওড়াপাড়া,23.79049,90.37555,,osm
+shishu-mela,Shishu Mela,,23.77294,90.36715,,osm
+shiyal-bari-mor,Shiyal Bari Mor,,23.80819,90.35802,,osm
+showari-ghat,Showari Ghat,,23.71144,90.39433,,osm
+shukrabad,Shukrabad,,23.75247,90.37766,,osm
+shyamoli,Shyamoli,শ্যামলী,23.7747,90.36558,,osm
+shyampur,Shyampur,শ্যামপুর,23.68622,90.43545,,osm
+shyampur-bazar,Shyampur Bazar,,23.68403,90.43601,,osm
+sikder-medical,Sikder Medical,,23.74122,90.36051,,osm
+silmun,Silmun,,23.90884,90.41906,,osm
+sluice-gate,Sluice Gate,,23.87961,90.39251,,osm
+sobhanbag,Sobhanbag,,23.75435,90.37673,,osm
+sonali-market,Sonali Market,সোনালী বাজার,23.68564,90.48178,,osm
+sonir-akhra,Sonir-Akhra,শনির-আখরা,23.70287,90.45041,,osm
+sony-hall,Sony Hall,,23.7997,90.35485,,osm
+south-jatrabari,South Jatrabari,,23.70688,90.43457,,osm
+staff-road,Staff Road,,23.8117,90.40369,Staff Road Railgate,osm
+star-kabab,Star Kabab,,23.74745,90.37071,,osm
+station-road,Station Road,ষ্টেশন রোড,23.89266,90.4018,,osm
+swamibag,Swamibag,,23.71355,90.42227,,osm
+taltola,Taltola,তালতলা,23.7833,90.37853,,osm
+technical,Technical,টেকনিক্যাল,23.78149,90.35215,Technical Mor,osm
+tejgaon-college,Tejgaon College,,23.75837,90.38861,,osm
+tikatuli,Tikatuli,,23.71763,90.41967,,osm
+tolarbag,Tolarbag,,23.78719,90.35378,,osm
+tonga-bari,Tonga Bari,,23.90371,90.32499,,osm
+tongi,Tongi,,23.89379,90.40349,,osm
+tongi-bazar,Tongi Bazar,টঙ্গী বাজার,23.88419,90.40065,,osm
+tt-para,TT Para,,23.72512,90.4286,,osm
+ulab-permanent-campus,ULAB Permanent Campus,,23.76109,90.35066,,osm
+uttar-badda,Uttar Badda,উত্তর বাড্ডা,23.7857,90.42561,,osm
+wari,Wari,,23.72113,90.41737,,osm
+water-tank,Water Tank,,23.7871,90.35408,,osm
+wireless-mor,Wireless Mor,,23.78079,90.40543,,osm
+workshop,Workshop,,23.78842,90.39123,,osm
+zia-colony,Zia Colony,,23.817,90.40512,,osm
+zia-uddyan,Zia Uddyan,,23.76434,90.38349,,osm
+zirabo,Zirabo,,23.91317,90.31878,,osm
+zoo,Zoo,চিড়িয়াখানা,23.81092,90.34921,,osm
