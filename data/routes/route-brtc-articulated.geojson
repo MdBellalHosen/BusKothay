@@ -1,0 +1,208 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "brtc-articulated",
+        "name": "Balughat - Motijheel",
+        "name_bn": "",
+        "color": "#C0CA33",
+        "operators": [
+          {
+            "name": "BRTC Articulated",
+            "name_bn": "বি আর টি সি আর্টিকুলেটেড বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.39041,
+            23.82894
+          ],
+          [
+            90.41049,
+            23.81584
+          ],
+          [
+            90.38917,
+            23.76494
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.42197,
+            23.72683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "balughat",
+        "name": "Balughat",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39041,
+          23.82894
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "cantonment",
+        "name": "Cantonment",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41049,
+          23.81584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bijoy-sarani",
+        "name": "Bijoy Sarani",
+        "name_bn": "বিজয় সরণি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38917,
+          23.76494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    }
+  ]
+}

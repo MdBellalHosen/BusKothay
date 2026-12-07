@@ -136,7 +136,8 @@ buskothay/
 ├── simulator/              # synthetic trips, replay, evaluation
 ├── tools/                  # import_routes.py (CSV -> routes), snap_routes.py (follow real roads)
 ├── data/
-│   ├── routes/             # routes and stops (GeoJSON), one file per bus route
+│   ├── routes/             # 182 Dhaka bus routes (GeoJSON), one file per route
+│   ├── sample-routes/      # 3 demo routes for tests, simulator and evaluation
 │   ├── import/             # stop list and bus list (CSV) for bulk import
 │   └── traces/sample/      # sample trips for replay
 ├── infra/                  # docker-compose.yml
@@ -149,7 +150,7 @@ buskothay/
 │       └── ui/             # Compose screens and the map
 ```
 
-The three routes in `data/routes` are **samples** (*Demo Paribahan A, B, C*): straight lines between main stops with approximate coordinates. Redraw them along the real roads before the pilot: open the admin web, pick a route, press **Snap to roads**, check and save. To add real bus companies, see [Adding every Dhaka bus](#adding-every-dhaka-bus).
+`data/routes` holds **182 Dhaka local bus routes** (about 150 bus companies, with Bangla names, service type and hours where known). Their lines go straight from stop to stop: run `python -m tools.snap_routes` once on a computer with internet to make them follow the real roads. `data/sample-routes` keeps 3 small demo routes that the tests, simulator and evaluation use.
 
 ## Getting started
 
@@ -225,7 +226,7 @@ All settings are optional; see [`.env.example`](.env.example). With Option A, co
 
 BusKothay works the same way for every bus: pick a bus by name (say *Ramjan Paribahan*), press **Where is it? When will it reach me?**, and the website shows where its buses are and how many minutes until one reaches you, worked out from the phones of passengers on board. **📍 Near me** lists every bus that passes within 600 m of you, soonest first.
 
-The server needs each bus's **name and stops in order**. No free, open and complete list of Dhaka's roughly 388 routes exists, so the repository ships 3 sample routes and the tools to add the rest quickly:
+The server needs each bus's **name and stops in order**. The repository ships 182 routes (`data/import/buses.csv`, imported into `data/routes`); Dhaka has about 388, so more can be added with the same tools:
 
 1. **Bulk import:** write the bus companies and their stops in `data/import/buses.csv`, run `python -m tools.import_routes --buses data/import/buses.csv`, then `python -m tools.snap_routes` to follow the real roads. About 300 Dhaka bus stops with real coordinates from OpenStreetMap are included, so for most buses you only type the stop names. Step-by-step guide: [`data/import/README.md`](data/import/README.md).
 2. **Admin web:** add or fix one route by hand, including its company name and other spellings.

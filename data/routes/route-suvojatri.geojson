@@ -1,0 +1,508 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "suvojatri",
+        "name": "Fulbaria - Manikganj",
+        "name_bn": "",
+        "color": "#8E24AA",
+        "operators": [
+          {
+            "name": "Suvojatri",
+            "name_bn": "শুভযাত্রী"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.41035,
+            23.72276
+          ],
+          [
+            90.41084,
+            23.72499
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.40368,
+            23.73376
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.38847,
+            23.73904
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.35468,
+            23.77987
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.34381,
+            23.78342
+          ],
+          [
+            90.32925,
+            23.78633
+          ],
+          [
+            90.27087,
+            23.79353
+          ],
+          [
+            89.96669,
+            23.83298
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "fulbaria",
+        "name": "Fulbaria",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41035,
+          23.72276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "golap-shah-mazar",
+        "name": "Golap Shah Mazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41084,
+          23.72499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matsya-bhaban",
+        "name": "Matsya Bhaban",
+        "name_bn": "মৎস্য ভবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40368,
+          23.73376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bata-signal",
+        "name": "Bata Signal",
+        "name_bn": "বাটা সিগন্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38847,
+          23.73904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "darusslam",
+        "name": "Darussalam",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35468,
+          23.77987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gabtoli",
+        "name": "Gabtoli",
+        "name_bn": "গাবতলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34381,
+          23.78342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "aminbazar",
+        "name": "Aminbazar",
+        "name_bn": "আমিনবাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.32925,
+          23.78633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hemayetpur",
+        "name": "Hemayetpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.27087,
+          23.79353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "manikganj",
+        "name": "Manikganj",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.96669,
+          23.83298
+        ]
+      }
+    }
+  ]
+}

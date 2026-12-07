@@ -76,6 +76,7 @@ function buildFeatureCollection(route) {
         operators: (route.operators || []).filter((o) => o.name),
         aliases: route.aliases || [],
         snapped: !!route.snapped,
+        info: route.info || '',
         note: route.note || '',
       },
       geometry: { type: 'LineString', coordinates: route.line.map(([lng, lat]) => [round6(lng), round6(lat)]) },
@@ -107,6 +108,7 @@ function parseFeatureCollection(fc) {
         operators: (p.operators || []).map((o) => (typeof o === 'string' ? { name: o, name_bn: '' } : { name: o.name || '', name_bn: o.name_bn || '' })),
         aliases: p.aliases || [],
         snapped: !!p.snapped,
+        info: p.info || '',
         line: f.geometry.coordinates.map((c) => [c[0], c[1]]),
       });
     } else if (p.kind === 'stop') {

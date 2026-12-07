@@ -1,0 +1,588 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "thikana-express",
+        "name": "Shonbari Sreenagar - Gabtoli",
+        "name_bn": "",
+        "color": "#00ACC1",
+        "operators": [
+          {
+            "name": "Thikana Express",
+            "name_bn": "ঠিকানা এক্সপ্রেস বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.28447,
+            23.53786
+          ],
+          [
+            90.33021,
+            23.61288
+          ],
+          [
+            90.34594,
+            23.63084
+          ],
+          [
+            90.38935,
+            23.66317
+          ],
+          [
+            90.42261,
+            23.68313
+          ],
+          [
+            90.43207,
+            23.69118
+          ],
+          [
+            90.43461,
+            23.69382
+          ],
+          [
+            90.43517,
+            23.70279
+          ],
+          [
+            90.43388,
+            23.71051
+          ],
+          [
+            90.42535,
+            23.71457
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.4003,
+            23.72384
+          ],
+          [
+            90.39554,
+            23.72243
+          ],
+          [
+            90.38641,
+            23.72746
+          ],
+          [
+            90.38509,
+            23.7319
+          ],
+          [
+            90.38447,
+            23.73422
+          ],
+          [
+            90.38257,
+            23.73977
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.35468,
+            23.77987
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.34381,
+            23.78342
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shonbari-sreenagar",
+        "name": "Shonbari Sreenagar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.28447,
+          23.53786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nimtola",
+        "name": "Nimtola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.33021,
+          23.61288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuchimura",
+        "name": "Kuchimura",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34594,
+          23.63084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajendrapur",
+        "name": "Rajendrapur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38935,
+          23.66317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hasnabad",
+        "name": "Hasnabad",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42261,
+          23.68313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "postagola",
+        "name": "Postagola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43207,
+          23.69118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jurain-rail-gate",
+        "name": "Jurain Rail Gate",
+        "name_bn": "জুরাইন রেল গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43461,
+          23.69382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dholairpar",
+        "name": "Dholairpar",
+        "name_bn": "ধোলাইরপাড়"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43517,
+          23.70279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jatrabari",
+        "name": "Jatrabari",
+        "name_bn": "যাত্রাবাড়ী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43388,
+          23.71051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sayedabad",
+        "name": "Sayedabad",
+        "name_bn": "সায়েদাবাদ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42535,
+          23.71457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chankharpul",
+        "name": "Chankharpul",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4003,
+          23.72384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bakshibazar",
+        "name": "Bakshibazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39554,
+          23.72243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azimpur",
+        "name": "Azimpur",
+        "name_bn": "আজিমপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38641,
+          23.72746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nilkhet",
+        "name": "Nilkhet",
+        "name_bn": "নীলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38509,
+          23.7319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "new-market",
+        "name": "New Market",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38447,
+          23.73422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "city-college",
+        "name": "City College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38257,
+          23.73977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "darusslam",
+        "name": "Darussalam",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35468,
+          23.77987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gabtoli",
+        "name": "Gabtoli",
+        "name_bn": "গাবতলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34381,
+          23.78342
+        ]
+      }
+    }
+  ]
+}

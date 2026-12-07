@@ -1,0 +1,588 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "brtc-2",
+        "name": "Motijheel - Tongi",
+        "name_bn": "",
+        "color": "#3949AB",
+        "operators": [
+          {
+            "name": "BRTC",
+            "name_bn": "বি আর টি সি বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.42197,
+            23.72683
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.40368,
+            23.73376
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.38977,
+            23.77526
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40016,
+            23.78832
+          ],
+          [
+            90.40117,
+            23.79478
+          ],
+          [
+            90.40081,
+            23.79409
+          ],
+          [
+            90.40369,
+            23.8117
+          ],
+          [
+            90.40572,
+            23.81663
+          ],
+          [
+            90.415,
+            23.81909
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.41992,
+            23.82939
+          ],
+          [
+            90.40734,
+            23.8516
+          ],
+          [
+            90.40156,
+            23.85926
+          ],
+          [
+            90.39994,
+            23.86433
+          ],
+          [
+            90.40036,
+            23.86824
+          ],
+          [
+            90.40048,
+            23.87367
+          ],
+          [
+            90.40135,
+            23.87968
+          ],
+          [
+            90.40349,
+            23.89379
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matsya-bhaban",
+        "name": "Matsya Bhaban",
+        "name_bn": "মৎস্য ভবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40368,
+          23.73376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38977,
+          23.77526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chairman-bari",
+        "name": "Chairman Bari",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40016,
+          23.78832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakoli",
+        "name": "Kakoli",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40117,
+          23.79478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40081,
+          23.79409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "staff-road",
+        "name": "Staff Road",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40369,
+          23.8117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mes",
+        "name": "MES",
+        "name_bn": "এমইএস"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40572,
+          23.81663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewra",
+        "name": "Shewra",
+        "name_bn": "শেওড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.415,
+          23.81909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilkhet",
+        "name": "Khilkhet",
+        "name_bn": "খিলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41992,
+          23.82939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমান বন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40734,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jashimuddin",
+        "name": "Jashimuddin",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40156,
+          23.85926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajlakshmi-bus-stopage-uttara",
+        "name": "Rajlakshmi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39994,
+          23.86433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azampur",
+        "name": "Azampur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40036,
+          23.86824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "house-building",
+        "name": "House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40048,
+          23.87367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "abdullahpur",
+        "name": "Abdullahpur",
+        "name_bn": "আব্দুল্লাহপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40135,
+          23.87968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "tongi",
+        "name": "Tongi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40349,
+          23.89379
+        ]
+      }
+    }
+  ]
+}

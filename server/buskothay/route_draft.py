@@ -43,6 +43,7 @@ def build_route_geojson(
     color: str | None = None,
     note: str = "",
     snapped: bool = False,
+    info: str = "",
 ) -> dict:
     """A route file. ``stops`` are dicts with id, name, name_bn, lat, lon."""
     props: dict = {
@@ -58,6 +59,8 @@ def build_route_geojson(
         props["aliases"] = aliases
     if note:
         props["note"] = note
+    if info:
+        props["info"] = info
     features = [
         {
             "type": "Feature",

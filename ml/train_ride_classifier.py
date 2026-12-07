@@ -128,7 +128,7 @@ def write_vectors(trips: list[LabelledTrip], stops, model: RideClassifier) -> No
 def main() -> None:
     ap = argparse.ArgumentParser(description="Train BusKothay ride detection v2")
     ap.add_argument("folders", nargs="*", help="folders of labelled trips; default: synthetic trips")
-    ap.add_argument("--routes", default=str(ROOT / "data" / "routes"))
+    ap.add_argument("--routes", default=str(ROOT / "data" / "sample-routes"))
     args = ap.parse_args()
     network = RouteNetwork.from_geojson_dir(args.routes)
     stops = bus_stops(network)

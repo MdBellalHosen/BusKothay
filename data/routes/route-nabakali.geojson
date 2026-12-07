@@ -1,0 +1,448 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "nabakali",
+        "name": "Chiriyakhana (Zoo) - Keraniganj",
+        "name_bn": "",
+        "color": "#8E24AA",
+        "operators": [
+          {
+            "name": "Nabakali",
+            "name_bn": "নবকালি বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34921,
+            23.81092
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.35393,
+            23.79103
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.37766,
+            23.75247
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.39174,
+            23.73866
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.41035,
+            23.72276
+          ],
+          [
+            90.40699,
+            23.71429
+          ],
+          [
+            90.40291,
+            23.71126
+          ],
+          [
+            90.38264,
+            23.7005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zoo",
+        "name": "Chiriyakhana (Zoo)",
+        "name_bn": "চিড়িয়াখানা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34921,
+          23.81092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ansar-camp",
+        "name": "Ansar Camp",
+        "name_bn": "আনসার ক্যাম্প"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35393,
+          23.79103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shukrabad",
+        "name": "Shukrabad",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37766,
+          23.75247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kataban",
+        "name": "Katabon",
+        "name_bn": "কাঁটাবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39174,
+          23.73866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "fulbaria",
+        "name": "Fulbaria",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41035,
+          23.72276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "naya-bazar",
+        "name": "Naya Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40699,
+          23.71429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "babu-bazar",
+        "name": "Babu Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40291,
+          23.71126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "keraniganj",
+        "name": "Keraniganj",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38264,
+          23.7005
+        ]
+      }
+    }
+  ]
+}

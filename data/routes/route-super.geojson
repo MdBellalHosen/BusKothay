@@ -1,0 +1,168 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "super",
+        "name": "Gulistan - Nobinagar",
+        "name_bn": "",
+        "color": "#D81B60",
+        "operators": [
+          {
+            "name": "Super",
+            "name_bn": "সুপার বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.34381,
+            23.78342
+          ],
+          [
+            90.25874,
+            23.85016
+          ],
+          [
+            90.27033,
+            23.91654
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gabtoli",
+        "name": "Gabtoli",
+        "name_bn": "গাবতলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34381,
+          23.78342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "savar",
+        "name": "Savar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.25874,
+          23.85016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nobinagar",
+        "name": "Nobinagar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.27033,
+          23.91654
+        ]
+      }
+    }
+  ]
+}

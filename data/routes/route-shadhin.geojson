@@ -1,0 +1,331 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "shadhin",
+        "name": "Bosila - Demra Staff Quarter",
+        "name_bn": "",
+        "color": "#8E24AA",
+        "operators": [
+          {
+            "name": "Shadhin",
+            "name_bn": "স্বাধীন বাস"
+          }
+        ],
+        "snapped": false,
+        "aliases": [
+          "Swadhin"
+        ],
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34755,
+            23.74509
+          ],
+          [
+            90.36232,
+            23.7577
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.38325,
+            23.75847
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.40363,
+            23.74888
+          ],
+          [
+            90.41209,
+            23.74555
+          ],
+          [
+            90.41326,
+            23.74991
+          ],
+          [
+            90.41834,
+            23.75677
+          ],
+          [
+            90.42447,
+            23.76503
+          ],
+          [
+            90.42317,
+            23.76792
+          ],
+          [
+            90.43128,
+            23.76171
+          ],
+          [
+            90.4914,
+            23.72261
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bosila",
+        "name": "Bosila",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34755,
+          23.74509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohammadpur",
+        "name": "Mohammadpur",
+        "name_bn": "মোহাম্মদপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36232,
+          23.7577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khamarbari",
+        "name": "Khamarbari",
+        "name_bn": "খামারবাড়ি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38325,
+          23.75847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mogbazar",
+        "name": "Mogbazar",
+        "name_bn": "মগবাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40363,
+          23.74888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mouchak",
+        "name": "Mouchak",
+        "name_bn": "মৌচাক"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41209,
+          23.74555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibagh",
+        "name": "Malibagh",
+        "name_bn": "মালিবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41326,
+          23.74991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hazipara",
+        "name": "Hazipara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41834,
+          23.75677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bazar",
+        "name": "Rampura Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42447,
+          23.76503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bridge",
+        "name": "Rampura Bridge",
+        "name_bn": "রামপুরা ব্রিজ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42317,
+          23.76792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banasree",
+        "name": "Banasree",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43128,
+          23.76171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "demra-staff-quarter",
+        "name": "Demra Staff Quarter",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4914,
+          23.72261
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "runway",
+        "name": "Keraniganj - ECB Square",
+        "name_bn": "",
+        "color": "#3949AB",
+        "operators": [
+          {
+            "name": "Runway Express",
+            "name_bn": "রানওয়ে এক্সপ্রেস বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38264,
+            23.7005
+          ],
+          [
+            90.39737,
+            23.7016
+          ],
+          [
+            90.40291,
+            23.71126
+          ],
+          [
+            90.40699,
+            23.71429
+          ],
+          [
+            90.41084,
+            23.72499
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.40368,
+            23.73376
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.3801,
+            23.7778
+          ],
+          [
+            90.37555,
+            23.79049
+          ],
+          [
+            90.3727,
+            23.7976
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.36528,
+            23.8191
+          ],
+          [
+            90.37067,
+            23.8251
+          ],
+          [
+            90.39362,
+            23.82258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "keraniganj",
+        "name": "Keraniganj",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38264,
+          23.7005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kodomtoli-keraniganj",
+        "name": "Kodomtoli Keraniganj",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39737,
+          23.7016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "babu-bazar",
+        "name": "Babu Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40291,
+          23.71126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "naya-bazar",
+        "name": "Naya Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40699,
+          23.71429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "golap-shah-mazar",
+        "name": "Golap Shah Mazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41084,
+          23.72499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matsya-bhaban",
+        "name": "Matsya Bhaban",
+        "name_bn": "মৎস্য ভবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40368,
+          23.73376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "agargaon",
+        "name": "Agargaon",
+        "name_bn": "আগারগাঁও"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3801,
+          23.7778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewrapara",
+        "name": "Shewrapara",
+        "name_bn": "শেওড়াপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37555,
+          23.79049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kazipara",
+        "name": "Kazipara",
+        "name_bn": "কাজীপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3727,
+          23.7976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-11",
+        "name": "Mirpur 11",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36528,
+          23.8191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-12",
+        "name": "Mirpur 12",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37067,
+          23.8251
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ecb-chottor",
+        "name": "ECB Square",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39362,
+          23.82258
+        ]
+      }
+    }
+  ]
+}

@@ -28,9 +28,11 @@ def test_slug():
 
 def test_starter_stop_list_loads():
     gaz = import_routes.Gazetteer.from_csv(STOPS)
-    assert len(gaz.stops) >= 40
+    assert len(gaz.stops) >= 300
     assert gaz.find("Rampura")[0].id == "rampura-bridge"  # by alias
-    assert gaz.find("motijeel")[0].id == "motijheel"  # by sound
+    assert gaz.find("jatrabary")[0].id == "jatrabari"  # by sound
+    assert gaz.find("Diabari")[0].id == "diabari"  # short names must not match by sound (Adabor)
+    assert gaz.find("Mirpur 11")[0].id == "mirpur-11"  # numbers are kept apart
     assert gaz.find("মতিঝিল")[0].id == "motijheel"  # by Bangla name
     assert gaz.find("nowhere")[0] is None
 
@@ -136,7 +138,7 @@ def test_snap_moves_line_and_stops_onto_the_road(tmp_path):
 def test_snap_leaves_far_stops_and_survives_errors(tmp_path):
     out = tmp_path / "routes"
     out.mkdir()
-    src = REPO / "data" / "routes" / "route-a.geojson"
+    src = REPO / "data" / "sample-routes" / "route-a.geojson"
     (out / "route-a.geojson").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     warnings = snap_routes.snap_route_file(out / "route-a.geojson", fake_osrm(60.0), pause_s=0)
     assert warnings == []
@@ -189,9 +191,18 @@ def test_draft_from_trip_is_a_valid_route(tmp_path):
     assert [s.name for s in route.stops] == ["Stop 1", "Stop 2", "Stop 3", "Stop 4"]  # start, 2 taps (30/31 merge), end
     files = RouteFiles(tmp_path)
     (tmp_path / "x.geojson").write_text(
-        (REPO / "data" / "routes" / "route-a.geojson").read_text(encoding="utf-8"), encoding="utf-8"
+        (REPO / "data" / "sample-routes" / "route-a.geojson").read_text(encoding="utf-8"), encoding="utf-8"
     )
     files.save(fc, replacing=None)
     assert "ramjan-paribahan" in RouteNetwork.from_geojson_dir(tmp_path).routes
     with pytest.raises(ValueError):
         draft_from_trip(parse_trip(ride_text(label="rickshaw")))
+
+
+def test_dhaka_bus_routes_load_and_search():
+    net = RouteNetwork.from_geojson_dir(REPO / "data" / "routes")
+    assert len(net.routes) >= 180
+    assert [r.id for r, _ in net.search("romjan")][0] == "ramjan"
+    ramjan = net.routes["ramjan"]
+    assert ramjan.operators[0].name_bn and ramjan.stops[0].name == "Gabtoli"
+    assert all(r.operators for r in net.routes.values())

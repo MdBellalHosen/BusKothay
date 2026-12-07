@@ -188,7 +188,7 @@ def evaluate(trips: list[LabelledTrip], network: RouteNetwork, classifier: RideC
 def main() -> None:
     ap = argparse.ArgumentParser(description="Evaluate BusKothay on labelled trips")
     ap.add_argument("folder", nargs="?", help="folder of labelled .jsonl trips (e.g. data/runtime/labelled)")
-    ap.add_argument("--routes", default=str(REPO / "data" / "routes"))
+    ap.add_argument("--routes", default=str(REPO / "data" / "sample-routes"))
     ap.add_argument("--synthetic", action="store_true", help="evaluate on generated trips instead")
     ap.add_argument("--export-synthetic", metavar="DIR", help="write generated trips to DIR and exit")
     ap.add_argument("--out", help="write the markdown report to this file")

@@ -1,0 +1,208 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "dip",
+        "name": "Azimpur - Kuril Bishwa Road",
+        "name_bn": "আজিমপুর - কুড়িল বিশ্বরোড",
+        "color": "#00897B",
+        "operators": [
+          {
+            "name": "Dip Paribahan",
+            "name_bn": "দ্বীপ পরিবহন বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38641,
+            23.72746
+          ],
+          [
+            90.38257,
+            23.73977
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.38277,
+            23.75275
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.40125,
+            23.76898
+          ],
+          [
+            90.42117,
+            23.77122
+          ],
+          [
+            90.4163,
+            23.78029
+          ],
+          [
+            90.42038,
+            23.82024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azimpur",
+        "name": "Azimpur",
+        "name_bn": "আজিমপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38641,
+          23.72746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "city-college",
+        "name": "City College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38257,
+          23.73977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "panthapath",
+        "name": "Panthapath",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38277,
+          23.75275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nabisco",
+        "name": "Nabisco",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40125,
+          23.76898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan-link-road",
+        "name": "Gulshan Link Road",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42117,
+          23.77122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan",
+        "name": "Gulshan",
+        "name_bn": "গুলশান ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4163,
+          23.78029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    }
+  ]
+}

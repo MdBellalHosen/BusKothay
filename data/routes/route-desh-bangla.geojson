@@ -1,0 +1,588 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "desh-bangla",
+        "name": "Postagola - Kamarpara",
+        "name_bn": "",
+        "color": "#C0CA33",
+        "operators": [
+          {
+            "name": "Desh Bangla",
+            "name_bn": "দেশ বাংলা বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.43207,
+            23.69118
+          ],
+          [
+            90.43517,
+            23.70279
+          ],
+          [
+            90.43388,
+            23.71051
+          ],
+          [
+            90.42535,
+            23.71457
+          ],
+          [
+            90.4286,
+            23.73119
+          ],
+          [
+            90.4279,
+            23.73924
+          ],
+          [
+            90.4237,
+            23.74811
+          ],
+          [
+            90.41326,
+            23.74991
+          ],
+          [
+            90.42447,
+            23.76503
+          ],
+          [
+            90.42317,
+            23.76792
+          ],
+          [
+            90.42539,
+            23.77166
+          ],
+          [
+            90.4255,
+            23.7795
+          ],
+          [
+            90.42561,
+            23.7857
+          ],
+          [
+            90.42408,
+            23.79438
+          ],
+          [
+            90.42375,
+            23.79691
+          ],
+          [
+            90.42128,
+            23.8094
+          ],
+          [
+            90.42118,
+            23.8119
+          ],
+          [
+            90.42409,
+            23.8135
+          ],
+          [
+            90.42213,
+            23.81814
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.41992,
+            23.82939
+          ],
+          [
+            90.40734,
+            23.8516
+          ],
+          [
+            90.40156,
+            23.85926
+          ],
+          [
+            90.39994,
+            23.86433
+          ],
+          [
+            90.40036,
+            23.86824
+          ],
+          [
+            90.40048,
+            23.87367
+          ],
+          [
+            90.40135,
+            23.87968
+          ],
+          [
+            90.38858,
+            23.89116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "postagola",
+        "name": "Postagola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43207,
+          23.69118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dholairpar",
+        "name": "Dholairpar",
+        "name_bn": "ধোলাইরপাড়"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43517,
+          23.70279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jatrabari",
+        "name": "Jatrabari",
+        "name_bn": "যাত্রাবাড়ী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43388,
+          23.71051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sayedabad",
+        "name": "Sayedabad",
+        "name_bn": "সায়েদাবাদ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42535,
+          23.71457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mugdapara",
+        "name": "Mugdapara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4286,
+          23.73119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bashabo-north",
+        "name": "Bashabo North",
+        "name_bn": "বাসাবো"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4279,
+          23.73924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilgaon",
+        "name": "Khilgaon",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4237,
+          23.74811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibagh",
+        "name": "Malibagh",
+        "name_bn": "মালিবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41326,
+          23.74991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bazar",
+        "name": "Rampura Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42447,
+          23.76503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bridge",
+        "name": "Rampura Bridge",
+        "name_bn": "রামপুরা ব্রিজ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42317,
+          23.76792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "merul-badda",
+        "name": "Merul Badda",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42539,
+          23.77166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "badda",
+        "name": "Badda",
+        "name_bn": "বাড্ডা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4255,
+          23.7795
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "uttar-badda",
+        "name": "Uttar Badda",
+        "name_bn": "উত্তর বাড্ডা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42561,
+          23.7857
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bashtola",
+        "name": "Bashtola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42408,
+          23.79438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "natun-bazar",
+        "name": "Natun Bazar",
+        "name_bn": "নতুন বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42375,
+          23.79691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "norda",
+        "name": "Nadda",
+        "name_bn": "নর্দা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42128,
+          23.8094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "basundhara",
+        "name": "Bashundhara",
+        "name_bn": "বসুন্ধরা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42118,
+          23.8119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jamuna-future-park",
+        "name": "Jamuna Future Park",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42409,
+          23.8135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-chourasta",
+        "name": "Kuril Chourasta",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42213,
+          23.81814
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilkhet",
+        "name": "Khilkhet",
+        "name_bn": "খিলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41992,
+          23.82939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমান বন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40734,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jashimuddin",
+        "name": "Jashimuddin",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40156,
+          23.85926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajlakshmi-bus-stopage-uttara",
+        "name": "Rajlakshmi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39994,
+          23.86433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azampur",
+        "name": "Azampur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40036,
+          23.86824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "house-building",
+        "name": "House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40048,
+          23.87367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "abdullahpur",
+        "name": "Abdullahpur",
+        "name_bn": "আব্দুল্লাহপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40135,
+          23.87968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamarpara",
+        "name": "Kamarpara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38858,
+          23.89116
+        ]
+      }
+    }
+  ]
+}

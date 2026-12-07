@@ -1,0 +1,308 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "sakalpa",
+        "name": "Chiriyakhana (Zoo) - Kamalapur",
+        "name_bn": "চিড়িয়াখানা - কমলাপুর",
+        "color": "#E53935",
+        "operators": [
+          {
+            "name": "Sakalpa Transport",
+            "name_bn": "স্বকল্প ট্রান্সপোর্ট বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34921,
+            23.81092
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.35485,
+            23.7997
+          ],
+          [
+            90.36313,
+            23.80539
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.3727,
+            23.7976
+          ],
+          [
+            90.37555,
+            23.79049
+          ],
+          [
+            90.3801,
+            23.7778
+          ],
+          [
+            90.38917,
+            23.76494
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.40363,
+            23.74888
+          ],
+          [
+            90.41406,
+            23.74388
+          ],
+          [
+            90.42864,
+            23.73268
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zoo",
+        "name": "Chiriyakhana (Zoo)",
+        "name_bn": "চিড়িয়াখানা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34921,
+          23.81092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sony-hall",
+        "name": "Sony Hall",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35485,
+          23.7997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-2",
+        "name": "Mirpur 2",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36313,
+          23.80539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kazipara",
+        "name": "Kazipara",
+        "name_bn": "কাজীপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3727,
+          23.7976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewrapara",
+        "name": "Shewrapara",
+        "name_bn": "শেওড়াপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37555,
+          23.79049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "agargaon",
+        "name": "Agargaon",
+        "name_bn": "আগারগাঁও"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3801,
+          23.7778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bijoy-sarani",
+        "name": "Bijoy Sarani",
+        "name_bn": "বিজয় সরণি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38917,
+          23.76494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mogbazar",
+        "name": "Mogbazar",
+        "name_bn": "মগবাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40363,
+          23.74888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibag-mor",
+        "name": "Malibag Mor",
+        "name_bn": "মালিবাগ মোড়"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41406,
+          23.74388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamalapur",
+        "name": "Kamalapur",
+        "name_bn": "কমলাপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42864,
+          23.73268
+        ]
+      }
+    }
+  ]
+}

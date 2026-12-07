@@ -1,0 +1,348 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "rongdhonu",
+        "name": "Adabor - Postagola",
+        "name_bn": "",
+        "color": "#6D4C41",
+        "operators": [
+          {
+            "name": "Rongdhonu Express",
+            "name_bn": "রংধনু এক্সপ্রেস বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.36174,
+            23.77375
+          ],
+          [
+            90.36232,
+            23.7577
+          ],
+          [
+            90.35911,
+            23.7621
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.39174,
+            23.73866
+          ],
+          [
+            90.38847,
+            23.73904
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.40831,
+            23.73765
+          ],
+          [
+            90.4171,
+            23.73276
+          ],
+          [
+            90.42197,
+            23.72683
+          ],
+          [
+            90.42077,
+            23.71614
+          ],
+          [
+            90.43207,
+            23.69118
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "adabor",
+        "name": "Adabor",
+        "name_bn": "আদাবর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36174,
+          23.77375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohammadpur",
+        "name": "Mohammadpur",
+        "name_bn": "মোহাম্মদপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36232,
+          23.7577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shia-masjid",
+        "name": "Shia Masjid",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35911,
+          23.7621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kataban",
+        "name": "Katabon",
+        "name_bn": "কাঁটাবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39174,
+          23.73866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bata-signal",
+        "name": "Bata Signal",
+        "name_bn": "বাটা সিগন্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38847,
+          23.73904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakrail",
+        "name": "Kakrail",
+        "name_bn": "কাকরাইল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40831,
+          23.73765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "fakirapul",
+        "name": "Fakirapul",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4171,
+          23.73276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "doyaganj",
+        "name": "Doyaganj",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42077,
+          23.71614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "postagola",
+        "name": "Postagola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43207,
+          23.69118
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "cantonment-mini",
+        "name": "Mirpur 14 - Mohakhali",
+        "name_bn": "",
+        "color": "#00897B",
+        "operators": [
+          {
+            "name": "Cantonment Mini Service",
+            "name_bn": "ক্যান্টনমেন্ট মিনি বাস সার্ভিস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38693,
+            23.79839
+          ],
+          [
+            90.38791,
+            23.79185
+          ],
+          [
+            90.40008,
+            23.7906
+          ],
+          [
+            90.40117,
+            23.79478
+          ],
+          [
+            90.40081,
+            23.79409
+          ],
+          [
+            90.39815,
+            23.77818
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-14",
+        "name": "Mirpur 14",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38693,
+          23.79839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kachukhet",
+        "name": "Kachukhet",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38791,
+          23.79185
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sainik-club",
+        "name": "Sainik Club",
+        "name_bn": "সৈনিক ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40008,
+          23.7906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakoli",
+        "name": "Kakoli",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40117,
+          23.79478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40081,
+          23.79409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    }
+  ]
+}

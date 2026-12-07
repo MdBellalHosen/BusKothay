@@ -1,0 +1,751 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "bikash-paribahan",
+        "name": "Sign Board - Kamarpara",
+        "name_bn": "",
+        "color": "#546E7A",
+        "operators": [
+          {
+            "name": "Bikash Paribahan",
+            "name_bn": "বিকাশ পরিবহন বাস"
+          }
+        ],
+        "snapped": false,
+        "aliases": [
+          "Bikas"
+        ],
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.48079,
+            23.69344
+          ],
+          [
+            90.46693,
+            23.6949
+          ],
+          [
+            90.45702,
+            23.69943
+          ],
+          [
+            90.45041,
+            23.70287
+          ],
+          [
+            90.43388,
+            23.71051
+          ],
+          [
+            90.42535,
+            23.71457
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.4003,
+            23.72384
+          ],
+          [
+            90.39554,
+            23.72243
+          ],
+          [
+            90.38641,
+            23.72746
+          ],
+          [
+            90.38509,
+            23.7319
+          ],
+          [
+            90.38447,
+            23.73422
+          ],
+          [
+            90.38257,
+            23.73977
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.38325,
+            23.75847
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.38977,
+            23.77526
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40016,
+            23.78832
+          ],
+          [
+            90.40008,
+            23.7906
+          ],
+          [
+            90.40081,
+            23.79409
+          ],
+          [
+            90.40117,
+            23.79478
+          ],
+          [
+            90.40369,
+            23.8117
+          ],
+          [
+            90.40572,
+            23.81663
+          ],
+          [
+            90.415,
+            23.81909
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.41992,
+            23.82939
+          ],
+          [
+            90.40734,
+            23.8516
+          ],
+          [
+            90.40156,
+            23.85926
+          ],
+          [
+            90.39994,
+            23.86433
+          ],
+          [
+            90.40036,
+            23.86824
+          ],
+          [
+            90.40048,
+            23.87367
+          ],
+          [
+            90.40135,
+            23.87968
+          ],
+          [
+            90.38858,
+            23.89116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sign-board",
+        "name": "Sign Board",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.48079,
+          23.69344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matuail",
+        "name": "Matuail",
+        "name_bn": "মাতুয়াইল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.46693,
+          23.6949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rayerbag",
+        "name": "Rayerbag",
+        "name_bn": "রায়েরবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.45702,
+          23.69943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sonir-akhra",
+        "name": "Sonir-Akhra",
+        "name_bn": "শনির-আখরা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.45041,
+          23.70287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jatrabari",
+        "name": "Jatrabari",
+        "name_bn": "যাত্রাবাড়ী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43388,
+          23.71051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sayedabad",
+        "name": "Sayedabad",
+        "name_bn": "সায়েদাবাদ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42535,
+          23.71457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chankharpul",
+        "name": "Chankharpul",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4003,
+          23.72384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bakshibazar",
+        "name": "Bakshibazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39554,
+          23.72243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azimpur",
+        "name": "Azimpur",
+        "name_bn": "আজিমপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38641,
+          23.72746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nilkhet",
+        "name": "Nilkhet",
+        "name_bn": "নীলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38509,
+          23.7319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "new-market",
+        "name": "New Market",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38447,
+          23.73422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "city-college",
+        "name": "City College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38257,
+          23.73977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khamarbari",
+        "name": "Khamarbari",
+        "name_bn": "খামারবাড়ি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38325,
+          23.75847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38977,
+          23.77526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chairman-bari",
+        "name": "Chairman Bari",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40016,
+          23.78832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sainik-club",
+        "name": "Sainik Club",
+        "name_bn": "সৈনিক ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40008,
+          23.7906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40081,
+          23.79409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakoli",
+        "name": "Kakoli",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40117,
+          23.79478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "staff-road",
+        "name": "Staff Road",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40369,
+          23.8117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mes",
+        "name": "MES",
+        "name_bn": "এমইএস"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40572,
+          23.81663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewra",
+        "name": "Shewra",
+        "name_bn": "শেওড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.415,
+          23.81909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilkhet",
+        "name": "Khilkhet",
+        "name_bn": "খিলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41992,
+          23.82939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমান বন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40734,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jashimuddin",
+        "name": "Jashimuddin",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40156,
+          23.85926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajlakshmi-bus-stopage-uttara",
+        "name": "Rajlakshmi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39994,
+          23.86433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azampur",
+        "name": "Azampur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40036,
+          23.86824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "house-building",
+        "name": "House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40048,
+          23.87367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "abdullahpur",
+        "name": "Abdullahpur",
+        "name_bn": "আব্দুল্লাহপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40135,
+          23.87968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamarpara",
+        "name": "Kamarpara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38858,
+          23.89116
+        ]
+      }
+    }
+  ]
+}

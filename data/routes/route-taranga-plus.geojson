@@ -1,0 +1,428 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "taranga-plus",
+        "name": "Mohammadpur - South Banasree",
+        "name_bn": "",
+        "color": "#D81B60",
+        "operators": [
+          {
+            "name": "Taranga Plus",
+            "name_bn": "তরঙ্গ প্লাস বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.36232,
+            23.7577
+          ],
+          [
+            90.36853,
+            23.7507
+          ],
+          [
+            90.37071,
+            23.74745
+          ],
+          [
+            90.37289,
+            23.74436
+          ],
+          [
+            90.37568,
+            23.73909
+          ],
+          [
+            90.38257,
+            23.73977
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.38847,
+            23.73904
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.40368,
+            23.73376
+          ],
+          [
+            90.40831,
+            23.73765
+          ],
+          [
+            90.41166,
+            23.74153
+          ],
+          [
+            90.41406,
+            23.74388
+          ],
+          [
+            90.41209,
+            23.74555
+          ],
+          [
+            90.41326,
+            23.74991
+          ],
+          [
+            90.41834,
+            23.75677
+          ],
+          [
+            90.42447,
+            23.76503
+          ],
+          [
+            90.42317,
+            23.76792
+          ],
+          [
+            90.43128,
+            23.76171
+          ],
+          [
+            90.44029,
+            23.75231
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohammadpur",
+        "name": "Mohammadpur",
+        "name_bn": "মোহাম্মদপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36232,
+          23.7577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sankar",
+        "name": "Sankar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36853,
+          23.7507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "star-kabab",
+        "name": "Star Kabab",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37071,
+          23.74745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-15",
+        "name": "Dhanmondi 15",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37289,
+          23.74436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jigatala",
+        "name": "Jigatala",
+        "name_bn": "জিগাতলা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37568,
+          23.73909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "city-college",
+        "name": "City College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38257,
+          23.73977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bata-signal",
+        "name": "Bata Signal",
+        "name_bn": "বাটা সিগন্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38847,
+          23.73904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matsya-bhaban",
+        "name": "Matsya Bhaban",
+        "name_bn": "মৎস্য ভবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40368,
+          23.73376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakrail",
+        "name": "Kakrail",
+        "name_bn": "কাকরাইল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40831,
+          23.73765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shantinagar",
+        "name": "Shantinagar",
+        "name_bn": "শান্তিনগর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41166,
+          23.74153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibag-mor",
+        "name": "Malibag Mor",
+        "name_bn": "মালিবাগ মোড়"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41406,
+          23.74388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mouchak",
+        "name": "Mouchak",
+        "name_bn": "মৌচাক"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41209,
+          23.74555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibagh",
+        "name": "Malibagh",
+        "name_bn": "মালিবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41326,
+          23.74991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hazipara",
+        "name": "Hazipara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41834,
+          23.75677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bazar",
+        "name": "Rampura Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42447,
+          23.76503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bridge",
+        "name": "Rampura Bridge",
+        "name_bn": "রামপুরা ব্রিজ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42317,
+          23.76792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banasree",
+        "name": "Banasree",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43128,
+          23.76171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "south-banasree",
+        "name": "South Banasree",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.44029,
+          23.75231
+        ]
+      }
+    }
+  ]
+}

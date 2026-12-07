@@ -1,0 +1,308 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "alif-1",
+        "name": "Mirpur 14 - Dhaka EPZ",
+        "name_bn": "",
+        "color": "#43A047",
+        "operators": [
+          {
+            "name": "Alif",
+            "name_bn": "আলিফ বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38693,
+            23.79839
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.36313,
+            23.80539
+          ],
+          [
+            90.35485,
+            23.7997
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.34714,
+            23.78298
+          ],
+          [
+            90.34844,
+            23.79505
+          ],
+          [
+            90.34537,
+            23.82732
+          ],
+          [
+            90.342,
+            23.829
+          ],
+          [
+            90.33242,
+            23.85419
+          ],
+          [
+            90.36193,
+            23.89207
+          ],
+          [
+            90.31878,
+            23.91317
+          ],
+          [
+            90.2923,
+            23.93591
+          ],
+          [
+            90.27592,
+            23.94684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-14",
+        "name": "Mirpur 14",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38693,
+          23.79839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-2",
+        "name": "Mirpur 2",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36313,
+          23.80539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sony-hall",
+        "name": "Sony Hall",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35485,
+          23.7997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mazar-road",
+        "name": "Mazar Road",
+        "name_bn": "মাজার রোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34714,
+          23.78298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "konabari",
+        "name": "Konabari",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34844,
+          23.79505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rupnagar",
+        "name": "Rupnagar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34537,
+          23.82732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "beribadh-mirpur",
+        "name": "Beribadh (Mirpur)",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.342,
+          23.829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "birulia",
+        "name": "Birulia",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.33242,
+          23.85419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ashulia",
+        "name": "Ashulia",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36193,
+          23.89207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zirabo",
+        "name": "Zirabo",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.31878,
+          23.91317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "fantasy-kingdom",
+        "name": "Fantasy Kingdom",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.2923,
+          23.93591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhaka-epz",
+        "name": "Dhaka EPZ",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.27592,
+          23.94684
+        ]
+      }
+    }
+  ]
+}

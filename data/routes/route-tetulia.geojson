@@ -1,0 +1,508 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "tetulia",
+        "name": "Shia Masjid - Abdullahpur",
+        "name_bn": "",
+        "color": "#FB8C00",
+        "operators": [
+          {
+            "name": "Tetulia",
+            "name_bn": "তেতুলিয়া বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.35911,
+            23.7621
+          ],
+          [
+            90.35778,
+            23.7647
+          ],
+          [
+            90.35907,
+            23.77045
+          ],
+          [
+            90.36174,
+            23.77375
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.3801,
+            23.7778
+          ],
+          [
+            90.37853,
+            23.7833
+          ],
+          [
+            90.37555,
+            23.79049
+          ],
+          [
+            90.3727,
+            23.7976
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.36528,
+            23.8191
+          ],
+          [
+            90.36523,
+            23.81906
+          ],
+          [
+            90.36759,
+            23.82464
+          ],
+          [
+            90.37736,
+            23.82182
+          ],
+          [
+            90.39362,
+            23.82258
+          ],
+          [
+            90.40572,
+            23.81663
+          ],
+          [
+            90.415,
+            23.81909
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.40734,
+            23.8516
+          ],
+          [
+            90.40156,
+            23.85926
+          ],
+          [
+            90.39994,
+            23.86433
+          ],
+          [
+            90.40048,
+            23.87367
+          ],
+          [
+            90.40135,
+            23.87968
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shia-masjid",
+        "name": "Shia Masjid",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35911,
+          23.7621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "japan-garden-city",
+        "name": "Japan Garden City",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35778,
+          23.7647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ring-road",
+        "name": "Ring Road",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35907,
+          23.77045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "adabor",
+        "name": "Adabor",
+        "name_bn": "আদাবর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36174,
+          23.77375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "agargaon",
+        "name": "Agargaon",
+        "name_bn": "আগারগাঁও"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3801,
+          23.7778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "taltola",
+        "name": "Taltola",
+        "name_bn": "তালতলা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37853,
+          23.7833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewrapara",
+        "name": "Shewrapara",
+        "name_bn": "শেওড়াপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37555,
+          23.79049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kazipara",
+        "name": "Kazipara",
+        "name_bn": "কাজীপাড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3727,
+          23.7976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-11",
+        "name": "Mirpur 11",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36528,
+          23.8191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hall-purobi",
+        "name": "Purobi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36523,
+          23.81906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "pallabi",
+        "name": "Pallabi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36759,
+          23.82464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalshi",
+        "name": "Kalshi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37736,
+          23.82182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ecb-chottor",
+        "name": "ECB Square",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39362,
+          23.82258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mes",
+        "name": "MES",
+        "name_bn": "এমইএস"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40572,
+          23.81663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewra",
+        "name": "Shewra",
+        "name_bn": "শেওড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.415,
+          23.81909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমান বন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40734,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jashimuddin",
+        "name": "Jashimuddin",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40156,
+          23.85926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajlakshmi-bus-stopage-uttara",
+        "name": "Rajlakshmi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39994,
+          23.86433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "house-building",
+        "name": "House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40048,
+          23.87367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "abdullahpur",
+        "name": "Abdullahpur",
+        "name_bn": "আব্দুল্লাহপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40135,
+          23.87968
+        ]
+      }
+    }
+  ]
+}

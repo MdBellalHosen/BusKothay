@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "borak",
+        "name": "Palashi - Meghna Ghat",
+        "name_bn": "",
+        "color": "#00ACC1",
+        "operators": [
+          {
+            "name": "Borak",
+            "name_bn": "বোরাক বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38963,
+            23.72713
+          ],
+          [
+            90.6158,
+            23.61913
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "palashi",
+        "name": "Palashi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38963,
+          23.72713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "meghna-ghat",
+        "name": "Meghna Ghat",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.6158,
+          23.61913
+        ]
+      }
+    }
+  ]
+}
