@@ -227,7 +227,7 @@ BusKothay works the same way for every bus: pick a bus by name (say *Ramjan Pari
 
 The server needs each bus's **name and stops in order**. No free, open and complete list of Dhaka's roughly 388 routes exists, so the repository ships 3 sample routes and the tools to add the rest quickly:
 
-1. **Bulk import:** write the bus companies and their stops in `data/import/buses.csv`, run `python -m tools.import_routes --buses data/import/buses.csv`, then `python -m tools.snap_routes` to follow the real roads. A starter list of about 50 Dhaka stops is included. Step-by-step guide: [`data/import/README.md`](data/import/README.md).
+1. **Bulk import:** write the bus companies and their stops in `data/import/buses.csv`, run `python -m tools.import_routes --buses data/import/buses.csv`, then `python -m tools.snap_routes` to follow the real roads. About 300 Dhaka bus stops with real coordinates from OpenStreetMap are included, so for most buses you only type the stop names. Step-by-step guide: [`data/import/README.md`](data/import/README.md).
 2. **Admin web:** add or fix one route by hand, including its company name and other spellings.
 3. **Riders map routes:** record a bus ride in the app with the company name; the admin presses **Make route**.
 
@@ -337,7 +337,7 @@ A rejected ping comes back as `{"ok": false, "reason": "jump"}`; other reasons a
 
 Nothing in BusKothay needs a paid service or an API key:
 
-- Routes and maps come from OpenStreetMap data; the app's map tiles come from [OpenFreeMap](https://openfreemap.org), free and with no API key.
+- Routes, maps and the starter bus stop list come from OpenStreetMap data (© OpenStreetMap contributors, ODbL); the app's map tiles come from [OpenFreeMap](https://openfreemap.org), free and with no API key.
 - The server runs on a laptop. For a demo, put the phone on the same Wi-Fi, or expose the laptop with a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (`cloudflared tunnel --url http://localhost:8000`).
 - CI runs on GitHub Actions, free for public repositories.
 
