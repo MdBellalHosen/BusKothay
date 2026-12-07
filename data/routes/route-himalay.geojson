@@ -1,0 +1,148 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "himalay",
+        "name": "Madanpur - Tongi",
+        "name_bn": "",
+        "color": "#546E7A",
+        "operators": [
+          {
+            "name": "Himalay",
+            "name_bn": "হিমালয় বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.54703,
+            23.69225
+          ],
+          [
+            90.43388,
+            23.71051
+          ],
+          [
+            90.4228,
+            23.72633
+          ],
+          [
+            90.40363,
+            23.74888
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40349,
+            23.89379
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "madanpur",
+        "name": "Madanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.54703,
+          23.69225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jatrabari",
+        "name": "Jatrabari",
+        "name_bn": "যাত্রাবাড়ী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43388,
+          23.71051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangladesh-bank",
+        "name": "Bangladesh Bank",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4228,
+          23.72633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mogbazar",
+        "name": "Mogbazar",
+        "name_bn": "মগবাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40363,
+          23.74888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "tongi",
+        "name": "Tongi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40349,
+          23.89379
+        ]
+      }
+    }
+  ]
+}

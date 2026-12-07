@@ -1,0 +1,89 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "dhakar-chaka-2",
+        "name": "Banani - Natun Bazar",
+        "name_bn": "বনানী - নতুন বাজার",
+        "color": "#8E24AA",
+        "operators": [
+          {
+            "name": "Dhakar Chaka",
+            "name_bn": "ঢাকার চাকা বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads.",
+        "info": "Sitting Service (Ticket System)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.40081,
+            23.79409
+          ],
+          [
+            90.414,
+            23.7945
+          ],
+          [
+            90.42375,
+            23.79691
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40081,
+          23.79409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan-2",
+        "name": "Gulshan 2",
+        "name_bn": "গুলশান ২"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.414,
+          23.7945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "natun-bazar",
+        "name": "Natun Bazar",
+        "name_bn": "নতুন বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42375,
+          23.79691
+        ]
+      }
+    }
+  ]
+}

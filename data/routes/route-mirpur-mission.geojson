@@ -1,0 +1,148 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "mirpur-mission",
+        "name": "Chiriyakhana (Zoo) - Motijheel",
+        "name_bn": "চিড়িয়াখানা - মতিঝিল",
+        "color": "#C0CA33",
+        "operators": [
+          {
+            "name": "Mirpur Mission",
+            "name_bn": "মিরপুর মিশন বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34921,
+            23.81092
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.38325,
+            23.75847
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.42197,
+            23.72683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zoo",
+        "name": "Chiriyakhana (Zoo)",
+        "name_bn": "চিড়িয়াখানা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34921,
+          23.81092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khamarbari",
+        "name": "Khamarbari",
+        "name_bn": "খামারবাড়ি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38325,
+          23.75847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    }
+  ]
+}

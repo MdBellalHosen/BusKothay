@@ -1,0 +1,528 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "brtc-5",
+        "name": "Kamalapur - Kuril Bishwa Road",
+        "name_bn": "কমলাপুর - কুড়িল বিশ্বরোড",
+        "color": "#546E7A",
+        "operators": [
+          {
+            "name": "BRTC",
+            "name_bn": "বি আর টি সি বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.42864,
+            23.73268
+          ],
+          [
+            90.42197,
+            23.72683
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.40368,
+            23.73376
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.39501,
+            23.74535
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.38977,
+            23.77526
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40543,
+            23.78079
+          ],
+          [
+            90.4163,
+            23.78029
+          ],
+          [
+            90.42475,
+            23.78062
+          ],
+          [
+            90.42561,
+            23.7857
+          ],
+          [
+            90.4245,
+            23.79209
+          ],
+          [
+            90.42408,
+            23.79438
+          ],
+          [
+            90.42375,
+            23.79691
+          ],
+          [
+            90.42128,
+            23.8094
+          ],
+          [
+            90.42118,
+            23.8119
+          ],
+          [
+            90.42409,
+            23.8135
+          ],
+          [
+            90.42038,
+            23.82024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamalapur",
+        "name": "Kamalapur",
+        "name_bn": "কমলাপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42864,
+          23.73268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matsya-bhaban",
+        "name": "Matsya Bhaban",
+        "name_bn": "মৎস্য ভবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40368,
+          23.73376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-motor",
+        "name": "Bangla Motor",
+        "name_bn": "বাংলামোটর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39501,
+          23.74535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38977,
+          23.77526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "wireless-mor",
+        "name": "Wireless Mor",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40543,
+          23.78079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan",
+        "name": "Gulshan",
+        "name_bn": "গুলশান ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4163,
+          23.78029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "link-road",
+        "name": "Badda Link Road",
+        "name_bn": "লিংক রোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42475,
+          23.78062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "uttar-badda",
+        "name": "Uttar Badda",
+        "name_bn": "উত্তর বাড্ডা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42561,
+          23.7857
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahjadpur",
+        "name": "Shahjadpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4245,
+          23.79209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bashtola",
+        "name": "Bashtola",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42408,
+          23.79438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "natun-bazar",
+        "name": "Natun Bazar",
+        "name_bn": "নতুন বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42375,
+          23.79691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "norda",
+        "name": "Nadda",
+        "name_bn": "নর্দা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42128,
+          23.8094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "basundhara",
+        "name": "Bashundhara",
+        "name_bn": "বসুন্ধরা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42118,
+          23.8119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jamuna-future-park",
+        "name": "Jamuna Future Park",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42409,
+          23.8135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    }
+  ]
+}

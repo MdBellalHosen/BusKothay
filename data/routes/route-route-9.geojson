@@ -1,0 +1,328 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "route-9",
+        "name": "College Gate - Mirpur 12",
+        "name_bn": "",
+        "color": "#E53935",
+        "operators": [
+          {
+            "name": "9 No. Bus",
+            "name_bn": "৯নং বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.35468,
+            23.77987
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.35276,
+            23.78495
+          ],
+          [
+            90.35378,
+            23.78719
+          ],
+          [
+            90.35393,
+            23.79103
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.35485,
+            23.7997
+          ],
+          [
+            90.36313,
+            23.80539
+          ],
+          [
+            90.36101,
+            23.80963
+          ],
+          [
+            90.36759,
+            23.82464
+          ],
+          [
+            90.37067,
+            23.8251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "darusslam",
+        "name": "Darussalam",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35468,
+          23.77987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-college",
+        "name": "Bangla College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35276,
+          23.78495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "tolarbag",
+        "name": "Tolarbag",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35378,
+          23.78719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ansar-camp",
+        "name": "Ansar Camp",
+        "name_bn": "আনসার ক্যাম্প"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35393,
+          23.79103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sony-hall",
+        "name": "Sony Hall",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35485,
+          23.7997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-2",
+        "name": "Mirpur 2",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36313,
+          23.80539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "proshika-more",
+        "name": "Proshika More",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.80963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "pallabi",
+        "name": "Pallabi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36759,
+          23.82464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-12",
+        "name": "Mirpur 12",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37067,
+          23.8251
+        ]
+      }
+    }
+  ]
+}

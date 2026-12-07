@@ -1,0 +1,428 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "modhumita",
+        "name": "Chiriyakhana (Zoo) - Demra Staff Quarter",
+        "name_bn": "",
+        "color": "#6D4C41",
+        "operators": [
+          {
+            "name": "Modhumita",
+            "name_bn": "মধুমিতা বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34921,
+            23.81092
+          ],
+          [
+            90.35485,
+            23.7997
+          ],
+          [
+            90.36313,
+            23.80539
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.35393,
+            23.79103
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.3801,
+            23.7778
+          ],
+          [
+            90.38917,
+            23.76494
+          ],
+          [
+            90.38977,
+            23.77526
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40543,
+            23.78079
+          ],
+          [
+            90.4163,
+            23.78029
+          ],
+          [
+            90.42475,
+            23.78062
+          ],
+          [
+            90.42539,
+            23.77166
+          ],
+          [
+            90.42317,
+            23.76792
+          ],
+          [
+            90.43128,
+            23.76171
+          ],
+          [
+            90.4914,
+            23.72261
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zoo",
+        "name": "Chiriyakhana (Zoo)",
+        "name_bn": "চিড়িয়াখানা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34921,
+          23.81092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sony-hall",
+        "name": "Sony Hall",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35485,
+          23.7997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-2",
+        "name": "Mirpur 2",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36313,
+          23.80539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ansar-camp",
+        "name": "Ansar Camp",
+        "name_bn": "আনসার ক্যাম্প"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35393,
+          23.79103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "agargaon",
+        "name": "Agargaon",
+        "name_bn": "আগারগাঁও"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3801,
+          23.7778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bijoy-sarani",
+        "name": "Bijoy Sarani",
+        "name_bn": "বিজয় সরণি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38917,
+          23.76494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38977,
+          23.77526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "wireless-mor",
+        "name": "Wireless Mor",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40543,
+          23.78079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan",
+        "name": "Gulshan",
+        "name_bn": "গুলশান ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4163,
+          23.78029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "link-road",
+        "name": "Badda Link Road",
+        "name_bn": "লিংক রোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42475,
+          23.78062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "merul-badda",
+        "name": "Merul Badda",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42539,
+          23.77166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rampura-bridge",
+        "name": "Rampura Bridge",
+        "name_bn": "রামপুরা ব্রিজ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42317,
+          23.76792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banasree",
+        "name": "Banasree",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43128,
+          23.76171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "demra-staff-quarter",
+        "name": "Demra Staff Quarter",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4914,
+          23.72261
+        ]
+      }
+    }
+  ]
+}

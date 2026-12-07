@@ -1,0 +1,148 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "brtc-6",
+        "name": "Vulta - Kuril Bishwa Road",
+        "name_bn": "",
+        "color": "#C0CA33",
+        "operators": [
+          {
+            "name": "BRTC",
+            "name_bn": "বি আর টি সি বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.56006,
+            23.77491
+          ],
+          [
+            90.53,
+            23.835
+          ],
+          [
+            90.47,
+            23.828
+          ],
+          [
+            90.49729,
+            23.83735
+          ],
+          [
+            90.43682,
+            23.81893
+          ],
+          [
+            90.42038,
+            23.82024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "vulta",
+        "name": "Vulta",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.56006,
+          23.77491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kanchan-bridge",
+        "name": "Kanchan Bridge",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.53,
+          23.835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nila-market",
+        "name": "Nila Market",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.47,
+          23.828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "300-feet",
+        "name": "300 Feet",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.49729,
+          23.83735
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bashundhara-300-feet-gate",
+        "name": "Bashundhara 300 Feet Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43682,
+          23.81893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    }
+  ]
+}

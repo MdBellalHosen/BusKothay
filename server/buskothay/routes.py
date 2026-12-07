@@ -191,6 +191,7 @@ class Route:
     operators: list[Operator] = field(default_factory=list)
     aliases: list[str] = field(default_factory=list)
     snapped: bool = False
+    info: str = ""  # service type and hours, e.g. "Sitting Service · 6 AM - 11 PM"
 
     @property
     def title(self) -> str:
@@ -206,6 +207,7 @@ class Route:
             "operators": [o.to_dict() for o in self.operators],
             "aliases": list(self.aliases),
             "snapped": self.snapped,
+            "info": self.info,
             "length_m": round(self.variants[0].length),
             "directions": [
                 {
@@ -436,4 +438,5 @@ def route_from_geojson(data: dict, source: str = "<geojson>") -> Route:
         operators=operators,
         aliases=[str(a).strip() for a in aliases if str(a).strip()],
         snapped=bool(props.get("snapped", False)),
+        info=str(props.get("info", "")),
     )

@@ -1,0 +1,388 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "route-6",
+        "name": "Kamalapur - Natun Bazar",
+        "name_bn": "কমলাপুর - নতুন বাজার",
+        "color": "#C0CA33",
+        "operators": [
+          {
+            "name": "6 No. Bus",
+            "name_bn": "৬নং বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.42864,
+            23.73268
+          ],
+          [
+            90.42197,
+            23.72683
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40831,
+            23.73765
+          ],
+          [
+            90.41166,
+            23.74153
+          ],
+          [
+            90.41406,
+            23.74388
+          ],
+          [
+            90.41209,
+            23.74555
+          ],
+          [
+            90.40363,
+            23.74888
+          ],
+          [
+            90.39303,
+            23.75031
+          ],
+          [
+            90.39104,
+            23.75793
+          ],
+          [
+            90.38977,
+            23.77526
+          ],
+          [
+            90.38917,
+            23.76494
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.4163,
+            23.78029
+          ],
+          [
+            90.414,
+            23.7945
+          ],
+          [
+            90.42375,
+            23.79691
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamalapur",
+        "name": "Kamalapur",
+        "name_bn": "কমলাপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42864,
+          23.73268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakrail",
+        "name": "Kakrail",
+        "name_bn": "কাকরাইল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40831,
+          23.73765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shantinagar",
+        "name": "Shantinagar",
+        "name_bn": "শান্তিনগর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41166,
+          23.74153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "malibag-mor",
+        "name": "Malibag Mor",
+        "name_bn": "মালিবাগ মোড়"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41406,
+          23.74388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mouchak",
+        "name": "Mouchak",
+        "name_bn": "মৌচাক"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41209,
+          23.74555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mogbazar",
+        "name": "Mogbazar",
+        "name_bn": "মগবাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40363,
+          23.74888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "karwan-bazar",
+        "name": "Karwan Bazar",
+        "name_bn": "কারওয়ান বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39303,
+          23.75031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "farmgate",
+        "name": "Farmgate",
+        "name_bn": "ফার্মগেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39104,
+          23.75793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jahangir-gate",
+        "name": "Jahangir Gate",
+        "name_bn": "জাহাঙ্গীর গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38977,
+          23.77526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bijoy-sarani",
+        "name": "Bijoy Sarani",
+        "name_bn": "বিজয় সরণি"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38917,
+          23.76494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan",
+        "name": "Gulshan",
+        "name_bn": "গুলশান ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4163,
+          23.78029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulshan-2",
+        "name": "Gulshan 2",
+        "name_bn": "গুলশান ২"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.414,
+          23.7945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "natun-bazar",
+        "name": "Natun Bazar",
+        "name_bn": "নতুন বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42375,
+          23.79691
+        ]
+      }
+    }
+  ]
+}

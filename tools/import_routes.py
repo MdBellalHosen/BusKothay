@@ -12,8 +12,10 @@ riding order, separated by ``>``. A stop can be named by its id, English
 name, Bangla name or one of its aliases; spelling differences such as
 Motijeel/Motijheel are forgiven::
 
-    route_id,company,company_bn,other_names,via
-    ramjan,Ramjan Paribahan,রমজান পরিবহন,Romjan;Ramzan,Abdullahpur > Airport > Kuril > Badda > Rampura
+    route_id,company,company_bn,other_names,via,service,hours
+    ramjan,Ramjan Paribahan,রমজান পরিবহন,Romjan;Ramzan,Abdullahpur > Airport > Kuril > Badda > Rampura,Sitting,6 AM - 11 PM
+
+``service`` (seating, ticket or check system) and ``hours`` are optional.
 
 ``route_id`` may be left empty: it is made from the company name. Each route
 becomes ``route-<id>.geojson`` in the output folder. The line goes straight
@@ -78,7 +80,13 @@ class Gazetteer:
         if ref in self.stops:
             return self.stops[ref], ""
         n = normalize(ref.replace("-", " "))
-        hits = self._exact.get(n) or self._sound.get(" ".join(sound_key(w) for w in n.split())) or set()
+        hits = self._exact.get(n) or set()
+        if not hits:
+            # Spelling differences (Motijeel = Motijheel), but only for longer
+            # names: short sound keys collide (Diabari and Adabor are both 'dbr').
+            key = " ".join(sound_key(w) for w in n.split())
+            if len(key.replace(" ", "")) >= 5:
+                hits = self._sound.get(key) or set()
         if len(hits) == 1:
             return self.stops[next(iter(hits))], ""
         if not hits:
@@ -151,17 +159,19 @@ def build_routes(gaz: Gazetteer, buses_csv: str | Path) -> tuple[list[dict], lis
                     ids.add(s.id)
             seen.add(route_id)
             others = [o.strip() for o in (row.get("other_names") or "").split(";") if o.strip()]
+            info = " · ".join(x for x in ((row.get("service") or "").strip(), (row.get("hours") or "").strip()) if x)
             routes.append(
                 build_route_geojson(
                     route_id,
                     f"{stops[0].name} - {stops[-1].name}",
                     [(s.lat, s.lon) for s in stops],
                     [s.as_dict() for s in unique],
-                    name_bn=" - ".join(x for x in (stops[0].name_bn, stops[-1].name_bn) if x),
+                    name_bn=f"{stops[0].name_bn} - {stops[-1].name_bn}" if stops[0].name_bn and stops[-1].name_bn else "",
                     operators=[{"name": company, "name_bn": (row.get("company_bn") or "").strip()}],
                     aliases=others,
                     color=(row.get("color") or "").strip() or None,
                     note=UNSNAPPED_NOTE,
+                    info=info,
                 )
             )
     return routes, problems

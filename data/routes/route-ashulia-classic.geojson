@@ -1,0 +1,488 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "ashulia-classic",
+        "name": "Nobinagar - Satrasta",
+        "name_bn": "",
+        "color": "#43A047",
+        "operators": [
+          {
+            "name": "Ashulia Classic",
+            "name_bn": "আশুলিয়া ক্লাসিক বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.27033,
+            23.91654
+          ],
+          [
+            90.27123,
+            23.93835
+          ],
+          [
+            90.29277,
+            23.93613
+          ],
+          [
+            90.2923,
+            23.93591
+          ],
+          [
+            90.31878,
+            23.91317
+          ],
+          [
+            90.33093,
+            23.89758
+          ],
+          [
+            90.38858,
+            23.89116
+          ],
+          [
+            90.40135,
+            23.87968
+          ],
+          [
+            90.40048,
+            23.87367
+          ],
+          [
+            90.40036,
+            23.86824
+          ],
+          [
+            90.39994,
+            23.86433
+          ],
+          [
+            90.40156,
+            23.85926
+          ],
+          [
+            90.40734,
+            23.8516
+          ],
+          [
+            90.41992,
+            23.82939
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.415,
+            23.81909
+          ],
+          [
+            90.40572,
+            23.81663
+          ],
+          [
+            90.40117,
+            23.79478
+          ],
+          [
+            90.40081,
+            23.79409
+          ],
+          [
+            90.40016,
+            23.78832
+          ],
+          [
+            90.39815,
+            23.77818
+          ],
+          [
+            90.40125,
+            23.76898
+          ],
+          [
+            90.39243,
+            23.75745
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nobinagar",
+        "name": "Nobinagar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.27033,
+          23.91654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "baipayl",
+        "name": "Baipayl",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.27123,
+          23.93835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jamgora",
+        "name": "Jamgora",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.29277,
+          23.93613
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "fantasy-kingdom",
+        "name": "Fantasy Kingdom",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.2923,
+          23.93591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "zirabo",
+        "name": "Zirabo",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.31878,
+          23.91317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ashulia-bazar",
+        "name": "Ashulia Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.33093,
+          23.89758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamarpara",
+        "name": "Kamarpara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38858,
+          23.89116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "abdullahpur",
+        "name": "Abdullahpur",
+        "name_bn": "আব্দুল্লাহপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40135,
+          23.87968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "house-building",
+        "name": "House Building",
+        "name_bn": "উত্তরা হাউস বিল্ডিং"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40048,
+          23.87367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azampur",
+        "name": "Azampur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40036,
+          23.86824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rajlakshmi-bus-stopage-uttara",
+        "name": "Rajlakshmi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39994,
+          23.86433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jashimuddin",
+        "name": "Jashimuddin",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40156,
+          23.85926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "airport",
+        "name": "Airport",
+        "name_bn": "বিমান বন্দর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40734,
+          23.8516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilkhet",
+        "name": "Khilkhet",
+        "name_bn": "খিলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41992,
+          23.82939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shewra",
+        "name": "Shewra",
+        "name_bn": "শেওড়া"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.415,
+          23.81909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mes",
+        "name": "MES",
+        "name_bn": "এমইএস"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40572,
+          23.81663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kakoli",
+        "name": "Kakoli",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40117,
+          23.79478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "banani",
+        "name": "Banani",
+        "name_bn": "বনানী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40081,
+          23.79409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chairman-bari",
+        "name": "Chairman Bari",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40016,
+          23.78832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohakhali",
+        "name": "Mohakhali",
+        "name_bn": "মহাখালী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39815,
+          23.77818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nabisco",
+        "name": "Nabisco",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40125,
+          23.76898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "satrasta",
+        "name": "Satrasta",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39243,
+          23.75745
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "mirpur-metro",
+        "name": "Azimpur - Mirpur 1",
+        "name_bn": "আজিমপুর - মিরপুর ১",
+        "color": "#D81B60",
+        "operators": [
+          {
+            "name": "Mirpur Metro Services",
+            "name_bn": "মিরপুর মেট্রো সার্ভিস বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38641,
+            23.72746
+          ],
+          [
+            90.38509,
+            23.7319
+          ],
+          [
+            90.38447,
+            23.73422
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.38257,
+            23.73977
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.36889,
+            23.76942
+          ],
+          [
+            90.36715,
+            23.77294
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.35468,
+            23.77987
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.35276,
+            23.78495
+          ],
+          [
+            90.35378,
+            23.78719
+          ],
+          [
+            90.35393,
+            23.79103
+          ],
+          [
+            90.3533,
+            23.79828
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "azimpur",
+        "name": "Azimpur",
+        "name_bn": "আজিমপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38641,
+          23.72746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nilkhet",
+        "name": "Nilkhet",
+        "name_bn": "নীলক্ষেত"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38509,
+          23.7319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "new-market",
+        "name": "New Market",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38447,
+          23.73422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "city-college",
+        "name": "City College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38257,
+          23.73977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "college-gate",
+        "name": "College Gate",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36889,
+          23.76942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shishu-mela",
+        "name": "Shishu Mela",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36715,
+          23.77294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "darusslam",
+        "name": "Darussalam",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35468,
+          23.77987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-college",
+        "name": "Bangla College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35276,
+          23.78495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "tolarbag",
+        "name": "Tolarbag",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35378,
+          23.78719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ansar-camp",
+        "name": "Ansar Camp",
+        "name_bn": "আনসার ক্যাম্প"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35393,
+          23.79103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    }
+  ]
+}

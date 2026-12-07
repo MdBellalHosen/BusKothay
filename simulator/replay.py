@@ -104,7 +104,7 @@ def replay(pings: list[Ping], url: str, speedup: float, batch_s: float = 1.0) ->
 def main() -> None:
     ap = argparse.ArgumentParser(description="Replay trips into a BusKothay server")
     ap.add_argument("--url", default="http://localhost:8000")
-    ap.add_argument("--routes", default=str(REPO / "data" / "routes"))
+    ap.add_argument("--routes", default=str(REPO / "data" / "sample-routes"))
     ap.add_argument("--traces", help="folder of recorded .jsonl traces (default: synthetic)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--window", type=float, default=1800.0, help="seconds of bus departures to simulate")

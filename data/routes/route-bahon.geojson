@@ -1,0 +1,572 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "bahon",
+        "name": "Mirpur 14 - Khilgaon",
+        "name_bn": "",
+        "color": "#FB8C00",
+        "operators": [
+          {
+            "name": "Bahon",
+            "name_bn": "বাহন বাস"
+          }
+        ],
+        "snapped": false,
+        "aliases": [
+          "Bahan"
+        ],
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads.",
+        "info": "Semi-Sitting Service (Check System) · 6 AM - 11 PM"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.38693,
+            23.79839
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.36313,
+            23.80539
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.35393,
+            23.79103
+          ],
+          [
+            90.35276,
+            23.78495
+          ],
+          [
+            90.35215,
+            23.78149
+          ],
+          [
+            90.35468,
+            23.77987
+          ],
+          [
+            90.36101,
+            23.77806
+          ],
+          [
+            90.36558,
+            23.7747
+          ],
+          [
+            90.37286,
+            23.76044
+          ],
+          [
+            90.37572,
+            23.75603
+          ],
+          [
+            90.37787,
+            23.75173
+          ],
+          [
+            90.3802,
+            23.7475
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.39174,
+            23.73866
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.41496,
+            23.7304
+          ],
+          [
+            90.42197,
+            23.72683
+          ],
+          [
+            90.42082,
+            23.73201
+          ],
+          [
+            90.42864,
+            23.73268
+          ],
+          [
+            90.4286,
+            23.73119
+          ],
+          [
+            90.4279,
+            23.73924
+          ],
+          [
+            90.4237,
+            23.74811
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-14",
+        "name": "Mirpur 14",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38693,
+          23.79839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-2",
+        "name": "Mirpur 2",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36313,
+          23.80539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "ansar-camp",
+        "name": "Ansar Camp",
+        "name_bn": "আনসার ক্যাম্প"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35393,
+          23.79103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bangla-college",
+        "name": "Bangla College",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35276,
+          23.78495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "technical",
+        "name": "Technical",
+        "name_bn": "টেকনিক্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35215,
+          23.78149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "darusslam",
+        "name": "Darussalam",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35468,
+          23.77987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kollanpur",
+        "name": "Kallyanpur",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36101,
+          23.77806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shyamoli",
+        "name": "Shyamoli",
+        "name_bn": "শ্যামলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36558,
+          23.7747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "asad-gate",
+        "name": "Asad Gate",
+        "name_bn": "আসাদ গেট"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37286,
+          23.76044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-27",
+        "name": "Dhanmondi 27",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37572,
+          23.75603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-32-no",
+        "name": "Dhanmondi 32 No.",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37787,
+          23.75173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalabagan",
+        "name": "Kalabagan",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3802,
+          23.7475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kataban",
+        "name": "Katabon",
+        "name_bn": "কাঁটাবন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39174,
+          23.73866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dainik-bangla",
+        "name": "Dainik Bangla",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41496,
+          23.7304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "motijheel",
+        "name": "Motijheel",
+        "name_bn": "মতিঝিল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42197,
+          23.72683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "arambagh",
+        "name": "Arambagh",
+        "name_bn": "আরামবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42082,
+          23.73201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamalapur",
+        "name": "Kamalapur",
+        "name_bn": "কমলাপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42864,
+          23.73268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mugdapara",
+        "name": "Mugdapara",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4286,
+          23.73119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bashabo-north",
+        "name": "Bashabo North",
+        "name_bn": "বাসাবো"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4279,
+          23.73924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "khilgaon",
+        "name": "Khilgaon",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.4237,
+          23.74811
+        ]
+      }
+    }
+  ]
+}

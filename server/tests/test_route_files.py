@@ -6,7 +6,7 @@ import pytest
 
 from buskothay.route_files import RouteFiles
 
-ROUTES_DIR = Path(__file__).resolve().parents[2] / "data" / "routes"
+ROUTES_DIR = Path(__file__).resolve().parents[2] / "data" / "sample-routes"
 
 
 @pytest.fixture()

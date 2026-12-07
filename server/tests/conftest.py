@@ -8,12 +8,12 @@ from buskothay.geo import DHAKA
 from buskothay.routes import Route, RouteNetwork, Stop
 
 REPO = Path(__file__).resolve().parents[2]
-ROUTES_DIR = REPO / "data" / "routes"
+ROUTES_DIR = REPO / "data" / "sample-routes"
 
 
 @pytest.fixture(scope="session")
 def network() -> RouteNetwork:
-    """The three sample Dhaka routes shipped in data/routes."""
+    """The three sample Dhaka routes shipped in data/sample-routes."""
     return RouteNetwork.from_geojson_dir(ROUTES_DIR)
 
 

@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from buskothay.api.main import create_app  # noqa: E402
 from buskothay.config import Settings  # noqa: E402
 
-ROUTES_DIR = Path(__file__).resolve().parents[2] / "data" / "routes"
+ROUTES_DIR = Path(__file__).resolve().parents[2] / "data" / "sample-routes"
 TOKEN = "test-token"
 
 

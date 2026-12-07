@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "jabale-noor-2",
+        "name": "Gabtoli - Natun Bazar",
+        "name_bn": "গাবতলী - নতুন বাজার",
+        "color": "#00897B",
+        "operators": [
+          {
+            "name": "Jabale Noor Paribahan",
+            "name_bn": "জাবালে নুর পরিবহন বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads.",
+        "info": "Half-Sitting Service"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34381,
+            23.78342
+          ],
+          [
+            90.3533,
+            23.79828
+          ],
+          [
+            90.36901,
+            23.80703
+          ],
+          [
+            90.37736,
+            23.82182
+          ],
+          [
+            90.42038,
+            23.82024
+          ],
+          [
+            90.42375,
+            23.79691
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gabtoli",
+        "name": "Gabtoli",
+        "name_bn": "গাবতলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34381,
+          23.78342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-1",
+        "name": "Mirpur 1",
+        "name_bn": "মিরপুর ১"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3533,
+          23.79828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mirpur-10",
+        "name": "Mirpur 10",
+        "name_bn": "মিরপুর ১০"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36901,
+          23.80703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kalshi",
+        "name": "Kalshi",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37736,
+          23.82182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kuril-bishwa-road",
+        "name": "Kuril Bishwa Road",
+        "name_bn": "কুড়িল বিশ্বরোড"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42038,
+          23.82024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "natun-bazar",
+        "name": "Natun Bazar",
+        "name_bn": "নতুন বাজার"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42375,
+          23.79691
+        ]
+      }
+    }
+  ]
+}

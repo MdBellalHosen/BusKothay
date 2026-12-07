@@ -50,7 +50,7 @@ def sound_key(word: str) -> str:
     for ch in w:
         if ch in _VOWELS:
             continue
-        if out and out[-1] == ch:  # 'Bikkash' and 'Bikash'
+        if out and out[-1] == ch and not ch.isdigit():  # 'Bikkash' and 'Bikash', but not '11' and '1'
             continue
         out.append(ch)
     return "".join(out)

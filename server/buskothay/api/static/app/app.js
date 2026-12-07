@@ -486,7 +486,7 @@
     $('rc-dot').style.background = r.color;
     $('rc-title').textContent = titleOf(r);
     const others = (r.operators || []).slice(1).map(nameOf);
-    $('rc-sub').textContent = [subOf(r), ...others].filter(Boolean).join(' · ');
+    $('rc-sub').textContent = [subOf(r), ...others, r.info].filter(Boolean).join(' · ');
     $('eta-me').textContent = T().etaMe;
   }
 

@@ -1,5 +1,16 @@
 # Adding every Dhaka bus
 
+**What is here now:** `buses.csv` lists 182 Dhaka local bus routes (about
+150 companies) with their stops in order, Bangla names, and service type and
+hours where known. The route lists were compiled from the local bus pages
+of [Dhaka TC](https://www.dhakatc.com/info/localbus/all); check reuse terms
+with them before publishing the data elsewhere. Stop positions come from
+OpenStreetMap (below) and, for about 100 stops not mapped as bus stops
+there, from OpenStreetMap's place search (Nominatim). A few stops are marked
+`approx` in `stops.csv`; check them in the admin editor. Stops whose place
+could not be found were left out of their routes (Signal, Sura Bari, Jarun,
+Kashimpur, Chalantika Moor, Shimultola, Savar Cantonment).
+
 BusKothay can track any number of bus companies. What it needs for each one
 is **its name and its stops in order**. There is no free, open, complete list
 of Dhaka's routes (DTCA counts about 388, legal and illegal), so the list has
@@ -8,7 +19,7 @@ own trips. This folder makes that quick.
 
 ## 1. The stop list: `stops.csv`
 
-About **300 Dhaka bus stops with real coordinates** are included. They come
+About **400 Dhaka bus stops with coordinates** are included. They come
 from the bus stops mapped in [OpenStreetMap](https://www.openstreetmap.org)
 (© OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/)),
 cleaned up: duplicates on both sides of a road are merged, and bus company

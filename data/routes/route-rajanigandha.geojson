@@ -1,0 +1,428 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "rajanigandha",
+        "name": "Chittagong Road - Mohammadpur",
+        "name_bn": "",
+        "color": "#FB8C00",
+        "operators": [
+          {
+            "name": "Rajanigandha",
+            "name_bn": "রজনীগন্ধা বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.499,
+            23.696
+          ],
+          [
+            90.48079,
+            23.69344
+          ],
+          [
+            90.46693,
+            23.6949
+          ],
+          [
+            90.45702,
+            23.69943
+          ],
+          [
+            90.45041,
+            23.70287
+          ],
+          [
+            90.43388,
+            23.71051
+          ],
+          [
+            90.42535,
+            23.71457
+          ],
+          [
+            90.41283,
+            23.72352
+          ],
+          [
+            90.41068,
+            23.72798
+          ],
+          [
+            90.40981,
+            23.7303
+          ],
+          [
+            90.40686,
+            23.7299
+          ],
+          [
+            90.40489,
+            23.73168
+          ],
+          [
+            90.39541,
+            23.73831
+          ],
+          [
+            90.38847,
+            23.73904
+          ],
+          [
+            90.3835,
+            23.73877
+          ],
+          [
+            90.37568,
+            23.73909
+          ],
+          [
+            90.37289,
+            23.74436
+          ],
+          [
+            90.37071,
+            23.74745
+          ],
+          [
+            90.36853,
+            23.7507
+          ],
+          [
+            90.36232,
+            23.7577
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "chittagong-road",
+        "name": "Chittagong Road",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.499,
+          23.696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sign-board",
+        "name": "Sign Board",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.48079,
+          23.69344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "matuail",
+        "name": "Matuail",
+        "name_bn": "মাতুয়াইল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.46693,
+          23.6949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rayerbag",
+        "name": "Rayerbag",
+        "name_bn": "রায়েরবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.45702,
+          23.69943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sonir-akhra",
+        "name": "Sonir-Akhra",
+        "name_bn": "শনির-আখরা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.45041,
+          23.70287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jatrabari",
+        "name": "Jatrabari",
+        "name_bn": "যাত্রাবাড়ী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.43388,
+          23.71051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sayedabad",
+        "name": "Sayedabad",
+        "name_bn": "সায়েদাবাদ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.42535,
+          23.71457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gulistan",
+        "name": "Gulistan",
+        "name_bn": "গুলিস্তান"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41283,
+          23.72352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gpo",
+        "name": "GPO",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.41068,
+          23.72798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "paltan",
+        "name": "Paltan",
+        "name_bn": "পল্টন"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40981,
+          23.7303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "press-club",
+        "name": "Press Club",
+        "name_bn": "প্রেস ক্লাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40686,
+          23.7299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "high-court",
+        "name": "High Court",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40489,
+          23.73168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "shahbag",
+        "name": "Shahbag",
+        "name_bn": "শাহবাগ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39541,
+          23.73831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "bata-signal",
+        "name": "Bata Signal",
+        "name_bn": "বাটা সিগন্যাল"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38847,
+          23.73904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "science-lab",
+        "name": "Science Lab",
+        "name_bn": "সায়েন্স ল্যাব"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3835,
+          23.73877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "jigatala",
+        "name": "Jigatala",
+        "name_bn": "জিগাতলা"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37568,
+          23.73909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "dhanmondi-15",
+        "name": "Dhanmondi 15",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37289,
+          23.74436
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "star-kabab",
+        "name": "Star Kabab",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37071,
+          23.74745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sankar",
+        "name": "Sankar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36853,
+          23.7507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mohammadpur",
+        "name": "Mohammadpur",
+        "name_bn": "মোহাম্মদপুর"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36232,
+          23.7577
+        ]
+      }
+    }
+  ]
+}

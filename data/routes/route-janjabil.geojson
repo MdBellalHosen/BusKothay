@@ -1,0 +1,228 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "route",
+        "id": "janjabil",
+        "name": "Gabtoli - Babu Bazar",
+        "name_bn": "",
+        "color": "#00ACC1",
+        "operators": [
+          {
+            "name": "Janjabil",
+            "name_bn": "জানযাবিল বাস"
+          }
+        ],
+        "snapped": false,
+        "note": "Imported from a stop list: straight lines between stops. Run tools.snap_routes to follow the roads."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.34381,
+            23.78342
+          ],
+          [
+            90.3562,
+            23.75664
+          ],
+          [
+            90.35963,
+            23.74463
+          ],
+          [
+            90.36051,
+            23.74122
+          ],
+          [
+            90.36284,
+            23.73239
+          ],
+          [
+            90.37448,
+            23.72277
+          ],
+          [
+            90.38136,
+            23.71455
+          ],
+          [
+            90.39433,
+            23.71144
+          ],
+          [
+            90.40105,
+            23.71122
+          ],
+          [
+            90.40291,
+            23.71126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "gabtoli",
+        "name": "Gabtoli",
+        "name_bn": "গাবতলী"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.34381,
+          23.78342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "beribadh-tin-rasta",
+        "name": "Beribadh Tin Rasta",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.3562,
+          23.75664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "rayer-bazar",
+        "name": "Rayer Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.35963,
+          23.74463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "sikder-medical",
+        "name": "Sikder Medical",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36051,
+          23.74122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "hazaribagh",
+        "name": "Hazaribagh",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36284,
+          23.73239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "nawabganj-section",
+        "name": "Nawabganj Section",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.37448,
+          23.72277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "kamrangirchar",
+        "name": "Kamrangirchar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.38136,
+          23.71455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "showari-ghat",
+        "name": "Showari Ghat",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39433,
+          23.71144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "mitford-ghat",
+        "name": "Mitford Ghat",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40105,
+          23.71122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "stop",
+        "id": "babu-bazar",
+        "name": "Babu Bazar",
+        "name_bn": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.40291,
+          23.71126
+        ]
+      }
+    }
+  ]
+}

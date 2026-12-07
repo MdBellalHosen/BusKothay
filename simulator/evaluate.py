@@ -288,7 +288,7 @@ def evaluate(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Evaluate the BusKothay pipeline on synthetic trips")
-    ap.add_argument("--routes", default=str(REPO / "data" / "routes"))
+    ap.add_argument("--routes", default=str(REPO / "data" / "sample-routes"))
     ap.add_argument("--seed-train", type=int, default=1)
     ap.add_argument("--seed-test", type=int, default=2)
     ap.add_argument("--window", type=float, default=3600.0, help="seconds of bus departures per scenario")
