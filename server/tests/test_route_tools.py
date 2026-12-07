@@ -142,11 +142,12 @@ def test_snap_leaves_far_stops_and_survives_errors(tmp_path):
     (out / "route-a.geojson").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     warnings = snap_routes.snap_route_file(out / "route-a.geojson", fake_osrm(60.0), pause_s=0)
     assert warnings == []
-    # A 'road' 300 m away: stops are not dragged there, and the file is not broken.
+    # A 'road' 300 m away: the stops still go onto it (so the route stays
+    # valid), and each long move is reported for checking.
+    warnings = snap_routes.snap_route_file(out / "route-a.geojson", fake_osrm(300.0), pause_s=0)
+    assert warnings and all("moved" in w for w in warnings)
+    RouteNetwork([load_route_file(out / "route-a.geojson")])
     original = (out / "route-a.geojson").read_text(encoding="utf-8")
-    with pytest.raises(ValueError):
-        snap_routes.snap_route_file(out / "route-a.geojson", fake_osrm(300.0), pause_s=0)
-    assert (out / "route-a.geojson").read_text(encoding="utf-8") == original
 
     def broken(url):
         return {"code": "NoRoute", "message": "Impossible route"}
