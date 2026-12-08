@@ -175,13 +175,22 @@ def build_scenario(
     ping_interval_s: float = 5.0,
     detection_delay_s: tuple[float, float] = (60.0, 150.0),
     fakes: int = 6,
+    hint_share: float = 0.0,
+    route_ids: set[str] | None = None,
 ) -> Scenario:
+    """Buses on every route variant (or only ``route_ids``) and the riders sharing from them.
+
+    ``hint_share`` is the share of riders who tell the app which bus they are
+    on; their pings carry ``route_id``.
+    """
     rng = random.Random(seed)
     runs: dict[str, BusRun] = {}
     riders: dict[str, RiderTruth] = {}
     pings: list[Ping] = []
 
     for vkey, variant in network.variants.items():
+        if route_ids is not None and variant.route_id not in route_ids:
+            continue
         t = start + rng.uniform(0, headway_s[0])
         n = 0
         while t < start + window_s:
@@ -206,6 +215,7 @@ def build_scenario(
                     continue
                 dev = _device_id(rng)
                 riders[dev] = RiderTruth(dev, bus_id, vkey, share_start, share_end)
+                hint = variant.route_id if hint_share > 0 and rng.random() < hint_share else None
                 sigma = rng.uniform(5.0, 15.0)
                 tp = share_start
                 while tp <= share_end:
@@ -219,6 +229,7 @@ def build_scenario(
                                 lat=lat,
                                 lon=lon,
                                 accuracy_m=round(sigma * 1.5 + rng.uniform(0, 3), 1),
+                                route_id=hint,
                             )
                         )
                     tp += ping_interval_s + rng.uniform(-0.5, 0.5)

@@ -204,7 +204,7 @@ In a browser, sharing works only while the page is open (the page keeps the scre
    - Android emulator: `http://10.0.2.2:8000` (the default)
    - Phone on the same Wi-Fi as your laptop: `http://<laptop IP>:8000`
    - Anywhere: a free Cloudflare quick tunnel URL (see [Runs for free](#runs-for-free))
-3. **See buses without riding.** Run `python -m simulator.replay --url http://localhost:8000` and the simulated buses appear on the phone's map.
+3. **See buses without riding.** Run `python -m simulator.replay --url http://localhost:8000` and simulated buses appear on all Dhaka routes within a minute or two (add `--only ramjan` for just one bus company).
 
 Each CI build is signed with a new debug key, so uninstall the old app before installing a newer APK.
 
@@ -243,8 +243,11 @@ Run from the repository root.
 python -m simulator.evaluate
 python -m simulator.evaluate --out docs/evaluation.md
 
-# Live demo with zero real riders: stream simulated buses into a running server
-python -m simulator.replay --url http://localhost:8000 --speedup 4   # keep speedup at 4 or less
+# Live demo with zero real riders: simulated passengers on all 182 Dhaka routes
+python -m simulator.replay --url http://localhost:8000
+# ...or just a few buses (lighter): Ramjan and Bikash only
+python -m simulator.replay --url http://localhost:8000 --only ramjan,bikash
+# --hints 0.8: share of simulated riders who pick their bus ("Which bus are you on?")
 
 # Replay recorded trips (JSON Lines, one ping per line)
 python -m simulator.replay --traces data/traces/sample

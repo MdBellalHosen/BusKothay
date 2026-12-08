@@ -231,3 +231,17 @@ def test_three_hundred_routes_stay_fast():
     assert per_ping_ms < 5.0, per_ping_ms
     near = net.routes_near(*target.latlon_at(1000), 500)
     assert routes[0].id in {r.id for r, _ in near}
+
+
+def test_demo_scenario_on_dhaka_routes_with_bus_picks():
+    """The demo simulator runs on the real routes; riders who pick their bus send route_id."""
+    from pathlib import Path
+
+    from simulator.synth import build_scenario
+
+    net = RouteNetwork.from_geojson_dir(Path(__file__).resolve().parents[2] / "data" / "routes")
+    sc = build_scenario(net, seed=3, window_s=600, hint_share=1.0, fakes=0, route_ids={"ramjan"})
+    assert sc.runs and all(r.variant_key.startswith("ramjan:") for r in sc.riders.values())
+    assert sc.pings and all(p.route_id == "ramjan" for p in sc.pings)
+    none = build_scenario(net, seed=3, window_s=600, fakes=0, route_ids={"ramjan"})
+    assert all(p.route_id is None for p in none.pings)

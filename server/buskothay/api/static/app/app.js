@@ -570,6 +570,7 @@
 
   async function buildDetector() {
     const net = await getJSON('/network');
+    share.lineById = Object.fromEntries(net.routes.map((r) => [r.id, r.line]));
     const lines = net.routes.map((r) => r.line);
     const stops = net.routes.flatMap((r) => r.stops);
     let clf = null;
@@ -632,7 +633,27 @@
     };
     if (c.speed !== null && !Number.isNaN(c.speed)) ping.speed_mps = c.speed;
     if (c.heading !== null && !Number.isNaN(c.heading)) ping.bearing = c.heading;
-    if (app.sharing.hint && app.byId[app.sharing.hint]) ping.route_id = app.sharing.hint;
+    const hint = app.sharing.hint && app.byId[app.sharing.hint] ? app.sharing.hint : '';
+    if (hint) ping.route_id = hint;
+    // The rider said which bus they are on: share at once while they are on
+    // that bus's road, without waiting minutes for ride detection.
+    const hintLine = hint && share.lineById ? share.lineById[hint] : null;
+    const onHinted = !!hintLine && c.accuracy <= 50 && RIDE.lineDistance(hintLine, c.latitude, c.longitude) <= 60;
+    if (hint) {
+      if (onHinted) share.offHintSince = null;
+      else if (share.offHintSince == null) share.offHintSince = ts;
+      else if (ts - share.offHintSince > 180) { share.offHintSince = null; setHint(''); } // got off that bus
+    }
+    if (onHinted) {
+      if (share.buffer.length) { share.buffer.forEach(sendPing); share.buffer = []; }
+      sendPing(ping);
+      if (app.sharing.state !== 'RIDING' || app.sharing.routeId !== hint) {
+        app.sharing.state = 'RIDING';
+        app.sharing.routeId = hint;
+        renderShare();
+      }
+      return;
+    }
     if (after === 'CANDIDATE') {
       share.buffer.push(ping);
       if (share.buffer.length > 36) share.buffer.shift();
@@ -642,12 +663,9 @@
     } else {
       share.buffer = [];
     }
-    if (after !== before) {
+    if (after !== app.sharing.state) {
       app.sharing.state = after;
-      if (after === 'IDLE') {
-        app.sharing.routeId = null;
-        if (before === 'RIDING') setHint(''); // the ride is over; the next bus may be a different one
-      }
+      if (after === 'IDLE') app.sharing.routeId = null;
       renderShare();
     }
   }
