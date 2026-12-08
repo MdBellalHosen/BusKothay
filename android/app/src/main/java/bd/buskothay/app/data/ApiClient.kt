@@ -21,7 +21,13 @@ import java.util.concurrent.TimeUnit
 class ApiClient(
     private val baseUrl: () -> String,
     val http: OkHttpClient = defaultHttpClient,
+    private val cache: ResponseCache? = null,
 ) {
+
+    /** True when the last route or stop answer came from the phone's copy (no internet). */
+    @Volatile
+    var offline: Boolean = false
+        private set
 
     suspend fun routes(): List<RouteSummary> = Json.parseRoutes(get("/routes"))
 
@@ -93,7 +99,20 @@ class ApiClient(
 
     private suspend fun get(path: String): String = withContext(Dispatchers.IO) {
         val request = Request.Builder().url(baseUrl() + path).build()
-        http.newCall(request).execute().use { it.bodyOrThrow() }
+        val useCache = cache != null && ResponseCache.cacheable(path)
+        try {
+            val body = http.newCall(request).execute().use { it.bodyOrThrow() }
+            if (useCache) {
+                cache!!.put(path, body)
+                offline = false
+            }
+            body
+        } catch (e: IOException) {
+            val saved = if (useCache) cache!!.get(path) else null
+            if (saved == null) throw e
+            offline = true
+            saved
+        }
     }
 
     private fun Response.bodyOrThrow(): String {

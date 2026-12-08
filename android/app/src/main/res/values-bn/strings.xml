@@ -81,4 +81,14 @@
     <string name="on_this_bus">আমি এই বাসে আছি: %1$s</string>
     <string name="on_this_bus_yes">আপনি %1$s বাসে আছেন। শেয়ার চালু করুন, তাহলে অন্যরা এই বাস দেখবে।</string>
     <string name="on_this_bus_undo">এই বাসে নেই</string>
+    <string name="offline_note">ইন্টারনেট নেই: সেভ করা রুট আর স্টপ দেখানো হচ্ছে। অনলাইন হলে লাইভ বাস আবার দেখা যাবে।</string>
+    <string name="alert_button">🔔 বাস %1$d মিনিট দূরে এলে জানাও</string>
+    <string name="alert_set">🔔 অ্যালার্ট চালু: %1$s · %2$s</string>
+    <string name="alert_cancel">অ্যালার্ট বাতিল</string>
+    <string name="alert_watching">%2$s স্টপে %1$s এর অপেক্ষায়</string>
+    <string name="alert_bus_title">আপনার বাস আসছে</string>
+    <string name="alert_bus_minutes">%1$s %3$s থেকে %2$d মিনিট দূরে</string>
+    <string name="alert_bus_now">%1$s এখনই %2$s এ পৌঁছাচ্ছে</string>
+    <string name="alert_channel_watch">আসার অ্যালার্ট (অপেক্ষা)</string>
+    <string name="alert_channel_bus">বাস কাছে এসেছে</string>
 </resources>

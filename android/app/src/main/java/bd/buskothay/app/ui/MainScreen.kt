@@ -52,6 +52,7 @@ import bd.buskothay.app.data.Arrival
 import bd.buskothay.app.data.RouteSummary
 import bd.buskothay.app.data.StopInfo
 import bd.buskothay.app.ride.RideState
+import bd.buskothay.app.service.AlertRequest
 import bd.buskothay.app.service.RideSharingService
 import bd.buskothay.app.service.SharingStatus
 
@@ -79,6 +80,8 @@ fun MainScreen(
     sharing: SharingStatus,
     vm: MainViewModel,
     onToggleSharing: (Boolean) -> Unit,
+    alert: AlertRequest? = null,
+    onAlert: (AlertRequest?) -> Unit = {},
 ) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
 
@@ -112,6 +115,7 @@ fun MainScreen(
             )
             RouteChips(filterRoutes(state.routes, query), state.route?.summary?.id, vm::selectRoute)
             state.error?.let { ErrorBanner(it, onRetry = vm::loadRoutes) }
+            if (state.offline && state.error == null) OfflineBanner(onRetry = vm::loadRoutes)
             Box(
                 Modifier
                     .weight(1f)
@@ -132,7 +136,7 @@ fun MainScreen(
                     )
                 }
             }
-            BottomPanel(state, sharing, vm, onToggleSharing)
+            BottomPanel(state, sharing, vm, onToggleSharing, alert, onAlert)
         }
     }
 
@@ -167,6 +171,50 @@ private fun RouteChips(routes: List<RouteSummary>, selectedId: String?, onSelect
                     )
                 },
             )
+        }
+    }
+}
+
+@Composable
+private fun OfflineBanner(onRetry: () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.offline_note),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+        }
+    }
+}
+
+/** "Tell me when the bus is 5 minutes away" for the chosen stop and route. */
+@Composable
+private fun AlertRow(state: UiState, alert: AlertRequest?, onAlert: (AlertRequest?) -> Unit) {
+    val stop = state.stop ?: return
+    val route = state.route?.summary ?: return
+    val stopName = localized(stop.name, stop.nameBn)
+    val routeName = routeTitle(route)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (alert != null && alert.stopId == stop.id) {
+            Text(
+                stringResource(R.string.alert_set, alert.routeName, alert.stopName),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = { onAlert(null) }) { Text(stringResource(R.string.alert_cancel)) }
+        } else {
+            OutlinedButton(onClick = {
+                onAlert(AlertRequest(stop.id, stopName, route.id, routeName))
+            }) {
+                Text(stringResource(R.string.alert_button, bd.buskothay.app.data.ArrivalAlert.DEFAULT_MINUTES))
+            }
         }
     }
 }
@@ -209,6 +257,8 @@ private fun BottomPanel(
     sharing: SharingStatus,
     vm: MainViewModel,
     onToggleSharing: (Boolean) -> Unit,
+    alert: AlertRequest?,
+    onAlert: (AlertRequest?) -> Unit,
 ) {
     Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -235,6 +285,7 @@ private fun BottomPanel(
                 }
                 StopChips(route.stops[state.direction].orEmpty(), state.stop?.id, vm::selectStop)
                 Arrivals(state)
+                AlertRow(state, alert, onAlert)
             }
         }
     }

@@ -72,10 +72,14 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 **Website (working, at `/`)**
 - The rider app in any browser: every live bus in the city on the map, find your bus by name, see where it is and when it reaches you, buses near you, arrival times at a stop, ride sharing while the page is open
 - Installable on a phone (Add to Home screen) and opens like an app; Bangla and English
+- **🔔 Tell me at 5 min**: a sound, vibration and notification when the bus is 5 minutes away (while the page is open)
+- Works on a bad connection: the app and the routes you have opened still load offline
 
 **Rider app (Android, working)**
 - Live buses on a map (free OpenStreetMap tiles), bus search by name, stop picker, arrival times at your stop
 - **I'm on this bus**: tells the server which company's bus the phone is on, and starts sharing at once
+- **🔔 Tell me when the bus is 5 min away**: pick your stop, tap the button, close the app; a notification rings when the bus is close (checks every 20 s, gives up after an hour)
+- Offline: the bus list and the routes and stops you have opened are saved on the phone and open without internet
 - Automatic bus-ride detection on the phone (rules plus a small classifier); position is shared only while riding
 - One-tap pause from the app or the notification; daily random device ID
 - Bangla and English, following the phone's language
@@ -222,7 +226,7 @@ In a browser, sharing works only while the page is open (the page keeps the scre
 
 ### Try the Android app
 
-1. **Get the APK.** Every pull request and every push to `main` builds one for free on GitHub Actions: open the repository's **Actions** tab, pick the latest **CI** run, and download **buskothay-debug-apk** under *Artifacts* (you must be signed in to GitHub). Unzip it and install `app-debug.apk` on the phone (allow installing unknown apps). Or open the `android` folder in Android Studio and press Run.
+1. **Get the APK.** Easiest: open the repository's [**Releases**](https://github.com/MdBellalHosen/BusKothay/releases) page and download **BusKothay.apk** from *Latest APK* (or a version like v1.0.0) straight on the phone. A maintainer makes a new one with **Actions → Release APK → Run workflow**, or by pushing a tag such as `v1.0.0`. Also: every pull request and every push to `main` builds one for free on GitHub Actions: open the repository's **Actions** tab, pick the latest **CI** run, and download **buskothay-debug-apk** under *Artifacts* (you must be signed in to GitHub). Unzip it and install `app-debug.apk` on the phone (allow installing unknown apps). Or open the `android` folder in Android Studio and press Run.
 2. **Point the app at your server.** Tap the gear icon and enter the server address:
    - Android emulator: `http://10.0.2.2:8000` (the default)
    - Phone on the same Wi-Fi as your laptop: `http://<laptop IP>:8000`
@@ -393,25 +397,39 @@ The free service sleeps after 15 minutes without visitors and wakes on the next 
 
 ## Roadmap
 
+Done:
+
 - [x] Backend core: validation, route matching, rider fusion, arrival estimates
 - [x] WebSocket and HTTP API with live updates
 - [x] Trace simulator, replay and synthetic evaluation
 - [x] Rider app MVP (Android) with rule-based ride detection
 - [x] Ride detection v2: classifier on how the phone moves (trained on synthetic trips for now)
-- [ ] Retrain ride detection v2 on real labelled trips
 - [x] Trip recorder in the app and labelled-trip evaluation tool
-- [ ] Labelled trip collection on 3 pilot routes
 - [x] Admin web: live dashboard and route editor with snap to roads
 - [x] Website (PWA) for computers and phones, installable from the browser
 - [x] Many bus companies: names, search, "near me", arrival time at your place, "which bus are you on?"
 - [x] Bulk route import from CSV, snap to roads, routes from recorded rides
-- [x] 182 Dhaka bus routes imported
-- [ ] Route lines snapped to real roads committed to the repository (`python -m tools.snap_routes`)
+- [x] 182 Dhaka bus routes imported, with route lines snapped to real roads
 - [x] "I'm on this bus" in the Android app
 - [x] Public live demo (free Render web service, demo mode)
-- [ ] The rest of Dhaka's roughly 388 routes
-- [ ] 2-week live pilot
+- [x] Every live bus in the city on the website's home map
+- [x] Arrival times that start right for new buses (no slow start after a restart)
+- [x] "Bus is 5 minutes away" alert (Android app and website)
+- [x] Offline routes and stops (Android app and website)
+- [x] APK on the GitHub Releases page
+
+Still to do (needs real riders, not code):
+
+- [ ] Labelled trip collection on 3 pilot routes (about 50 bus trips per route, plus rickshaw, CNG and walking trips)
+- [ ] Retrain ride detection v2 on those real trips
+- [ ] 2-week live pilot with 20 to 30 riders
 - [ ] Evaluation report on real trips and demo video
+
+Later:
+
+- [ ] The rest of Dhaka's roughly 388 routes
+- [ ] Crowd level on the bus, reported by riders
+- [ ] Keep the learned arrival model across server restarts on the free host
 
 ## Contributing
 

@@ -7,6 +7,7 @@ import bd.buskothay.app.data.ApiClient
 import bd.buskothay.app.service.RideSharingService
 import bd.buskothay.app.data.AppSettings
 import bd.buskothay.app.data.Arrival
+import bd.buskothay.app.data.ResponseCache
 import bd.buskothay.app.data.RouteDetail
 import bd.buskothay.app.data.RouteSnapshot
 import bd.buskothay.app.data.RouteSummary
@@ -25,6 +26,8 @@ import kotlinx.coroutines.withContext
 
 data class UiState(
     val loading: Boolean = true,
+    /** Routes and stops are the phone's saved copy: no internet right now. */
+    val offline: Boolean = false,
     val error: String? = null,
     val routes: List<RouteSummary> = emptyList(),
     val route: RouteDetail? = null,
@@ -44,7 +47,10 @@ data class UiState(
 class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     val settings = AppSettings(app)
-    private val api = ApiClient({ settings.serverUrl })
+    private val api = ApiClient(
+        { settings.serverUrl },
+        cache = ResponseCache(java.io.File(app.filesDir, "offline")),
+    )
 
     private val _state = MutableStateFlow(
         UiState(serverUrl = settings.serverUrl, showOnboarding = !settings.onboardingDone),
@@ -67,7 +73,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { api.routes() }
                 .onSuccess { routes ->
-                    _state.update { it.copy(routes = routes, loading = false) }
+                    _state.update { it.copy(routes = routes, loading = false, offline = api.offline) }
                     val pick = routes.firstOrNull { it.id == settings.selectedRouteId } ?: routes.firstOrNull()
                     if (pick != null) selectRoute(pick.id)
                 }
@@ -84,7 +90,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { api.route(routeId) }
                 .onSuccess { detail ->
                     val savedStop = detail.stops.values.flatten().firstOrNull { it.id == settings.selectedStopId }
-                    _state.update { it.copy(route = detail, error = null) }
+                    _state.update { it.copy(route = detail, error = null, offline = api.offline) }
                     if (savedStop != null) selectStop(savedStop)
                 }
                 .onFailure { e -> _state.update { it.copy(error = e.message ?: e.toString()) } }

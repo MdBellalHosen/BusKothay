@@ -1,7 +1,8 @@
 /* Service worker: lets BusKothay open from the home screen and keeps the app
- * shell available on a bad connection. Live data (API, WebSockets) is never cached.
+ * shell and route data available on a bad connection. Live data (buses,
+ * arrivals, WebSockets) is never cached.
  */
-const CACHE = 'buskothay-v3';
+const CACHE = 'buskothay-v4';
 const SHELL = [
   '/',
   '/app/app.js',
@@ -30,7 +31,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   const isShell = url.origin === self.location.origin && (SHELL.includes(url.pathname) || url.pathname.startsWith('/app/'));
   const isMapLib = req.url.startsWith(CDN);
-  if (!isShell && !isMapLib) return; // API, tiles, WebSockets: straight to the network
+  // Route and stop data (not live buses) is kept too, so routes still open offline.
+  const isRouteData = url.origin === self.location.origin &&
+    (['/routes', '/network', '/ride-model'].includes(url.pathname) || /^\/routes\/[^/]+$/.test(url.pathname));
+  if (!isShell && !isMapLib && !isRouteData) return; // live API, tiles, WebSockets: straight to the network
 
   // Network first, so updates arrive at once; the cache is the fallback when offline.
   event.respondWith(
@@ -42,6 +46,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req)),
+      .catch(() => caches.match(req).then((hit) => hit || Promise.reject(new Error('offline')))),
   );
 });

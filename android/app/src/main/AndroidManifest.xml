@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!--
@@ -41,6 +42,12 @@
             android:name=".service.RideSharingService"
             android:exported="false"
             android:foregroundServiceType="location" />
+
+        <!-- "Tell me when the bus is 5 minutes away": checks arrivals, no location. -->
+        <service
+            android:name=".service.ArrivalAlertService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- Records labelled trips for the pilot (the "Record trips" screen). -->
         <service

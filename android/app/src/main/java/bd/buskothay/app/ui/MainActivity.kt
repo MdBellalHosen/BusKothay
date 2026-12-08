@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import bd.buskothay.app.R
+import bd.buskothay.app.service.ArrivalAlertService
 import bd.buskothay.app.service.RideSharingService
 
 class MainActivity : ComponentActivity() {
@@ -40,6 +41,7 @@ class MainActivity : ComponentActivity() {
 fun AppRoot(vm: MainViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     val sharing by RideSharingService.status.collectAsStateWithLifecycle()
+    val alert by ArrivalAlertService.active.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var afterPermission by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -72,6 +74,22 @@ fun AppRoot(vm: MainViewModel) {
     }
     val startSharing = { withLocationPermission { RideSharingService.start(context) } }
 
+    // The arrival alert needs only the notification permission, never location.
+    val notifyLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val onAlert: (bd.buskothay.app.service.AlertRequest?) -> Unit = { request ->
+        if (request == null) {
+            ArrivalAlertService.cancel(context)
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                notifyLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            ArrivalAlertService.start(context, request)
+        }
+    }
+
     if (state.showRecorder) {
         RecorderScreen(state = state, vm = vm, ensureLocationPermission = withLocationPermission)
     } else if (state.showOnboarding) {
@@ -88,6 +106,8 @@ fun AppRoot(vm: MainViewModel) {
             sharing = sharing,
             vm = vm,
             onToggleSharing = { on -> if (on) startSharing() else RideSharingService.stop(context) },
+            alert = alert,
+            onAlert = onAlert,
         )
     }
 }
