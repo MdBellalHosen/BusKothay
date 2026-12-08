@@ -247,19 +247,22 @@ if (typeof window !== 'undefined') {
 
       const features = [];
       const rows = [];
-      for (const r of app.routes) {
-        const snap = await api(`/routes/${encodeURIComponent(r.id)}/buses`);
-        let confirmed = 0;
-        for (const b of snap.buses) {
-          if (b.confirmed) confirmed++;
-          features.push({
-            type: 'Feature',
-            properties: { color: b.confirmed ? r.color : '#9E9E9E', opacity: b.age_s > 30 ? 0.45 : 1 },
-            geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
-          });
-        }
-        rows.push(`<tr><td><span class="dot" style="background:${r.color}"></span>${r.id}</td>` +
-          `<td>${snap.buses.length} buses</td><td>${confirmed} confirmed</td></tr>`);
+      // One request for the whole city (there are a few hundred routes).
+      const all = (await api('/buses')).buses;
+      const byRoute = new Map(app.routes.map((r) => [r.id, { r, n: 0, confirmed: 0 }]));
+      for (const b of all) {
+        const g = byRoute.get(b.route_id);
+        const color = g ? g.r.color : '#1E88E5';
+        if (g) { g.n++; if (b.confirmed) g.confirmed++; }
+        features.push({
+          type: 'Feature',
+          properties: { color: b.confirmed ? color : '#9E9E9E', opacity: b.age_s > 30 ? 0.45 : 1 },
+          geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
+        });
+      }
+      for (const { r, n, confirmed } of [...byRoute.values()].filter((g) => g.n).sort((a, b) => b.n - a.n)) {
+        rows.push(`<tr><td><span class="dot" style="background:${r.color}"></span>${escapeHtml(r.id)}</td>` +
+          `<td>${n} buses</td><td>${confirmed} confirmed</td></tr>`);
       }
       setData('buses', { type: 'FeatureCollection', features });
       $('live-routes').innerHTML = rows.join('');

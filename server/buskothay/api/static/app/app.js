@@ -112,7 +112,7 @@
 
   // ---------------------------------------------------------------- state
   const app = {
-    routes: [], byId: {}, details: {}, route: null, direction: 0, stop: null, buses: [], arrivals: null,
+    routes: [], byId: {}, details: {}, route: null, direction: 0, stop: null, buses: [], allBuses: [], arrivals: null,
     liveSocket: null, arrivalsTimer: null, results: null, query: '', near: null, me: null, etaMe: null, etaTimer: null,
     sharing: { on: false, state: 'IDLE', routeId: null, sent: 0, problem: '', hint: '' },
   };
@@ -153,7 +153,13 @@
     map.addLayer({ id: 'selected-layer', type: 'circle', source: 'selected', paint: { 'circle-radius': 9, 'circle-color': '#f9a825', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
     map.addLayer({ id: 'board-layer', type: 'circle', source: 'board', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#0e7c4a', 'circle-stroke-width': 3 } });
     map.addLayer({ id: 'me-layer', type: 'circle', source: 'me', paint: { 'circle-radius': 8, 'circle-color': '#1a73e8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
-    map.addLayer({ id: 'buses-layer', type: 'circle', source: 'buses', paint: { 'circle-radius': 10, 'circle-color': ['get', 'color'], 'circle-opacity': ['get', 'opacity'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+    map.addLayer({ id: 'buses-layer', type: 'circle', source: 'buses', paint: { 'circle-radius': ['get', 'radius'], 'circle-color': ['get', 'color'], 'circle-opacity': ['get', 'opacity'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+    map.on('click', 'buses-layer', (e) => {
+      const id = e.features && e.features[0] && e.features[0].properties.route_id;
+      if (id && !app.route && app.byId[id]) selectRoute(id);
+    });
+    map.on('mouseenter', 'buses-layer', () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'buses-layer', () => { map.getCanvas().style.cursor = ''; });
     map.on('click', 'stops-layer', (e) => {
       const id = e.features[0].properties.id;
       const stop = currentStops().find((s) => s.id === id);
@@ -181,14 +187,35 @@
   }
 
   function drawBuses() {
-    const color = app.route ? app.route.color : '#1E88E5';
-    setData('buses', { type: 'FeatureCollection', features: app.buses.map((b) => ({
-      type: 'Feature',
-      properties: { color: b.confirmed ? color : '#9E9E9E', opacity: b.age_s > 30 ? 0.45 : 1 },
-      geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
-    })) });
-    $('live').style.display = app.route ? 'block' : 'none';
-    $('live').textContent = T().live(app.buses.length);
+    // A bus company picked: its buses, big. Nothing picked: every bus in the city, small, in its route's colour.
+    const list = app.route ? app.buses : app.allBuses;
+    setData('buses', { type: 'FeatureCollection', features: list.map((b) => {
+      const color = app.route ? app.route.color : (app.byId[b.route_id] || {}).color || '#1E88E5';
+      return {
+        type: 'Feature',
+        properties: {
+          color: b.confirmed ? color : '#9E9E9E',
+          opacity: b.age_s > 30 ? 0.45 : 1,
+          radius: app.route ? 10 : 6,
+          route_id: b.route_id || '',
+        },
+        geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
+      };
+    }) });
+    $('live').style.display = list.length || app.route ? 'block' : 'none';
+    $('live').textContent = T().live(list.length);
+  }
+
+  let allBusesTimer = null;
+  async function loadAllBuses() {
+    clearTimeout(allBusesTimer);
+    if (!app.route) {
+      try {
+        app.allBuses = (await getJSON('/buses')).buses;
+        drawBuses();
+      } catch { /* server asleep or offline: try again later */ }
+    }
+    allBusesTimer = setTimeout(loadAllBuses, 8000);
   }
 
   function drawMe() {
@@ -352,6 +379,7 @@
     if (app.liveSocket) { app.liveSocket.onclose = null; app.liveSocket.close(); app.liveSocket = null; }
     $('route-card').hidden = true;
     drawRoute(); drawBuses(); drawMe();
+    loadAllBuses();
     if (render) renderResults();
   }
 
@@ -781,6 +809,7 @@
     banner('');
     app.byId = Object.fromEntries(app.routes.map((r) => [r.id, r]));
     app.sharing.hint = savedHint();
+    loadAllBuses();
     renderResults();
     renderShare();
     // Open a bus straight from a link: /?bus=ramjan

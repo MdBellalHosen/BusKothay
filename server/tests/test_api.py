@@ -191,3 +191,11 @@ def test_network_download(client):
     assert len(a["line"]) >= 2 and len(a["stops"]) >= 2 and 23 < a["line"][0][0] < 24
     summary = client.get("/routes").json()[0]
     assert "to_bn" in summary["directions"][0]
+
+
+def test_all_buses_endpoint(client):
+    assert client.get("/buses").json() == {"count": 0, "buses": []}
+    client.post("/pings", json=pings_along_route_a(client, n=20, dev="city"))
+    data = client.get("/buses").json()
+    assert data["count"] == len(data["buses"]) >= 1
+    assert {"route_id", "lat", "lon", "confirmed"} <= set(data["buses"][0])
