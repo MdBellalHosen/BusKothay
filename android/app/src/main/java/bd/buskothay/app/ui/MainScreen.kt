@@ -195,6 +195,7 @@ private fun AlertRow(state: UiState, alert: AlertRequest?, onAlert: (AlertReques
     val stop = state.stop ?: return
     val route = state.route?.summary ?: return
     val stopName = localized(stop.name, stop.nameBn)
+    val routeName = routeTitle(route)
     Row(
         Modifier
             .fillMaxWidth()
@@ -210,7 +211,7 @@ private fun AlertRow(state: UiState, alert: AlertRequest?, onAlert: (AlertReques
             TextButton(onClick = { onAlert(null) }) { Text(stringResource(R.string.alert_cancel)) }
         } else {
             OutlinedButton(onClick = {
-                onAlert(AlertRequest(stop.id, stopName, route.id, routeTitle(route)))
+                onAlert(AlertRequest(stop.id, stopName, route.id, routeName))
             }) {
                 Text(stringResource(R.string.alert_button, bd.buskothay.app.data.ArrivalAlert.DEFAULT_MINUTES))
             }
