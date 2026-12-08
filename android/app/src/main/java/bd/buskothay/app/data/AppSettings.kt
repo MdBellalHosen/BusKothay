@@ -27,6 +27,18 @@ class AppSettings(context: Context) {
         set(value) = prefs.edit().putString(KEY_STOP, value).apply()
 
     /**
+     * The bus the rider says they are on ("I'm on this bus"), for today only.
+     * Sent with pings so the server can tell apart companies on the same road.
+     */
+    var busHint: String?
+        get() {
+            val saved = prefs.getString(KEY_HINT, null) ?: return null
+            val day = saved.substringBefore('|')
+            return if (day == LocalDate.now().toString()) saved.substringAfter('|') else null
+        }
+        set(value) = prefs.edit().putString(KEY_HINT, value?.let { "${LocalDate.now()}|$it" }).apply()
+
+    /**
      * A random ID that changes every day, so the server can follow one ride
      * without being able to link today's rides to tomorrow's.
      */
@@ -46,6 +58,7 @@ class AppSettings(context: Context) {
         private const val KEY_STOP = "stop_id"
         private const val KEY_DEVICE_ID = "device_id"
         private const val KEY_DEVICE_DAY = "device_id_day"
+        private const val KEY_HINT = "bus_hint"
 
         fun normalizeUrl(raw: String): String {
             var url = raw.trim().trimEnd('/')

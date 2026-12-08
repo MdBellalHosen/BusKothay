@@ -23,6 +23,8 @@ import bd.buskothay.app.data.ApiClient
 import bd.buskothay.app.data.AppSettings
 import bd.buskothay.app.data.LatLon
 import bd.buskothay.app.ride.Fix
+import bd.buskothay.app.ride.LocalProjection
+import bd.buskothay.app.ride.RouteLine
 import bd.buskothay.app.ride.RideClassifier
 import bd.buskothay.app.ride.RideDetector
 import bd.buskothay.app.ride.RideState
@@ -72,6 +74,8 @@ class RideSharingService : Service() {
     private var detector: RideDetector? = null
     private var fastUpdates = false
     private val candidateBuffer = ArrayDeque<JSONObject>()
+    private var routeLines: Map<String, RouteLine> = emptyMap()
+    private var offHintSinceMs: Long? = null
 
     private val callback = object : LocationCallback() {
         override fun onLocationResult(result: LocationResult) {
@@ -133,9 +137,12 @@ class RideSharingService : Service() {
     private suspend fun loadRoutes() {
         while (detector == null) {
             runCatching {
-                val details = api.routes().map { api.route(it.id) }
-                val lines: List<List<LatLon>> = details.map { it.line }
-                val stops = details.flatMap { d -> d.stops.values.flatten() }.map { LatLon(it.lat, it.lon) }
+                // One request for all routes; there are a few hundred of them.
+                val network = api.network()
+                val lines: List<List<LatLon>> = network.map { it.line }
+                val stops = network.flatMap { it.stops }
+                val proj = LocalProjection(23.78, 90.40)
+                routeLines = network.associate { it.id to RouteLine(it.line, proj) }
                 val classifier = runCatching {
                     RideClassifier.fromJson(assets.open("ride_model.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
@@ -182,6 +189,32 @@ class RideSharingService : Service() {
         val after = d.onFix(fix)
         val ping = toPing(location)
 
+        // The rider said which bus they are on: share at once while they are on
+        // that bus's road, without waiting minutes for ride detection.
+        val hint = settings.busHint
+        if (hint != null) {
+            ping.put("route_id", hint)
+            val line = routeLines[hint]
+            val onHinted = line != null && fix.accuracyM <= 50f && line.distanceM(LatLon(fix.lat, fix.lon)) <= 60.0
+            if (onHinted) {
+                offHintSinceMs = null
+                candidateBuffer.forEach(sender::enqueue)
+                candidateBuffer.clear()
+                sender.enqueue(ping)
+                if (!fastUpdates) requestUpdates(true)
+                if (_status.value.state != RideState.RIDING || _status.value.routeId != hint) {
+                    _status.value = _status.value.copy(state = RideState.RIDING, routeId = hint)
+                    refreshNotification()
+                }
+                return
+            }
+            val since = offHintSinceMs ?: fix.timeMs.also { offHintSinceMs = it }
+            if (fix.timeMs - since > 180_000) { // off that bus's road for 3 minutes: got off
+                offHintSinceMs = null
+                setBusHint(settings, null)
+            }
+        }
+
         when (after) {
             RideState.IDLE -> candidateBuffer.clear()
             RideState.CANDIDATE -> {
@@ -200,7 +233,7 @@ class RideSharingService : Service() {
         }
         val wantFast = after != RideState.IDLE
         if (wantFast != fastUpdates) requestUpdates(wantFast)
-        if (after != before) {
+        if (after != _status.value.state) {
             _status.value = _status.value.copy(
                 state = after,
                 routeId = if (after == RideState.IDLE) null else _status.value.routeId,
@@ -269,6 +302,19 @@ class RideSharingService : Service() {
 
         private val _status = MutableStateFlow(SharingStatus())
         val status: StateFlow<SharingStatus> = _status.asStateFlow()
+
+        /** The bus the rider picked ("I'm on this bus"); the screen shows it, the service clears it when they get off. */
+        private val _busHint = MutableStateFlow<String?>(null)
+        val busHint: StateFlow<String?> = _busHint.asStateFlow()
+
+        fun setBusHint(settings: AppSettings, routeId: String?) {
+            settings.busHint = routeId
+            _busHint.value = routeId
+        }
+
+        fun loadBusHint(settings: AppSettings) {
+            _busHint.value = settings.busHint
+        }
 
         fun start(context: Context) {
             ContextCompat.startForegroundService(context, Intent(context, RideSharingService::class.java))

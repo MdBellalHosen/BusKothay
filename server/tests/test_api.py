@@ -74,7 +74,8 @@ def test_status_page(client):
 
 
 def test_health_and_routes(client):
-    assert client.get("/health").json()["status"] == "ok"
+    health = client.get("/health").json()
+    assert health["status"] == "ok" and health["demo"] is False
     routes = client.get("/routes").json()
     assert {r["id"] for r in routes} == {"A", "B", "C"}
     detail = client.get("/routes/A").json()

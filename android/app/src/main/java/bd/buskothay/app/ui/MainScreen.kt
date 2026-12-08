@@ -26,6 +26,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -34,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,6 +52,7 @@ import bd.buskothay.app.data.Arrival
 import bd.buskothay.app.data.RouteSummary
 import bd.buskothay.app.data.StopInfo
 import bd.buskothay.app.ride.RideState
+import bd.buskothay.app.service.RideSharingService
 import bd.buskothay.app.service.SharingStatus
 
 /** Bangla name when the phone is set to Bangla and one exists. */
@@ -97,7 +100,17 @@ fun MainScreen(
                 .padding(padding)
                 .fillMaxSize(),
         ) {
-            RouteChips(state.routes, state.route?.summary?.id, vm::selectRoute)
+            var query by rememberSaveable { mutableStateOf("") }
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(stringResource(R.string.search_bus)) },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 12.dp, top = 6.dp),
+            )
+            RouteChips(filterRoutes(state.routes, query), state.route?.summary?.id, vm::selectRoute)
             state.error?.let { ErrorBanner(it, onRetry = vm::loadRoutes) }
             Box(
                 Modifier
@@ -204,8 +217,9 @@ private fun BottomPanel(
                 .padding(vertical = 8.dp),
         ) {
             SharingRow(sharing, onToggleSharing)
-            HorizontalDivider(Modifier.padding(vertical = 6.dp))
             val route = state.route
+            if (route != null) OnThisBusRow(route.summary, vm)
+            HorizontalDivider(Modifier.padding(vertical = 6.dp))
             if (route != null) {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 12.dp),
@@ -221,6 +235,41 @@ private fun BottomPanel(
                 }
                 StopChips(route.stops[state.direction].orEmpty(), state.stop?.id, vm::selectStop)
                 Arrivals(state)
+            }
+        }
+    }
+}
+
+/** Routes whose company, name, Bangla name or id contains the query (case ignored). */
+fun filterRoutes(routes: List<RouteSummary>, query: String): List<RouteSummary> {
+    val q = query.trim().lowercase()
+    if (q.isEmpty()) return routes
+    return routes.filter { r ->
+        (listOf(r.id, r.name, r.nameBn) + r.aliases + r.operators.flatMap { listOf(it.name, it.nameBn) })
+            .any { it.lowercase().contains(q) }
+    }
+}
+
+/** "I'm on this bus": tells the server which company's bus this phone is on. */
+@Composable
+private fun OnThisBusRow(route: RouteSummary, vm: MainViewModel) {
+    val hint by RideSharingService.busHint.collectAsState()
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (hint == route.id) {
+            Text(
+                stringResource(R.string.on_this_bus_yes, routeTitle(route)),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = { vm.setBusHint(null) }) { Text(stringResource(R.string.on_this_bus_undo)) }
+        } else {
+            OutlinedButton(onClick = { vm.setBusHint(route.id) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.on_this_bus, routeTitle(route)))
             }
         }
     }
@@ -313,16 +362,14 @@ private fun ArrivalRow(a: Arrival, state: UiState) {
     ) {
         Box(
             Modifier
-                .size(26.dp)
+                .size(12.dp)
                 .background(if (a.confirmed) parseColor(route?.color ?: "#1E88E5") else Color.Gray, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(a.routeId, color = Color.White, style = MaterialTheme.typography.labelMedium)
-        }
+        )
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
+            val title = if (route != null) routeTitle(route) else a.routeId
             Text(
-                if (towards != null) stringResource(R.string.direction_to, towards) else a.routeId,
+                if (towards != null) "$title · " + stringResource(R.string.direction_to, towards) else title,
                 style = MaterialTheme.typography.bodyMedium,
             )
             val distance = stringResource(R.string.distance_km, a.distanceM / 1000.0)

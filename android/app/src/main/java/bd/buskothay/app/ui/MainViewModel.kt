@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import bd.buskothay.app.data.ApiClient
+import bd.buskothay.app.service.RideSharingService
 import bd.buskothay.app.data.AppSettings
 import bd.buskothay.app.data.Arrival
 import bd.buskothay.app.data.RouteDetail
@@ -54,8 +55,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var arrivalsJob: Job? = null
 
     init {
+        RideSharingService.loadBusHint(settings)
         loadRoutes()
     }
+
+    /** "I'm on this bus" (or null: not on any picked bus). */
+    fun setBusHint(routeId: String?) = RideSharingService.setBusHint(settings, routeId)
 
     fun loadRoutes() {
         _state.update { it.copy(loading = true, error = null) }

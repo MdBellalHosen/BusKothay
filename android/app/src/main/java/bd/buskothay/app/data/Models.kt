@@ -2,6 +2,9 @@ package bd.buskothay.app.data
 
 data class LatLon(val lat: Double, val lon: Double)
 
+/** A route's line and stops, from /network (all routes in one download). */
+data class NetworkRoute(val id: String, val line: List<LatLon>, val stops: List<LatLon>)
+
 data class DirectionInfo(val direction: Int, val from: String?, val to: String?)
 
 /** A bus company (paribahan) running on a route. */
@@ -15,6 +18,7 @@ data class RouteSummary(
     val lengthM: Int,
     val directions: List<DirectionInfo>,
     val operators: List<Operator> = emptyList(),
+    val aliases: List<String> = emptyList(),
 )
 
 data class StopInfo(

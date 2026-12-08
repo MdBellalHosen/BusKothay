@@ -48,6 +48,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from .. import __version__
 from ..config import Params, Settings
+from ..demo import DemoSettings, run_demo
 from ..eta import SegmentPaceModel
 from ..labelled import LabelledTripStore
 from ..models import Ping
@@ -198,13 +199,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        task = asyncio.create_task(broadcast_loop())
+        tasks = [asyncio.create_task(broadcast_loop())]
+        if settings.demo:
+            demo = DemoSettings(
+                headway_min=settings.demo_headway_min,
+                route_ids=frozenset(settings.demo_routes) or None,
+            )
+            log.warning("DEMO MODE: simulated buses on %s", ", ".join(settings.demo_routes) or "every route")
+            tasks.append(asyncio.create_task(run_demo(lambda: state.pipeline, lambda: state.network, demo)))
         try:
             yield
         finally:
-            task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await task
+            for task in tasks:
+                task.cancel()
+            for task in tasks:
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
             state.pipeline.trips.finish_all()
             state.save(time.time())
             await state.hub.close()
@@ -257,7 +267,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health")
     def health() -> dict:
-        return {"status": "ok", "version": __version__, "uptime_s": round(time.time() - state.started)}
+        return {
+            "status": "ok",
+            "version": __version__,
+            "uptime_s": round(time.time() - state.started),
+            "demo": settings.demo,  # true: the buses on the map are simulated
+        }
 
     @app.get("/routes")
     def list_routes() -> list[dict]:
