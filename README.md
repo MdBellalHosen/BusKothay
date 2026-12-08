@@ -2,14 +2,26 @@
 
 **Live Dhaka local bus tracking, crowdsourced from riders' phones. No bus hardware, no driver app, no operator deal.**
 
-> Status: in development, final-year CSE project. Backend, simulator, Android rider app and admin web are working; next is the pilot on 3 Dhaka routes.
+> Status: final-year CSE project, working end to end: server, website, Android app and admin web, with **182 Dhaka local bus routes**. Next: a live pilot with real riders.
 
-When a rider with the app boards a bus, the app detects the ride on the device, matches the GPS trace to a known route and shares an anonymous position. Everyone else on that route sees live buses and an arrival estimate for their stop.
+When a rider boards a bus, the app or website shares an anonymous position (after the rider picks their bus, or once the phone detects the ride). The server matches it to the bus's route, merges riders on the same bus, and everyone else sees where the bus is and how many minutes until it reaches them.
+
+## Live demo
+
+| | Link |
+| --- | --- |
+| 🌐 Website (rider app) | **[mdbellalhosen-buskothay.hf.space](https://mdbellalhosen-buskothay.hf.space/)** |
+| 🛠️ Admin dashboard | **[mdbellalhosen-buskothay.hf.space/admin](https://mdbellalhosen-buskothay.hf.space/admin)** (live map, data quality, route editor; editing needs the admin token) |
+| 📊 Status page | [mdbellalhosen-buskothay.hf.space/status](https://mdbellalhosen-buskothay.hf.space/status) |
+| 📖 API docs | [mdbellalhosen-buskothay.hf.space/docs](https://mdbellalhosen-buskothay.hf.space/docs) |
+
+The demo runs in **demo mode**: the buses on the map are simulated (a bus every ~15 minutes each way on every route), and the website says so in a yellow banner. Real phones can share too and show up alongside. Try it: search *Ramjan*, open it, and press **Where is it? When will it reach me?** The demo is hosted for free on Hugging Face Spaces and updates itself after every merge to `main` ([how](#live-demo-hosting)); after a long idle period the first visit takes about a minute while it wakes up.
 
 ---
 
 ## Table of contents
 
+- [Live demo](#live-demo)
 - [Why BusKothay](#why-buskothay)
 - [Features](#features)
 - [How it works](#how-it-works)
@@ -20,7 +32,9 @@ When a rider with the app boards a bus, the app detects the ride on the device, 
 - [Simulator and evaluation](#simulator-and-evaluation)
 - [API overview](#api-overview)
 - [Privacy](#privacy)
+- [Data sources](#data-sources)
 - [Runs for free](#runs-for-free)
+- [Live demo hosting](#live-demo-hosting)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
@@ -47,8 +61,8 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Anonymised trip storage with trimmed ends and 30-day retention
 
 **Simulator (working)**
-- Synthetic buses, riders and fake devices on the sample routes
-- Replays synthetic or recorded trips into a running server for demos
+- Synthetic buses, riders and fake devices, on the sample routes or all 182 Dhaka routes
+- Replays synthetic or recorded trips into a running server for demos; the server's **demo mode** (`BUSKOTHAY_DEMO=1`) runs it built in
 - Offline evaluation against ground truth ([results](docs/evaluation.md))
 
 **Website (working, at `/`)**
@@ -56,7 +70,8 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Installable on a phone (Add to Home screen) and opens like an app; Bangla and English
 
 **Rider app (Android, working)**
-- Live buses on a map (free OpenStreetMap tiles), route and stop picker, arrival times at your stop
+- Live buses on a map (free OpenStreetMap tiles), bus search by name, stop picker, arrival times at your stop
+- **I'm on this bus**: tells the server which company's bus the phone is on, and starts sharing at once
 - Automatic bus-ride detection on the phone (rules plus a small classifier); position is shared only while riding
 - One-tap pause from the app or the notification; daily random device ID
 - Bangla and English, following the phone's language
@@ -170,7 +185,11 @@ pytest                              # run the tests
 uvicorn buskothay.api.main:app --reload --host 0.0.0.0
 ```
 
-Open http://localhost:8000 for the website (the rider app), http://localhost:8000/status for a live status page and http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
+Open http://localhost:8000 for the website (the rider app), http://localhost:8000/admin for the admin dashboard, http://localhost:8000/status for a live status page and http://localhost:8000/docs for the interactive API. `--host 0.0.0.0` lets a phone on the same Wi-Fi reach the server.
+
+From the repository root (no `cd server`), use `uvicorn buskothay.api.main:app --app-dir server --host 0.0.0.0`.
+
+**Buses on the map without riding:** start the server with `BUSKOTHAY_DEMO=1` (Windows Git Bash: `BUSKOTHAY_DEMO=1 uvicorn ...`; PowerShell: `$env:BUSKOTHAY_DEMO=1` first), or keep the server as is and run `python -m simulator.replay --url http://localhost:8000` in a second terminal.
 
 ### Option B: Docker Compose
 
@@ -232,7 +251,7 @@ The server needs each bus's **name and stops in order**. The repository ships 18
 2. **Admin web:** add or fix one route by hand, including its company name and other spellings.
 3. **Riders map routes:** record a bus ride in the app with the company name; the admin presses **Make route**.
 
-Many companies drive the same roads (Mirpur Road, Pragati Sarani), and GPS alone cannot tell which company's bus a phone is on until the routes split. So the website asks sharers **Which bus are you on?** That answer is a strong hint to route matching; the GPS can still overrule a wrong answer within a few fixes. Without it, a rider on a shared road is shown only once the routes split.
+Many companies drive the same roads (Mirpur Road, Pragati Sarani), and GPS alone cannot tell which company's bus a phone is on until the routes split. So the website (**Which bus are you on?**) and the Android app (**I'm on this bus**) ask sharers. That answer is a strong hint to route matching, and sharing starts at once while the rider is on that bus's road; the GPS can still overrule a wrong answer within a few fixes. In a simulated full city, 93% of buses show on the map when 80% of riders pick their bus, against 46% when nobody does.
 
 ## Simulator and evaluation
 
@@ -283,7 +302,7 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/` | Website: the rider app as an installable PWA |
 | GET | `/status` | Status page for people, refreshes every 5 s |
 | GET | `/ride-model` | Ride detection v2 weights (used by the website) |
-| GET | `/health` | Liveness check |
+| GET | `/health` | Liveness check; `"demo": true` when the buses are simulated |
 | GET | `/routes` | List routes, with bus company names |
 | GET | `/search?q=ramjan` | Find buses by company, route or stop name; forgiving spelling, Bangla works |
 | GET | `/near?lat=..&lon=..&radius_m=500` | Buses that pass near a place, with arrival times there |
@@ -338,6 +357,12 @@ A rejected ping comes back as `{"ok": false, "reason": "jump"}`; other reasons a
 - Only bus rides are shared, and stored trips have their first and last 200 m cut off.
 - Stored trips get a fresh random ID and no device ID; files older than 30 days are deleted.
 
+## Data sources
+
+- **Bus routes:** the company names and ordered stop lists in `data/import/buses.csv` were compiled from the local bus pages of [Dhaka TC](https://www.dhakatc.com/info/localbus/all). Their terms restrict republishing without their written consent: ask them (info@town-center.net) before reusing the list elsewhere.
+- **Stop positions:** bus stops mapped in [OpenStreetMap](https://www.openstreetmap.org) and OpenStreetMap place search (Nominatim), © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/). A few are approximate and marked `approx` in `data/import/stops.csv`.
+- **Road shapes:** the free [OSRM](https://project-osrm.org) demo server, from OpenStreetMap data.
+
 ## Runs for free
 
 Nothing in BusKothay needs a paid service or an API key:
@@ -345,6 +370,24 @@ Nothing in BusKothay needs a paid service or an API key:
 - Routes, maps and the starter bus stop list come from OpenStreetMap data (© OpenStreetMap contributors, ODbL); the app's map tiles come from [OpenFreeMap](https://openfreemap.org), free and with no API key.
 - The server runs on a laptop. For a demo, put the phone on the same Wi-Fi, or expose the laptop with a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (`cloudflared tunnel --url http://localhost:8000`).
 - CI runs on GitHub Actions, free for public repositories.
+- The public demo runs on a free Hugging Face Space (2 CPUs, 16 GB RAM).
+
+## Live demo hosting
+
+The [live demo](#live-demo) is a free [Hugging Face Space](https://huggingface.co/spaces) (Docker). `.github/workflows/deploy-hf.yml` copies the server, simulator and routes into the Space after every merge to `main`; the Space's `Dockerfile` (`deploy/huggingface/`) starts the server in demo mode on port 7860.
+
+One-time setup:
+
+1. Create a free account at [huggingface.co](https://huggingface.co/join) with the username **MdBellalHosen** (the demo link above uses it).
+2. **New Space** → name `buskothay` → SDK **Docker** → *Blank* → hardware **CPU basic (free)** → public → *Create Space*.
+3. In the Space: **Settings → Variables and secrets → New secret**: `ADMIN_TOKEN` = a long password of your choice (for saving routes in the admin web).
+4. Hugging Face: **Settings → Access Tokens → Create new token**, type **Write**. Copy it.
+5. GitHub repository: **Settings → Secrets and variables → Actions**:
+   - *Secrets* tab → **New repository secret**: `HF_TOKEN` = the token from step 4
+   - *Variables* tab → **New repository variable**: `HF_SPACE` = `MdBellalHosen/buskothay`
+6. GitHub: **Actions → Deploy demo to Hugging Face → Run workflow**. After 3–5 minutes the Space shows *Running* and the links work.
+
+Hugging Face pauses a free Space after 48 hours without visitors; the next visit wakes it (about a minute). Its disk is not kept between restarts, so route edits made in the admin web of the demo are lost on restart: edit routes in the repository instead.
 
 ## Roadmap
 
@@ -358,12 +401,13 @@ Nothing in BusKothay needs a paid service or an API key:
 - [ ] Labelled trip collection on 3 pilot routes
 - [x] Admin web: live dashboard and route editor with snap to roads
 - [x] Website (PWA) for computers and phones, installable from the browser
-- [ ] Redraw the 3 pilot routes along real roads (admin → Routes → Snap to roads)
 - [x] Many bus companies: names, search, "near me", arrival time at your place, "which bus are you on?"
 - [x] Bulk route import from CSV, snap to roads, routes from recorded rides
-- [ ] Collect the stop lists of Dhaka's bus companies and import them
-- [ ] "Which bus are you on?" in the Android app (the website has it)
-- [ ] MVP demo (end of week 9)
+- [x] 182 Dhaka bus routes imported
+- [ ] Route lines snapped to real roads committed to the repository (`python -m tools.snap_routes`)
+- [x] "I'm on this bus" in the Android app
+- [x] Public live demo (free Hugging Face Space, demo mode)
+- [ ] The rest of Dhaka's roughly 388 routes
 - [ ] 2-week live pilot
 - [ ] Evaluation report on real trips and demo video
 

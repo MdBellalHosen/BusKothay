@@ -14,7 +14,7 @@
     <string name="share_waiting">চালু। বাসে ওঠার অপেক্ষায়।</string>
     <string name="share_checking">আপনি বাসে আছেন কিনা দেখা হচ্ছে…</string>
     <string name="share_riding">আপনার বাসের অবস্থান শেয়ার হচ্ছে</string>
-    <string name="share_riding_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · রুট %1$s</string>
+    <string name="share_riding_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · %1$s</string>
     <string name="share_pings">%1$dটি অবস্থান পাঠানো হয়েছে</string>
     <string name="problem_no_permission">যাত্রা শেয়ার করতে লোকেশনের অনুমতি লাগবে।</string>
     <string name="problem_server">সার্ভারে পৌঁছানো যাচ্ছে না। আবার চেষ্টা করা হবে।</string>
@@ -24,7 +24,7 @@
     <string name="notif_waiting">বাসে ওঠার অপেক্ষায়</string>
     <string name="notif_checking">আপনি বাসে আছেন কিনা দেখা হচ্ছে</string>
     <string name="notif_sharing">আপনার বাসের অবস্থান শেয়ার হচ্ছে</string>
-    <string name="notif_sharing_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · রুট %1$s</string>
+    <string name="notif_sharing_route">আপনার বাসের অবস্থান শেয়ার হচ্ছে · %1$s</string>
     <string name="action_pause">বিরতি</string>
 
     <string name="direction_to">%1$s অভিমুখে</string>
@@ -77,4 +77,8 @@
     <string name="label_motorbike">মোটরসাইকেল</string>
     <string name="label_walk">হেঁটে</string>
     <string name="label_other">অন্যান্য</string>
+    <string name="search_bus">বাস খুঁজুন (যেমন রমজান)</string>
+    <string name="on_this_bus">আমি এই বাসে আছি: %1$s</string>
+    <string name="on_this_bus_yes">আপনি %1$s বাসে আছেন। শেয়ার চালু করুন, তাহলে অন্যরা এই বাস দেখবে।</string>
+    <string name="on_this_bus_undo">এই বাসে নেই</string>
 </resources>

@@ -24,6 +24,29 @@ class JsonTest {
     }
 
     @Test
+    fun parsesNetwork() {
+        val net = Json.parseNetwork(
+            """{"routes":[{"id":"ramjan","line":[[23.78,90.36],[23.77,90.42]],"stops":[[23.78,90.36]]}]}""",
+        )
+        assertEquals("ramjan", net[0].id)
+        assertEquals(LatLon(23.78, 90.36), net[0].line[0]) // [lat, lon], unlike GeoJSON
+        assertEquals(1, net[0].stops.size)
+    }
+
+    @Test
+    fun searchFindsBusesByCompanyAliasAndBangla() {
+        val routes = Json.parseRoutes(
+            """[{"id":"ramjan","name":"Gabtoli - Demra","color":"#000","directions":[],
+               "operators":[{"name":"Ramjan","name_bn":"রমযান বাস"}],"aliases":["Romjan","রমজান"]},
+               {"id":"bikash","name":"Azimpur - Kamarpara","color":"#000","directions":[],"operators":["Bikash"]}]""",
+        )
+        assertEquals(listOf("ramjan"), bd.buskothay.app.ui.filterRoutes(routes, "romjan").map { it.id })
+        assertEquals(listOf("ramjan"), bd.buskothay.app.ui.filterRoutes(routes, "রমজান").map { it.id })
+        assertEquals(listOf("bikash"), bd.buskothay.app.ui.filterRoutes(routes, "BIK").map { it.id })
+        assertEquals(2, bd.buskothay.app.ui.filterRoutes(routes, " ").size)
+    }
+
+    @Test
     fun parsesBusCompanies() {
         val routes = Json.parseRoutes(
             """[{"id":"ramjan","name":"Abdullahpur - Gulistan","name_bn":"","color":"#546E7A","length_m":17807,

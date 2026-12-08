@@ -27,6 +27,9 @@ class ApiClient(
 
     suspend fun route(id: String): RouteDetail = Json.parseRouteDetail(get("/routes/$id"))
 
+    /** Every route's line and stops in one request (ride detection needs them all). */
+    suspend fun network(): List<NetworkRoute> = Json.parseNetwork(get("/network"))
+
     suspend fun stopArrivals(stopId: String): List<Arrival> = Json.parseArrivals(get("/stops/$stopId/eta"))
 
     suspend fun postPings(jsonArray: String): List<Ack> = withContext(Dispatchers.IO) {

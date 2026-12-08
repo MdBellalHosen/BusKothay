@@ -14,7 +14,7 @@
     <string name="share_waiting">On. Waiting for a bus ride.</string>
     <string name="share_checking">Checking if you are on a bus…</string>
     <string name="share_riding">Sharing your bus position</string>
-    <string name="share_riding_route">Sharing your bus position · route %1$s</string>
+    <string name="share_riding_route">Sharing your bus position · %1$s</string>
     <string name="share_pings">%1$d positions sent</string>
     <string name="problem_no_permission">Location permission is needed to share rides.</string>
     <string name="problem_server">Can\'t reach the server. Will retry.</string>
@@ -24,7 +24,7 @@
     <string name="notif_waiting">Waiting for a bus ride</string>
     <string name="notif_checking">Checking if you are on a bus</string>
     <string name="notif_sharing">Sharing your bus position</string>
-    <string name="notif_sharing_route">Sharing your bus position · route %1$s</string>
+    <string name="notif_sharing_route">Sharing your bus position · %1$s</string>
     <string name="action_pause">Pause</string>
 
     <string name="direction_to">To %1$s</string>
@@ -77,4 +77,8 @@
     <string name="label_motorbike">Motorbike</string>
     <string name="label_walk">Walking</string>
     <string name="label_other">Other</string>
+    <string name="search_bus">Search a bus (e.g. Ramjan)</string>
+    <string name="on_this_bus">I\'m on this bus: %1$s</string>
+    <string name="on_this_bus_yes">You\'re on %1$s. Turn on sharing so others see this bus.</string>
+    <string name="on_this_bus_undo">Not on it</string>
 </resources>

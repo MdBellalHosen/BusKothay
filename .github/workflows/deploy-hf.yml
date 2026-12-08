@@ -1,0 +1,66 @@
+name: Deploy demo to Hugging Face
+
+# Publishes the demo server to a Hugging Face Space (free) after every merge
+# to main. Set up once, see README "Live demo":
+#   repository secret   HF_TOKEN  (Hugging Face token with write access)
+#   repository variable HF_SPACE  (e.g. MdBellalHosen/buskothay)
+# Without them the job does nothing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hf
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE: ${{ vars.HF_SPACE }}
+    steps:
+      - name: Check setup
+        id: setup
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE" ]; then
+            echo "HF_TOKEN secret or HF_SPACE variable not set; skipping deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'true'
+
+      - name: Build the Space folder
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -e
+          out=space
+          mkdir -p "$out/server" "$out/data" "$out/ml"
+          cp deploy/huggingface/Dockerfile deploy/huggingface/README.md "$out/"
+          cp -r server/buskothay server/requirements.txt "$out/server/"
+          cp -r simulator "$out/simulator"
+          cp -r data/routes "$out/data/routes"
+          cp ml/ride_model.json "$out/ml/"
+          find "$out" -name "__pycache__" -prune -exec rm -rf {} +
+
+      - name: Push to the Space
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -e
+          cd space
+          git init -q -b main
+          # The Hub refuses plain-git binary files: icons go through Git LFS.
+          git lfs install --local
+          git lfs track "*.png" "*.jpg" "*.ico" "*.webp"
+          git config user.name "BusKothay deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          user="${HF_SPACE%%/*}"
+          git push -f "https://${user}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
+          echo "Deployed to https://huggingface.co/spaces/${HF_SPACE}"

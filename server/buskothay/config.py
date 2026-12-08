@@ -106,6 +106,9 @@ class Settings:
     timezone_offset_h: float = 6.0  # Asia/Dhaka, for hour-of-day statistics
     cors_origins: tuple[str, ...] = ("*",)
     admin_token: str | None = None  # None: a random one is made at start-up and printed
+    demo: bool = False  # simulated buses on every route (see demo.py); for a public demo link
+    demo_headway_min: float = 15.0
+    demo_routes: tuple[str, ...] = ()  # empty: every route
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -120,6 +123,11 @@ class Settings:
         if v := os.getenv("RETENTION_DAYS"):
             s.retention_days = int(v)
         s.admin_token = os.getenv("ADMIN_TOKEN") or None
+        s.demo = os.getenv("BUSKOTHAY_DEMO", "").strip().lower() in ("1", "true", "yes", "on")
+        if v := os.getenv("DEMO_HEADWAY_MIN"):
+            s.demo_headway_min = float(v)
+        if v := os.getenv("DEMO_ROUTES"):
+            s.demo_routes = tuple(r.strip() for r in v.split(",") if r.strip())
         if v := os.getenv("CORS_ORIGINS"):
             s.cors_origins = tuple(o.strip() for o in v.split(",") if o.strip())
         return s

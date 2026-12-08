@@ -17,6 +17,15 @@ object Json {
 
     fun parseRoutes(text: String): List<RouteSummary> = JSONArray(text).mapObjects(::routeSummary)
 
+    /** /network: {"routes": [{"id", "line": [[lat, lon], ...], "stops": [[lat, lon], ...]}]} */
+    fun parseNetwork(text: String): List<NetworkRoute> =
+        JSONObject(text).getJSONArray("routes").mapObjects { o ->
+            NetworkRoute(o.getString("id"), latLonPairs(o.getJSONArray("line")), latLonPairs(o.getJSONArray("stops")))
+        }
+
+    private fun latLonPairs(arr: JSONArray): List<LatLon> =
+        (0 until arr.length()).map { i -> arr.getJSONArray(i).let { LatLon(it.getDouble(0), it.getDouble(1)) } }
+
     private fun routeSummary(o: JSONObject) = RouteSummary(
         id = o.getString("id"),
         name = o.getString("name"),
@@ -35,6 +44,7 @@ object Json {
                 }
             }.filter { it.name.isNotBlank() }
         } ?: emptyList(),
+        aliases = o.optJSONArray("aliases")?.let { arr -> (0 until arr.length()).map { arr.getString(it) } } ?: emptyList(),
     )
 
     private fun stop(o: JSONObject) = StopInfo(

@@ -49,6 +49,7 @@
       farRoute: (m) => `This bus does not pass near you (closest point ${(m / 1000).toFixed(1)} km away).`,
       towards: (s) => `Towards ${s}`, comingIn: (m) => (m < 1 ? 'Here now' : `${m} min`),
       awayKm: (d) => `${d.toFixed(1)} km away`, then: (list) => `then ${list}`,
+      demoMode: 'Demo: the buses on this map are simulated, not real. Real buses appear when riders share.',
       notComing: 'No bus on the way yet.', passedYou: 'The buses on this side have already passed you.',
       crowdNote: 'Buses appear when riders on them share their location. Share yours when you ride.',
       nearTitle: 'Buses near you', nearNone: 'No bus routes within 600 m of you.',
@@ -92,6 +93,7 @@
       farRoute: (m) => `এই বাস আপনার কাছ দিয়ে যায় না (সবচেয়ে কাছের জায়গা ${(m / 1000).toFixed(1)} কিমি দূরে)।`,
       towards: (s) => `${s} অভিমুখে`, comingIn: (m) => (m < 1 ? 'এখনই' : `${m} মিনিট`),
       awayKm: (d) => `${d.toFixed(1)} কিমি দূরে`, then: (list) => `তারপর ${list}`,
+      demoMode: 'ডেমো: এই ম্যাপের বাসগুলো সিমুলেটেড, আসল নয়। যাত্রীরা শেয়ার করলে আসল বাস দেখা যাবে।',
       notComing: 'এখনো কোনো বাস আসছে না।', passedYou: 'এই দিকের বাসগুলো আপনাকে পার হয়ে গেছে।',
       crowdNote: 'বাসের যাত্রীরা লোকেশন শেয়ার করলে বাস দেখা যায়। বাসে উঠলে আপনিও শেয়ার করুন।',
       nearTitle: 'আপনার কাছের বাস', nearNone: 'আপনার ৬০০ মিটারের মধ্যে কোনো বাস রুট নেই।',
@@ -123,6 +125,12 @@
     const res = await fetch(path, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
+  }
+
+  function renderDemo() {
+    const el = $('demo-banner');
+    el.hidden = !app.demo;
+    el.textContent = app.demo ? T().demoMode : '';
   }
 
   function banner(text) {
@@ -737,6 +745,7 @@
   // ---------------------------------------------------------------- language
   function renderText() {
     const t = T();
+    if (app.route !== undefined) renderDemo();
     document.documentElement.lang = lang;
     $('title').textContent = t.title;
     document.title = t.title;
@@ -761,6 +770,7 @@
   // ---------------------------------------------------------------- start
   async function start() {
     renderText();
+    getJSON('/health').then((h) => { app.demo = !!h.demo; renderDemo(); }).catch(() => {});
     try {
       app.routes = await getJSON('/routes');
     } catch {
