@@ -54,6 +54,14 @@ class Bus:
     t: float
     speed: float = 0.0
     avg_speed: float | None = None
+    # Bias-corrected moving average of speed: without the correction, an
+    # average started at 0 needs many minutes to reach the real speed, and
+    # every new bus got far too long arrival times.
+    # Starts as a typical city speed worth a few minutes of data, so a bus
+    # that is first seen waiting at a stop does not look stuck; real
+    # measurements take over as the prior fades.
+    avg_acc: float = 0.3 * 4.5
+    avg_wsum: float = 0.3
     created: float = 0.0
     confirmed: bool = False
     ever_confirmed: bool = False
@@ -64,6 +72,7 @@ class Bus:
         return self.s + self.speed * dt
 
 
+TYPICAL_BUS_SPEED_MPS = 4.5  # ~16 km/h with stops: until a new bus's own speed is known
 LEAVE_SLACK_MPS = 3.0  # extra leave distance per second since the bus was last updated
 
 
@@ -201,18 +210,20 @@ class Fusion:
         values = [m.s + (m.speed or 0.0) * min(t_ref - m.t, p.max_extrapolation_s) for m in active]
         new_s = weighted_median(values, [m.weight for m in active])
         speeds = [m.speed for m in active if m.speed is not None]
+        measured = True
         if speeds:
             inst_speed = _median(speeds)
         elif t_ref > bus.t:
             inst_speed = max((new_s - bus.s) / (t_ref - bus.t), 0.0)
         else:
             inst_speed = bus.speed
+            measured = False  # nothing new to learn the speed from
         bus.speed = inst_speed
-        if bus.avg_speed is None:
-            bus.avg_speed = inst_speed
-        elif t_ref > bus.t:
+        if measured and (t_ref > bus.t or bus.avg_speed is None):
             a = p.avg_speed_smoothing
-            bus.avg_speed = (1 - a) * bus.avg_speed + a * inst_speed
+            bus.avg_acc = (1 - a) * bus.avg_acc + a * inst_speed
+            bus.avg_wsum = (1 - a) * bus.avg_wsum + a
+            bus.avg_speed = bus.avg_acc / bus.avg_wsum
         bus.s = new_s
         bus.t = max(bus.t, t_ref)
         bus.confirmed = any(m.confirmed for m in active)
@@ -294,7 +305,7 @@ class Fusion:
                         lat=lat,
                         lon=lon,
                         speed_mps=bus.speed,
-                        avg_speed_mps=bus.avg_speed if bus.avg_speed is not None else bus.speed,
+                        avg_speed_mps=bus.avg_speed if bus.avg_speed is not None else TYPICAL_BUS_SPEED_MPS,
                         riders=len(active),
                         confirmed=bus.confirmed,
                         age_s=max(now - bus.t, 0.0),

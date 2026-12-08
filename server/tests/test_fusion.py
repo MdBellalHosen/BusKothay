@@ -75,3 +75,17 @@ def test_unconfirmed_guess_disappears_at_once(y_network):
     f.update_rider("a", {"Y:0": (140, True)}, T0 + 5, 1.0)  # route resolved
     assert f.bus_count() == 1
     assert f.views(T0 + 5)["X:0"] == []
+
+
+def test_new_bus_average_speed_is_learned_quickly(y_network):
+    # Before: the average started at 0 and crept up 5% per ping, so a new
+    # bus at 8 m/s still looked like a 2 m/s bus minutes later.
+    f = Fusion(y_network)
+    views = step(f, {"a": 100}, T0)
+    assert views[0].avg_speed_mps > 3  # a typical speed, not 0
+    for k in range(1, 5):
+        views = step(f, {"a": 100 + 8 * 15 * k}, T0 + 15 * k)
+    assert 5 < views[0].avg_speed_mps < 8  # already moving towards 8
+    for k in range(5, 21):
+        views = step(f, {"a": 100 + 8 * 15 * k}, T0 + 15 * k)
+    assert views[0].avg_speed_mps == pytest.approx(8, abs=1)
