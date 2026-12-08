@@ -55,6 +55,9 @@ class Projection:
     offset: float  # perpendicular distance from the line, metres
 
 
+SEG_CELL_M = 250.0  # per-line segment index cell size
+
+
 class RouteVariant:
     """One direction of a route as a polyline in local metres."""
 
@@ -99,6 +102,15 @@ class RouteVariant:
         self.max_x = max(self.xs)
         self.min_y = min(self.ys)
         self.max_y = max(self.ys)
+        # Segments by grid cell, for "is the line within d of this point?" without a full scan.
+        self._cells: dict[tuple[int, int], list[int]] = {}
+        c = SEG_CELL_M
+        for i in range(len(self._dx)):
+            x0, x1 = sorted((self.xs[i], self.xs[i + 1]))
+            y0, y1 = sorted((self.ys[i], self.ys[i + 1]))
+            for cx in range(math.floor(x0 / c), math.floor(x1 / c) + 1):
+                for cy in range(math.floor(y0 / c), math.floor(y1 / c) + 1):
+                    self._cells.setdefault((cx, cy), []).append(i)
 
     # ------------------------------------------------------------------ geometry
     def bbox_distance(self, x: float, y: float) -> float:
@@ -107,19 +119,43 @@ class RouteVariant:
         dy = max(self.min_y - y, 0.0, y - self.max_y)
         return math.hypot(dx, dy)
 
+    def _segments_near(self, x: float, y: float, radius: float) -> list[int]:
+        c = SEG_CELL_M
+        found: set[int] = set()
+        for cx in range(math.floor((x - radius) / c), math.floor((x + radius) / c) + 1):
+            for cy in range(math.floor((y - radius) / c), math.floor((y + radius) / c) + 1):
+                found.update(self._cells.get((cx, cy), ()))
+        return sorted(found)
+
     def project(
         self,
         x: float,
         y: float,
         s_min: float = -math.inf,
         s_max: float = math.inf,
+        max_dist: float = math.inf,
     ) -> Projection:
-        """Closest point on the line, optionally limited to s in [s_min, s_max]."""
+        """Closest point on the line, optionally limited to s in [s_min, s_max].
+
+        With ``max_dist``, only segments that may lie within that distance are
+        checked; if none does, the offset is infinite (the caller treats the
+        line as far away).
+        """
         best_d2 = math.inf
         best_s = 0.0
         xs, ys, cum = self.xs, self.ys, self.cum
         restricted = s_min > -math.inf or s_max < math.inf
-        for i in range(len(self._dx)):
+        if restricted:
+            lo_i = max(bisect.bisect_right(cum, s_min) - 1, 0)
+            hi_i = min(bisect.bisect_left(cum, s_max), len(self._dx) - 1)
+            segments = range(lo_i, hi_i + 1)
+        elif max_dist < math.inf:
+            segments = self._segments_near(x, y, max_dist)
+            if not segments:
+                return Projection(s=0.0, offset=math.inf)
+        else:
+            segments = range(len(self._dx))
+        for i in segments:
             seg_start = cum[i]
             seg_end = cum[i + 1]
             if restricted and (seg_end < s_min or seg_start > s_max):
@@ -144,7 +180,7 @@ class RouteVariant:
                 best_s = seg_start + t * self._len[i]
         if math.isinf(best_d2):
             # Window fell outside the line: fall back to the whole line.
-            return self.project(x, y)
+            return self.project(x, y, max_dist=max_dist)
         return Projection(s=best_s, offset=math.sqrt(best_d2))
 
     def project_latlon(self, lat: float, lon: float) -> Projection:
@@ -378,6 +414,41 @@ class RouteNetwork:
         return cls([load_route_file(f) for f in files])
 
 
+LINE_TOLERANCE_M = 4.0  # road-snapped lines have a point every few metres; keep the shape, drop the rest
+
+
+def simplify_line(points: list[tuple[float, float]], tolerance_m: float = LINE_TOLERANCE_M) -> list[tuple[float, float]]:
+    """Douglas-Peucker on (lat, lon) points, keeping both ends.
+
+    A route snapped to roads has about a thousand points; within 4 m a
+    quarter of them keep the same shape, which makes matching, the
+    /network download and the phones' ride detection several times faster.
+    """
+    if len(points) < 3:
+        return list(points)
+    xy = [DHAKA.to_xy(lat, lon) for lat, lon in points]
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        ax, ay = xy[a]
+        bx, by = xy[b]
+        dx, dy = bx - ax, by - ay
+        l2 = dx * dx + dy * dy
+        worst, worst_i = -1.0, -1
+        for i in range(a + 1, b):
+            px, py = xy[i]
+            t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
+            d = math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+            if d > worst:
+                worst, worst_i = d, i
+        if worst > tolerance_m:
+            keep[worst_i] = True
+            stack += [(a, worst_i), (worst_i, b)]
+    return [p for p, k in zip(points, keep) if k]
+
+
 def load_route_file(path: str | Path) -> Route:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return route_from_geojson(data, source=str(path))
@@ -432,7 +503,7 @@ def route_from_geojson(data: dict, source: str = "<geojson>") -> Route:
         name=str(props.get("name", props["id"])),
         name_bn=str(props.get("name_bn", "")),
         color=str(props.get("color", "#1E88E5")),
-        coords_latlon=[(float(lat), float(lon)) for lon, lat, *_ in coords],
+        coords_latlon=simplify_line([(float(lat), float(lon)) for lon, lat, *_ in coords]),
         stops=stops,
         note=str(props.get("note", "")),
         operators=operators,

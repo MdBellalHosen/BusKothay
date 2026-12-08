@@ -171,7 +171,7 @@ class DeviceMatcher:
                         s_max=tr.s + p.max_bus_speed_mps * dt + p.window_margin_m,  # type: ignore[operator]
                     )
                 else:
-                    proj = variant.project(x, y)
+                    proj = variant.project(x, y, max_dist=p.emission_cap_m)
                 d = proj.offset
                 if d > p.emission_cap_m:
                     continue  # stays "far"; its bill is settled later

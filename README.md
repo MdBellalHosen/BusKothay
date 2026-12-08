@@ -10,12 +10,12 @@ When a rider boards a bus, the app or website shares an anonymous position (afte
 
 | | Link |
 | --- | --- |
-| 🌐 Website (rider app) | **[mdbellalhosen-buskothay.hf.space](https://mdbellalhosen-buskothay.hf.space/)** |
-| 🛠️ Admin dashboard | **[mdbellalhosen-buskothay.hf.space/admin](https://mdbellalhosen-buskothay.hf.space/admin)** (live map, data quality, route editor; editing needs the admin token) |
-| 📊 Status page | [mdbellalhosen-buskothay.hf.space/status](https://mdbellalhosen-buskothay.hf.space/status) |
-| 📖 API docs | [mdbellalhosen-buskothay.hf.space/docs](https://mdbellalhosen-buskothay.hf.space/docs) |
+| 🌐 Website (rider app) | **[buskothay.onrender.com](https://buskothay.onrender.com/)** |
+| 🛠️ Admin dashboard | **[buskothay.onrender.com/admin](https://buskothay.onrender.com/admin)** (live map, data quality, route editor; editing needs the admin token) |
+| 📊 Status page | [buskothay.onrender.com/status](https://buskothay.onrender.com/status) |
+| 📖 API docs | [buskothay.onrender.com/docs](https://buskothay.onrender.com/docs) |
 
-The demo runs in **demo mode**: the buses on the map are simulated (a bus every ~15 minutes each way on every route), and the website says so in a yellow banner. Real phones can share too and show up alongside. Try it: search *Ramjan*, open it, and press **Where is it? When will it reach me?** The demo is hosted for free on Hugging Face Spaces and updates itself after every merge to `main` ([how](#live-demo-hosting)); after a long idle period the first visit takes about a minute while it wakes up.
+The demo runs in **demo mode**: the buses on the map are simulated (a bus about every 10 minutes each way on 12 busy routes such as Ramjan, Bikash, Raida, Victor and Turag), and the website says so in a yellow banner. Real phones can share too and show up alongside, on any of the 182 routes. Try it: search *Ramjan*, open it, and press **Where is it? When will it reach me?** The demo is hosted for free on Render and updates itself after every merge to `main` ([how](#live-demo-hosting)). A free Render service sleeps after 15 minutes without visitors, so the first visit after a quiet spell takes about a minute.
 
 ---
 
@@ -370,24 +370,20 @@ Nothing in BusKothay needs a paid service or an API key:
 - Routes, maps and the starter bus stop list come from OpenStreetMap data (© OpenStreetMap contributors, ODbL); the app's map tiles come from [OpenFreeMap](https://openfreemap.org), free and with no API key.
 - The server runs on a laptop. For a demo, put the phone on the same Wi-Fi, or expose the laptop with a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (`cloudflared tunnel --url http://localhost:8000`).
 - CI runs on GitHub Actions, free for public repositories.
-- The public demo runs on a free Hugging Face Space (2 CPUs, 16 GB RAM).
+- The public demo runs on a free Render web service.
 
 ## Live demo hosting
 
-The [live demo](#live-demo) is a free [Hugging Face Space](https://huggingface.co/spaces) (Docker). `.github/workflows/deploy-hf.yml` copies the server, simulator and routes into the Space after every merge to `main`; the Space's `Dockerfile` (`deploy/huggingface/`) starts the server in demo mode on port 7860.
+The [live demo](#live-demo) is a free [Render](https://render.com) web service (no credit card; 512 MB, 0.1 CPU). `render.yaml` describes it: the Docker image from `deploy/render/Dockerfile`, demo mode on 12 busy routes, and a random admin token. Render redeploys it by itself after every merge to `main`.
 
 One-time setup:
 
-1. Create a free account at [huggingface.co](https://huggingface.co/join) with the username **MdBellalHosen** (the demo link above uses it).
-2. **New Space** → name `buskothay` → SDK **Docker** → *Blank* → hardware **CPU basic (free)** → public → *Create Space*.
-3. In the Space: **Settings → Variables and secrets → New secret**: `ADMIN_TOKEN` = a long password of your choice (for saving routes in the admin web).
-4. Hugging Face: **Settings → Access Tokens → Create new token**, type **Write**. Copy it.
-5. GitHub repository: **Settings → Secrets and variables → Actions**:
-   - *Secrets* tab → **New repository secret**: `HF_TOKEN` = the token from step 4
-   - *Variables* tab → **New repository variable**: `HF_SPACE` = `MdBellalHosen/buskothay`
-6. GitHub: **Actions → Deploy demo to Hugging Face → Run workflow**. After 3–5 minutes the Space shows *Running* and the links work.
+1. Sign in at [dashboard.render.com](https://dashboard.render.com) with **GitHub**.
+2. **New → Blueprint** → connect the `MdBellalHosen/BusKothay` repository → **Apply**. Render reads `render.yaml` and creates the `buskothay` web service.
+3. After the first build (5–10 minutes) the service shows *Live* at https://buskothay.onrender.com (if that name was taken, Render adds a few letters: use the URL it shows, and update the links above).
+4. Admin token: open the service → **Environment** → `ADMIN_TOKEN` → reveal. Paste it into the box at the top of `/admin` to save route edits.
 
-Hugging Face pauses a free Space after 48 hours without visitors; the next visit wakes it (about a minute). Its disk is not kept between restarts, so route edits made in the admin web of the demo are lost on restart: edit routes in the repository instead.
+The free service sleeps after 15 minutes without visitors and wakes on the next visit (about a minute). Its disk is not kept between restarts, so route edits made in the demo's admin web are lost on the next deploy: edit routes in the repository instead. To simulate other routes, change `DEMO_ROUTES` under **Environment** (all 182 routes need more CPU than the free instance has).
 
 ## Roadmap
 
@@ -406,7 +402,7 @@ Hugging Face pauses a free Space after 48 hours without visitors; the next visit
 - [x] 182 Dhaka bus routes imported
 - [ ] Route lines snapped to real roads committed to the repository (`python -m tools.snap_routes`)
 - [x] "I'm on this bus" in the Android app
-- [x] Public live demo (free Hugging Face Space, demo mode)
+- [x] Public live demo (free Render web service, demo mode)
 - [ ] The rest of Dhaka's roughly 388 routes
 - [ ] 2-week live pilot
 - [ ] Evaluation report on real trips and demo video
