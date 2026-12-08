@@ -1,0 +1,24 @@
+# Render Blueprint: the free public demo of BusKothay.
+# Render dashboard -> New -> Blueprint -> pick this repository -> Apply.
+# It redeploys by itself after every merge to main.
+services:
+  - type: web
+    name: buskothay
+    runtime: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: ./deploy/render/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Simulated buses so the demo map is never empty (the website says so in a banner).
+      - key: BUSKOTHAY_DEMO
+        value: "1"
+      # The free instance has 0.1 CPU and 512 MB: simulate a dozen busy routes, not all 182.
+      - key: DEMO_ROUTES
+        value: ramjan,bikash-paribahan,raida,victor-classic,turag,akash,shikhor-1,mirpur-united,bahon,transilva,vip-27,achim
+      - key: DEMO_HEADWAY_MIN
+        value: "10"
+      # Admin web password; Render makes a random one. See it under Environment in the dashboard.
+      - key: ADMIN_TOKEN
+        generateValue: true

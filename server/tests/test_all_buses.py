@@ -245,3 +245,25 @@ def test_demo_scenario_on_dhaka_routes_with_bus_picks():
     assert sc.pings and all(p.route_id == "ramjan" for p in sc.pings)
     none = build_scenario(net, seed=3, window_s=600, fakes=0, route_ids={"ramjan"})
     assert all(p.route_id is None for p in none.pings)
+
+
+def test_simplified_lines_and_fast_projection_agree_with_full_scan():
+    from buskothay.routes import simplify_line
+
+    rng = random.Random(9)
+    pts = [(23.78 + i * 1e-5, 90.40 + math.sin(i / 40) * 1e-3 + rng.uniform(-1e-6, 1e-6)) for i in range(2000)]
+    simple = simplify_line(pts)
+    assert len(simple) < len(pts) / 3 and simple[0] == pts[0] and simple[-1] == pts[-1]
+    route = xy_route("S", [DHAKA.to_xy(*p) for p in simple], stop_every=500)
+    v = route.variants[0] if route.variants else RouteNetwork([route], proj=DHAKA).routes["S"].variants[0]
+    for _ in range(300):
+        x, y = rng.uniform(-2000, 2000), rng.uniform(-2000, 2500)
+        full = v.project(x, y)
+        near = v.project(x, y, max_dist=200)
+        if full.offset <= 200:
+            assert abs(near.offset - full.offset) < 1e-6 and abs(near.s - full.s) < 1e-6
+        else:
+            assert near.offset > 200
+        s0 = rng.uniform(0, v.length)
+        win = v.project(x, y, s_min=s0 - 100, s_max=s0 + 300)
+        assert s0 - 100 - 1e-6 <= win.s <= s0 + 300 + 1e-6 or win.s in (0.0, v.length)

@@ -127,7 +127,8 @@ def test_snap_moves_line_and_stops_onto_the_road(tmp_path):
     assert len(fetch.calls) == 3  # 16 stops in pieces of 6 overlapping by 1
     after = load_route_file(path)
     assert after.snapped
-    assert len(after.coords_latlon) > len(before.coords_latlon)
+    raw_line = json.loads(path.read_text(encoding="utf-8"))["features"][0]["geometry"]["coordinates"]
+    assert len(raw_line) > len(before.coords_latlon)  # the file holds the full road line
     for old, new in zip(sorted(before.stops, key=lambda s: s.id), sorted(after.stops, key=lambda s: s.id)):
         assert 15 <= haversine_m(old.lat, old.lon, new.lat, new.lon) <= 25
     RouteNetwork([after])  # stops sit on the new line
