@@ -177,11 +177,18 @@ def build_scenario(
     fakes: int = 6,
     hint_share: float = 0.0,
     route_ids: set[str] | None = None,
+    warm_start: bool = False,
+    min_riders_per_bus: int = 0,
 ) -> Scenario:
     """Buses on every route variant (or only ``route_ids``) and the riders sharing from them.
 
     ``hint_share`` is the share of riders who tell the app which bus they are
     on; their pings carry ``route_id``.
+
+    With ``warm_start`` the city is already busy at ``start``: buses left
+    earlier and are spread along their routes, and pings before ``start`` are
+    dropped. Without it, every bus starts at the first stop (as the
+    evaluation expects).
     """
     rng = random.Random(seed)
     runs: dict[str, BusRun] = {}
@@ -192,6 +199,9 @@ def build_scenario(
         if route_ids is not None and variant.route_id not in route_ids:
             continue
         t = start + rng.uniform(0, headway_s[0])
+        if warm_start:
+            # Roughly one trip's time earlier (~4 m/s with stops), so buses are everywhere at start.
+            t -= variant.length / 4.0 + rng.uniform(0, headway_s[1])
         n = 0
         while t < start + window_s:
             n += 1
@@ -199,12 +209,15 @@ def build_scenario(
             run = simulate_run(variant, bus_id, t, rng)
             runs[bus_id] = run
             stop_times = [(st, run.arrival_time(st.s)) for st in variant.stops]
-            k = _poisson(rng, riders_per_bus)
+            k = max(_poisson(rng, riders_per_bus), min_riders_per_bus)
             for _ in range(k):
-                if len(stop_times) < 3:
+                if len(stop_times) < 2:
                     break
-                i = rng.randrange(0, len(stop_times) - 2)
-                j = rng.randrange(i + 2, len(stop_times))
+                if len(stop_times) == 2:  # a route with only its two end stops
+                    i, j = 0, 1
+                else:
+                    i = rng.randrange(0, len(stop_times) - 2)
+                    j = rng.randrange(i + 2, len(stop_times))
                 board_t = stop_times[i][1]
                 alight_t = stop_times[j][1]
                 if board_t is None or alight_t is None:
@@ -235,6 +248,9 @@ def build_scenario(
                     tp += ping_interval_s + rng.uniform(-0.5, 0.5)
             t += rng.uniform(*headway_s)
 
+    if warm_start:
+        pings = [p for p in pings if p.ts >= start]
+        runs = {k: r for k, r in runs.items() if r.end >= start}
     end = max(r.end for r in runs.values())
     fake_devices = _add_fakes(network, rng, start, end, fakes, pings)
     pings.sort(key=lambda p: p.ts)
