@@ -104,10 +104,12 @@ def replay(pings: list[Ping], url: str, speedup: float, batch_s: float = 1.0) ->
 def main() -> None:
     ap = argparse.ArgumentParser(description="Replay trips into a BusKothay server")
     ap.add_argument("--url", default="http://localhost:8000")
-    ap.add_argument("--routes", default=str(REPO / "data" / "sample-routes"))
+    ap.add_argument("--routes", default=str(REPO / "data" / "routes"))
+    ap.add_argument("--only", help="comma-separated route ids to simulate, e.g. ramjan,bikash (default: all)")
+    ap.add_argument("--hints", type=float, default=0.8, help="share of riders who pick their bus in the app")
     ap.add_argument("--traces", help="folder of recorded .jsonl traces (default: synthetic)")
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--window", type=float, default=1800.0, help="seconds of bus departures to simulate")
+    ap.add_argument("--window", type=float, default=900.0, help="seconds of bus departures to simulate")
     ap.add_argument("--riders", type=float, default=2.5, help="average sharing riders per bus")
     ap.add_argument("--fakes", type=int, default=6, help="fake devices (teleporter, spoofer, walker)")
     ap.add_argument("--speedup", type=float, default=1.0)
@@ -118,8 +120,17 @@ def main() -> None:
         pings = load_traces(Path(args.traces))
     else:
         network = RouteNetwork.from_geojson_dir(args.routes)
+        only = {x.strip() for x in args.only.split(",")} if args.only else None
+        if only and not only <= set(network.routes):
+            sys.exit(f"unknown route id(s): {', '.join(sorted(only - set(network.routes)))}")
         scenario = build_scenario(
-            network, seed=args.seed, window_s=args.window, riders_per_bus=args.riders, fakes=args.fakes
+            network,
+            seed=args.seed,
+            window_s=args.window,
+            riders_per_bus=args.riders,
+            fakes=args.fakes,
+            hint_share=args.hints,
+            route_ids=only,
         )
         pings = scenario.pings
         print(f"{len(scenario.runs)} buses, {len(scenario.riders)} riders, {len(pings)} pings")
