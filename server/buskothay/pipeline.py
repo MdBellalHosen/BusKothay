@@ -218,6 +218,8 @@ class Pipeline:
                 towards = variant.stops[-1].stop if variant.stops else None
                 buses = []
                 for v in views.get(variant.key, []):
+                    if v.riders == 0:
+                        continue  # nobody is sharing from it any more: no arrival time from a guess
                     gap = s_here - v.s
                     if gap < -PASSED_TOLERANCE_M:
                         continue  # already went by
