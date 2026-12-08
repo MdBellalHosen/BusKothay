@@ -56,6 +56,10 @@
       nextIn: (m) => `next in ${m} min`, noLive: 'no live bus yet',
       shareBus: 'Which bus are you on? (helps tell buses apart)', notSure: 'Not sure / skip',
       routeOf: (r) => `${r}`,
+      alertBtn: '🔔 Tell me at 5 min', alertOn: '🔔 Alert on: you will hear when a bus is 5 min away (keep this page open)',
+      alertCancel: 'Cancel', alertTitle: 'Your bus is coming',
+      alertText: (bus, m) => (m < 1 ? `${bus} is reaching you now` : `${bus} is ${m} min away`),
+      offline: 'No internet: showing saved routes. Live buses come back when you are online.',
     },
     bn: {
       title: 'বাস কোথায়', langButton: 'English', install: 'অ্যাপ ইনস্টল',
@@ -100,6 +104,10 @@
       nextIn: (m) => `পরের বাস ${m} মিনিটে`, noLive: 'এখনো লাইভ বাস নেই',
       shareBus: 'আপনি কোন বাসে আছেন? (বাস আলাদা করে চিনতে সাহায্য করে)', notSure: 'জানি না / বাদ দিন',
       routeOf: (r) => `${r}`,
+      alertBtn: '🔔 ৫ মিনিট আগে জানাও', alertOn: '🔔 অ্যালার্ট চালু: বাস ৫ মিনিট দূরে এলে জানানো হবে (পেজটা খোলা রাখুন)',
+      alertCancel: 'বাতিল', alertTitle: 'আপনার বাস আসছে',
+      alertText: (bus, m) => (m < 1 ? `${bus} এখনই আপনার কাছে পৌঁছাচ্ছে` : `${bus} আর ${m} মিনিট দূরে`),
+      offline: 'ইন্টারনেট নেই: সেভ করা রুট দেখানো হচ্ছে। অনলাইন হলে লাইভ বাস আবার দেখা যাবে।',
     },
   };
   let lang = store.get('bk_lang') || ((navigator.language || '').startsWith('bn') ? 'bn' : 'en');
@@ -113,7 +121,7 @@
   // ---------------------------------------------------------------- state
   const app = {
     routes: [], byId: {}, details: {}, route: null, direction: 0, stop: null, buses: [], allBuses: [], arrivals: null,
-    liveSocket: null, arrivalsTimer: null, results: null, query: '', near: null, me: null, etaMe: null, etaTimer: null,
+    liveSocket: null, arrivalsTimer: null, results: null, query: '', near: null, me: null, etaMe: null, etaTimer: null, alert: null,
     sharing: { on: false, state: 'IDLE', routeId: null, sent: 0, problem: '', hint: '' },
   };
 
@@ -407,9 +415,84 @@
       } else {
         html += `<div class="muted">${escapeHtml(d.live ? t.passedYou : t.notComing)}</div>`;
       }
-      add('etadir', html);
+      const row = document.createElement('div');
+      row.className = 'etadir';
+      row.innerHTML = html;
+      const on = app.alert && app.alert.routeId === app.route.id && app.alert.direction === d.direction;
+      if (on) {
+        const note = document.createElement('div');
+        note.className = 'muted';
+        note.textContent = t.alertOn + ' ';
+        const cancel = document.createElement('button');
+        cancel.className = 'btn small';
+        cancel.textContent = t.alertCancel;
+        cancel.onclick = () => { app.alert = null; renderEtaMe(); };
+        note.appendChild(cancel);
+        row.appendChild(note);
+      } else {
+        const btn = document.createElement('button');
+        btn.className = 'btn small';
+        btn.textContent = t.alertBtn;
+        btn.onclick = () => setAlert(d.direction);
+        row.appendChild(btn);
+      }
+      box.appendChild(row);
     }
     if (!e.live_buses) add('muted', escapeHtml(t.crowdNote));
+  }
+
+  // "Tell me when the bus is 5 minutes away": checked on every refresh while the page is open.
+  const ALERT_S = 5 * 60;
+
+  function setAlert(direction) {
+    app.alert = { routeId: app.route.id, direction };
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+    renderEtaMe();
+    checkAlert();
+  }
+
+  function alertDue(etaMe, alert) {
+    if (!alert || !etaMe || !etaMe.directions) return null;
+    const d = etaMe.directions.find((x) => x.direction === alert.direction);
+    const first = d && d.buses && d.buses[0];
+    return first && first.eta_s <= ALERT_S ? first : null;
+  }
+
+  function checkAlert() {
+    const a = app.alert;
+    if (!a || !app.route || app.route.id !== a.routeId) return;
+    const bus = alertDue(app.etaMe, a);
+    if (!bus) return;
+    app.alert = null;
+    const t = T();
+    const text = t.alertText(titleOf(app.route), minutes(bus.eta_s));
+    ring(t.alertTitle, text);
+    renderEtaMe();
+  }
+
+  function ring(title, text) {
+    banner(`🔔 ${text}`);
+    setTimeout(() => banner(''), 60000);
+    try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch {}
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.5, 1].forEach((at) => {
+        const o = ctx.createOscillator(); const g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.2, ctx.currentTime + at);
+        o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.3);
+      });
+    } catch {}
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opts = { body: text, icon: '/app/icons/icon-192.png', tag: 'bus-alert', renotify: true };
+    // Android Chrome only shows notifications through the service worker.
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, opts)).catch(() => {});
+    } else {
+      try { new Notification(title, opts); } catch {}
+    }
   }
 
   async function loadEtaMe(fresh) {
@@ -420,6 +503,7 @@
       const data = await getJSON(`/routes/${encodeURIComponent(id)}/eta-to?lat=${app.me.lat}&lon=${app.me.lon}`);
       if (!app.route || app.route.id !== id) return;
       app.etaMe = data;
+      checkAlert();
     } catch (e) {
       if (!app.route || app.route.id !== id) return;
       app.etaMe = { error: e.message || T().serverDown };
@@ -796,8 +880,16 @@
   }
 
   // ---------------------------------------------------------------- start
+  function renderOnline() {
+    const el = $('offline-banner');
+    if (el) { el.hidden = navigator.onLine; el.textContent = T().offline; }
+  }
+  window.addEventListener('online', renderOnline);
+  window.addEventListener('offline', renderOnline);
+
   async function start() {
     renderText();
+    renderOnline();
     getJSON('/health').then((h) => { app.demo = !!h.demo; renderDemo(); }).catch(() => {});
     try {
       app.routes = await getJSON('/routes');

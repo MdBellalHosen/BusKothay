@@ -81,4 +81,14 @@
     <string name="on_this_bus">I\'m on this bus: %1$s</string>
     <string name="on_this_bus_yes">You\'re on %1$s. Turn on sharing so others see this bus.</string>
     <string name="on_this_bus_undo">Not on it</string>
+    <string name="offline_note">No internet: showing saved routes and stops. Live buses come back when you are online.</string>
+    <string name="alert_button">🔔 Tell me when the bus is %1$d min away</string>
+    <string name="alert_set">🔔 Alert on: %1$s at %2$s</string>
+    <string name="alert_cancel">Cancel alert</string>
+    <string name="alert_watching">Watching %1$s for %2$s</string>
+    <string name="alert_bus_title">Your bus is coming</string>
+    <string name="alert_bus_minutes">%1$s is %2$d min from %3$s</string>
+    <string name="alert_bus_now">%1$s is arriving at %2$s now</string>
+    <string name="alert_channel_watch">Arrival alert (waiting)</string>
+    <string name="alert_channel_bus">Bus is near</string>
 </resources>
