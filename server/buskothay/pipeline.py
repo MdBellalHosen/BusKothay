@@ -237,6 +237,7 @@ class Pipeline:
                         }
                     )
                 buses.sort(key=lambda b: b["eta_s"])
+                live_here = len(views.get(variant.key, []))
                 lat_on, lon_on = variant.latlon_at(s_here)
                 dirs.append(
                     {
@@ -247,6 +248,7 @@ class Pipeline:
                         "board_lat": round(lat_on, 6),
                         "board_lon": round(lon_on, 6),
                         "buses": buses[:max_buses],
+                        "live": live_here,
                     }
                 )
             item["directions"] = dirs

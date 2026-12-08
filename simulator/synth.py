@@ -179,6 +179,7 @@ def build_scenario(
     route_ids: set[str] | None = None,
     warm_start: bool = False,
     min_riders_per_bus: int = 0,
+    full_trip_riders: int = 0,
 ) -> Scenario:
     """Buses on every route variant (or only ``route_ids``) and the riders sharing from them.
 
@@ -210,11 +211,11 @@ def build_scenario(
             runs[bus_id] = run
             stop_times = [(st, run.arrival_time(st.s)) for st in variant.stops]
             k = max(_poisson(rng, riders_per_bus), min_riders_per_bus)
-            for _ in range(k):
+            for n_rider in range(k + full_trip_riders):
                 if len(stop_times) < 2:
                     break
-                if len(stop_times) == 2:  # a route with only its two end stops
-                    i, j = 0, 1
+                if len(stop_times) == 2 or n_rider >= k:  # whole trip, or a two-stop route
+                    i, j = 0, len(stop_times) - 1
                 else:
                     i = rng.randrange(0, len(stop_times) - 2)
                     j = rng.randrange(i + 2, len(stop_times))

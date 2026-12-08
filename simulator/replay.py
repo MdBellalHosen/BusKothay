@@ -110,9 +110,11 @@ def main() -> None:
     ap.add_argument("--traces", help="folder of recorded .jsonl traces (default: synthetic)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--window", type=float, default=3600.0, help="seconds of bus departures to simulate")
-    ap.add_argument("--headway", type=float, default=20.0, help="minutes between buses of a route, each way")
-    ap.add_argument("--riders", type=float, default=1.5, help="average sharing riders per bus")
-    ap.add_argument("--interval", type=float, default=10.0, help="seconds between a rider's pings")
+    ap.add_argument(
+        "--headway", type=float, help="minutes between buses of a route, each way (default 15; 6 with --only)"
+    )
+    ap.add_argument("--riders", type=float, default=0.5, help="extra riders per bus who share part of the trip")
+    ap.add_argument("--interval", type=float, default=15.0, help="seconds between a rider's pings")
     ap.add_argument("--fakes", type=int, default=6, help="fake devices (teleporter, spoofer, walker)")
     ap.add_argument("--speedup", type=float, default=1.0)
     ap.add_argument("--export", help="write the synthetic scenario to this folder and exit")
@@ -125,6 +127,8 @@ def main() -> None:
         only = {x.strip() for x in args.only.split(",")} if args.only else None
         if only and not only <= set(network.routes):
             sys.exit(f"unknown route id(s): {', '.join(sorted(only - set(network.routes)))}")
+        headway = args.headway or (6.0 if only else 15.0)
+        print("Building simulated buses (up to a minute for all routes)...", flush=True)
         scenario = build_scenario(
             network,
             seed=args.seed,
@@ -133,10 +137,10 @@ def main() -> None:
             fakes=args.fakes,
             hint_share=args.hints,
             route_ids=only,
-            headway_s=(args.headway * 60 * 0.75, args.headway * 60 * 1.25),
+            headway_s=(headway * 60 * 0.75, headway * 60 * 1.25),
             ping_interval_s=args.interval,
             warm_start=True,
-            min_riders_per_bus=1,  # every simulated bus has someone sharing
+            full_trip_riders=1,  # every simulated bus has someone sharing from end to end
         )
         pings = scenario.pings
         print(f"{len(scenario.runs)} buses, {len(scenario.riders)} riders, {len(pings)} pings")
