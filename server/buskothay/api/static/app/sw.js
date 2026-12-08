@@ -1,7 +1,7 @@
 /* Service worker: lets BusKothay open from the home screen and keeps the app
  * shell available on a bad connection. Live data (API, WebSockets) is never cached.
  */
-const CACHE = 'buskothay-v2';
+const CACHE = 'buskothay-v3';
 const SHELL = [
   '/',
   '/app/app.js',

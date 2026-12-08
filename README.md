@@ -245,9 +245,9 @@ python -m simulator.evaluate --out docs/evaluation.md
 
 # Live demo with zero real riders: simulated passengers on all 182 Dhaka routes
 python -m simulator.replay --url http://localhost:8000
-# Buses are already spread along every route when it starts (about 600 at once, 70 pings/s).
+# Every route has a bus every ~15 min each way, already spread along the road (about 1,700 on the map, 130 pings/s).
 # ...or just a few bus companies: Ramjan and Bikash only
-python -m simulator.replay --url http://localhost:8000 --only ramjan,bikash
+python -m simulator.replay --url http://localhost:8000 --only ramjan,bikash   # a bus every ~6 min
 # --hints 0.8: share of simulated riders who pick their bus ("Which bus are you on?")
 
 # Replay recorded trips (JSON Lines, one ping per line)

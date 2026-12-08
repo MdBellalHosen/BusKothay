@@ -49,7 +49,7 @@
       farRoute: (m) => `This bus does not pass near you (closest point ${(m / 1000).toFixed(1)} km away).`,
       towards: (s) => `Towards ${s}`, comingIn: (m) => (m < 1 ? 'Here now' : `${m} min`),
       awayKm: (d) => `${d.toFixed(1)} km away`, then: (list) => `then ${list}`,
-      notComing: 'No bus on the way yet.',
+      notComing: 'No bus on the way yet.', passedYou: 'The buses on this side have already passed you.',
       crowdNote: 'Buses appear when riders on them share their location. Share yours when you ride.',
       nearTitle: 'Buses near you', nearNone: 'No bus routes within 600 m of you.',
       nextIn: (m) => `next in ${m} min`, noLive: 'no live bus yet',
@@ -92,7 +92,7 @@
       farRoute: (m) => `এই বাস আপনার কাছ দিয়ে যায় না (সবচেয়ে কাছের জায়গা ${(m / 1000).toFixed(1)} কিমি দূরে)।`,
       towards: (s) => `${s} অভিমুখে`, comingIn: (m) => (m < 1 ? 'এখনই' : `${m} মিনিট`),
       awayKm: (d) => `${d.toFixed(1)} কিমি দূরে`, then: (list) => `তারপর ${list}`,
-      notComing: 'এখনো কোনো বাস আসছে না।',
+      notComing: 'এখনো কোনো বাস আসছে না।', passedYou: 'এই দিকের বাসগুলো আপনাকে পার হয়ে গেছে।',
       crowdNote: 'বাসের যাত্রীরা লোকেশন শেয়ার করলে বাস দেখা যায়। বাসে উঠলে আপনিও শেয়ার করুন।',
       nearTitle: 'আপনার কাছের বাস', nearNone: 'আপনার ৬০০ মিটারের মধ্যে কোনো বাস রুট নেই।',
       nextIn: (m) => `পরের বাস ${m} মিনিটে`, noLive: 'এখনো লাইভ বাস নেই',
@@ -369,7 +369,7 @@
           `${first.confirmed ? '' : ' · ' + escapeHtml(t.uncertain)}` +
           `${more.length ? ' · ' + escapeHtml(t.then(more.join(', '))) : ''}</span></div>`;
       } else {
-        html += `<div class="muted">${escapeHtml(t.notComing)}</div>`;
+        html += `<div class="muted">${escapeHtml(d.live ? t.passedYou : t.notComing)}</div>`;
       }
       add('etadir', html);
     }
