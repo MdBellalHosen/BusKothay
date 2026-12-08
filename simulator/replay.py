@@ -109,8 +109,10 @@ def main() -> None:
     ap.add_argument("--hints", type=float, default=0.8, help="share of riders who pick their bus in the app")
     ap.add_argument("--traces", help="folder of recorded .jsonl traces (default: synthetic)")
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--window", type=float, default=900.0, help="seconds of bus departures to simulate")
-    ap.add_argument("--riders", type=float, default=2.5, help="average sharing riders per bus")
+    ap.add_argument("--window", type=float, default=3600.0, help="seconds of bus departures to simulate")
+    ap.add_argument("--headway", type=float, default=20.0, help="minutes between buses of a route, each way")
+    ap.add_argument("--riders", type=float, default=1.5, help="average sharing riders per bus")
+    ap.add_argument("--interval", type=float, default=10.0, help="seconds between a rider's pings")
     ap.add_argument("--fakes", type=int, default=6, help="fake devices (teleporter, spoofer, walker)")
     ap.add_argument("--speedup", type=float, default=1.0)
     ap.add_argument("--export", help="write the synthetic scenario to this folder and exit")
@@ -131,6 +133,10 @@ def main() -> None:
             fakes=args.fakes,
             hint_share=args.hints,
             route_ids=only,
+            headway_s=(args.headway * 60 * 0.75, args.headway * 60 * 1.25),
+            ping_interval_s=args.interval,
+            warm_start=True,
+            min_riders_per_bus=1,  # every simulated bus has someone sharing
         )
         pings = scenario.pings
         print(f"{len(scenario.runs)} buses, {len(scenario.riders)} riders, {len(pings)} pings")
