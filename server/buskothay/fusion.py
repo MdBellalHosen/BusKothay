@@ -64,6 +64,9 @@ class Bus:
         return self.s + self.speed * dt
 
 
+LEAVE_SLACK_MPS = 3.0  # extra leave distance per second since the bus was last updated
+
+
 @dataclass(frozen=True)
 class BusView:
     id: str
@@ -144,7 +147,10 @@ class Fusion:
         buses = self.buses[vkey]
         assigned = self._assign.setdefault(device_id, {})
         bus = buses.get(assigned.get(vkey, ""))
-        if bus is not None and abs(bus.s_at(t, p.max_extrapolation_s) - s) > p.leave_distance_m:
+        # How far a rider may be from where the bus should be grows with the time
+        # since the bus was last seen: a bus can stop or speed up in between.
+        tolerance = p.leave_distance_m + LEAVE_SLACK_MPS * max(t - bus.t, 0.0) if bus is not None else 0.0
+        if bus is not None and abs(bus.s_at(t, p.max_extrapolation_s) - s) > tolerance:
             self._remove_member(bus, device_id)
             bus = None
         if bus is None:

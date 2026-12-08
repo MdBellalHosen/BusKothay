@@ -16,14 +16,14 @@ Training scenario seed 1 (84 stored trips trained the arrival model); test scena
 | Time to confirm the route (median / 90th pct) | 54 s / 683 s | - |
 | Active buses shown with a confirmed route | 77.0% | - |
 | Active buses shown at all (confirmed, or as "route A or B") | 98.2% | - |
-| Duplicate buses (one real bus shown twice) | 1.9% of shown | - |
+| Duplicate buses (one real bus shown twice) | 1.4% of shown | - |
 | Mixed buses (riders of two real buses merged) | 2.4% of shown | - |
 | Bus position error (median / 90th pct) | 8 m / 23 m | median < 100 m |
 | Arrival error, segment model (median / 90th pct) | 1.2 min / 3.8 min | median < 3 min |
-| Arrival error, baseline distance/speed (median / 90th pct) | 1.9 min / 7.5 min | - |
+| Arrival error, baseline distance/speed (median / 90th pct) | 1.8 min / 7.4 min | - |
 | Fake devices that ever appeared on the map | 0 of 6 | 0 |
 | Real pings dropped (simulated GPS outliers) | 25 of 20095 (0.12%) | - |
-| Server CPU per ping | 0.16 ms | - |
+| Server CPU per ping | 0.26 ms | - |
 
 Real pings dropped by reason: jump: 25.
 
