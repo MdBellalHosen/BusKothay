@@ -2,6 +2,10 @@
 
 **Live Dhaka local bus tracking, crowdsourced from riders' phones. No bus hardware, no driver app, no operator deal.**
 
+### 🌐 Live website: **[https://buskothay-756b.onrender.com](https://buskothay-756b.onrender.com/)**
+
+[![Open the website](https://img.shields.io/badge/Open-Website-2e7d32?style=for-the-badge)](https://buskothay-756b.onrender.com/) [![Admin dashboard](https://img.shields.io/badge/Admin-Dashboard-1565c0?style=for-the-badge)](https://buskothay-756b.onrender.com/admin) [![Status](https://img.shields.io/badge/Status-Page-6a1b9a?style=for-the-badge)](https://buskothay-756b.onrender.com/status) [![API docs](https://img.shields.io/badge/API-Docs-ef6c00?style=for-the-badge)](https://buskothay-756b.onrender.com/docs)
+
 > Status: final-year CSE project, working end to end: server, website, Android app and admin web, with **182 Dhaka local bus routes**. Next: a live pilot with real riders.
 
 When a rider boards a bus, the app or website shares an anonymous position (after the rider picks their bus, or once the phone detects the ride). The server matches it to the bus's route, merges riders on the same bus, and everyone else sees where the bus is and how many minutes until it reaches them.
