@@ -66,7 +66,7 @@ BusKothay uses the one thing every bus already has: passengers with smartphones.
 - Offline evaluation against ground truth ([results](docs/evaluation.md))
 
 **Website (working, at `/`)**
-- The rider app in any browser: find your bus by name, see where it is and when it reaches you, buses near you, arrival times at a stop, ride sharing while the page is open
+- The rider app in any browser: every live bus in the city on the map, find your bus by name, see where it is and when it reaches you, buses near you, arrival times at a stop, ride sharing while the page is open
 - Installable on a phone (Add to Home screen) and opens like an app; Bangla and English
 
 **Rider app (Android, working)**
@@ -307,6 +307,7 @@ Latest synthetic results: [`docs/evaluation.md`](docs/evaluation.md). They prove
 | GET | `/search?q=ramjan` | Find buses by company, route or stop name; forgiving spelling, Bangla works |
 | GET | `/near?lat=..&lon=..&radius_m=500` | Buses that pass near a place, with arrival times there |
 | GET | `/routes/{route_id}/eta-to?lat=..&lon=..` | Where a route's buses are and when each reaches a place |
+| GET | `/buses` | Every live bus in the city (the website's home map, admin) |
 | GET | `/network` | Every route's line and stops in one download (ride detection) |
 | GET | `/routes/{route_id}` | Route line and stops for both directions |
 | GET | `/routes/{route_id}/stops?direction=0` | Stops on a route, in order |

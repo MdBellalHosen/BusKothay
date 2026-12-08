@@ -11,6 +11,7 @@ GET  /status                     status page for people (refreshes every 5 s)
 GET  /ride-model                 ride detection v2 weights, for the web app
 GET  /health                     liveness check
 GET  /routes                     all routes (with bus company names)
+GET  /buses                      every live bus in the city
 GET  /network                    every route's line and stops in one download (for ride detection)
 GET  /search?q=                  find buses by company, route or stop name (Ramjan, Romjan, রমজান...)
 GET  /near?lat=&lon=             buses that pass near a place, with arrival times there
@@ -334,6 +335,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/routes/{route_id}/stops")
     def get_route_stops(route_id: str, direction: int = Query(0, ge=0, le=1)) -> list[dict]:
         return _route_or_404(route_id).to_detail()["stops"][str(direction)]
+
+    @app.get("/buses")
+    def all_buses() -> dict:
+        """Every live bus in the city, for the whole-city map."""
+        views = state.pipeline.bus_views()
+        buses = [v.to_public() for vs in views.values() for v in vs]
+        return {"count": len(buses), "buses": buses}
 
     @app.get("/routes/{route_id}/buses")
     def get_route_buses(route_id: str) -> dict:
